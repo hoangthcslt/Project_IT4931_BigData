@@ -3,12 +3,14 @@
     "micro_events_processed": 80000,
     "sliding_windows_evaluated": 7775,
     "critical_overcrowding_alerts_count": 691,
-    "end_to_end_latency_seconds": 1.157,
-    "throughput_events_per_sec": 69127.1,
+    "end_to_end_latency_seconds": 1.179,
+    "throughput_events_per_sec": 67875.6,
     "z_score_threshold": 3.0,
-    "overcrowding_f1_score": 1.0,
-    "overcrowding_precision": 1.0,
-    "overcrowding_recall": 1.0
+    "overcrowding_f1_score": 0.8734,
+    "overcrowding_precision": 0.9716,
+    "overcrowding_recall": 0.7932,
+    "f1_evaluation_source": "real_27_week_historical_turnstile_data",
+    "real_observations_evaluated": 490620
   },
   "top_5_emergency_stations": [
     {

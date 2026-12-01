@@ -1,12 +1,17 @@
 {
   "files_processed": 27,
   "total_rows_read": 5254533,
-  "valid_interval_rows": 4883723,
-  "rollover_anomalies_filtered": 51319,
-  "spike_anomalies_filtered": 702,
+  "valid_interval_rows": 4883241,
+  "recovr_aud_rows_seen": 26121,
+  "recovr_aud_anomalies_filtered": 555,
+  "rollover_anomalies_filtered": 51315,
+  "spike_anomalies_filtered": 700,
   "non_mta_rows_filtered": 314371,
   "unique_mta_stations": 437,
+  "unique_mta_complexes": 418,
   "baseline_profiles_saved": 73416,
   "parquet_partitions_written": 8,
-  "storage_compression_reduction_pct": 94.62
+  "storage_compression_reduction_pct": 91.88,
+  "ridership_reconciliation_coverage_pct": 99.54,
+  "real_data_f1_at_z3": 0.8734
 }

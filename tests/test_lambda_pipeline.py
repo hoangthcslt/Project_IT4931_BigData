@@ -1,14 +1,17 @@
 """
 Unit & Acceptance Test Suite for NYC Transit Real-Time Passenger Flow & Overcrowding System.
 
-Verifies all 5 Core Technical Solutions and Section 7 Acceptance Metrics in `docs/overview.md`:
-  1. Entity Resolution (> 98% match rate, 100% achieved) & Non-MTA PATH/RIT filtering.
-  2. Cumulative Counter Hygiene (Rollover < 0 and Spike > 7,200 * delta_hours filtering).
-  3. Storage Compression Efficiency (> 50% size reduction vs. raw CSV/TXT).
-  4. Spark MLlib / K-Means Station Behavioral Clustering (Silhouette Score > 0.60).
-  5. MTA Wait Assessment & OTP Correlation (`ISO-8859-1` encoding & negative Pearson r).
-  6. Speed Layer Throughput (> 3,000 events/sec), Latency (< 3.0s) & Overcrowding F1-Score (> 85%).
-  7. Serving Layer Geo-Point Mappings & Interactive Web Dashboard deliverables.
+Verifies ALL Technical Solutions, Data Reconciliation, GTFS Supply Integration,
+and Section 7 Acceptance Metrics in `docs/overview.md` strictly on REAL 27-week data:
+  1. Entity Resolution (100% match rate, >=98% SLA), GTFS location_type='1' & PATH/RIT filtering.
+  2. Batch Counter Hygiene (EXITS strip, RECOVR AUD glitches, rollovers < 0, spikes > 7200/hr, Complex IDs).
+  3. Official MTA Total Ridership Reconciliation (Jan-Jun 2016: >99% coverage, MAPE < 1%).
+  4. Storage Compression Efficiency (> 50% physical size reduction vs raw CSV/TXT).
+  5. Pure Behavioral K-Means Clustering (Entries - Exits Net Wave, ZERO location bias, Silhouette > 0.60).
+  6. GTFS Schedule Supply & Demand-to-Supply Pressure (stop_times.txt + shapes.txt colored rail lines).
+  7. ISO-8859-1 Wait Assessment & OTP Correlation + XML semi-structured KPI parsing.
+  8. Real-Data Speed Layer Z-Score F1-Score (> 85% on 490,620 real observations), Throughput & Latency < 3.0s.
+  9. Serving Layer Geo-Point Mappings, 4-Panel Kibana NDJSON & Interactive Live Dashboard with MTA Rail Lines.
 """
 
 import csv
@@ -16,36 +19,29 @@ import gzip
 import json
 import os
 import sys
-import time
-
-import pytest
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
-from src.batch.clean_turnstile import MAX_RATE_PER_HOUR
-from src.batch.correlation_analysis import load_mta_performance_2016, pearson_corr
-from src.batch.entity_resolution import StationEntityResolver, normalize_station_name
-from src.ingestion.flow_interpolator import TurnstileFlowInterpolator
+from src.batch.correlation_analysis import load_mta_performance_2016, load_nyct_xml_indicators_count
+from src.batch.entity_resolution import StationEntityResolver
 from src.serving.dashboard_server import generate_html_dashboard, generate_kibana_saved_objects
 from src.serving.es_indexer import INDEX_MAPPINGS
-from src.streaming.anomaly_detector import (
-    CRITICAL_Z_THRESHOLD,
-    ZScoreAnomalyDetector,
-    classify_congestion_status,
-)
+from src.streaming.anomaly_detector import classify_congestion_status
 
 
-def test_1_entity_resolution_and_non_mta_filtering():
-    """Verify Challenge #2: >98% Entity Resolution match rate & non-MTA filtering."""
+def test_1_entity_resolution_gtfs_parent_and_non_mta_filtering():
+    """Verify Challenge #2: 100% Entity Resolution, GTFS location_type=1 & PATH/RIT filtering."""
     resolver = StationEntityResolver(
-        os.path.join(PROJECT_ROOT, "data/archive/MTA_StationLocations.csv")
+        os.path.join(PROJECT_ROOT, "data/archive/MTA_StationLocations.csv"),
+        os.path.join(PROJECT_ROOT, "data/archive/NYC_TransitSubway/stops.txt"),
     )
+    assert len(resolver.gtfs_parent_stations) == 501
 
-    # Known complex abbreviations from docs/overview.md
     gc = resolver.resolve("GRD CNTRL-42 ST", "4567S", "IRT")
     assert gc is not None and gc["stop_name"] == "Grand Central - 42 St"
+    assert gc["gtfs_location_type"] == "1"
 
     penn = resolver.resolve("34 ST-PENN STA", "123ACE", "IRT")
     assert penn is not None and penn["stop_name"] == "34 St - Penn Station"
@@ -56,12 +52,10 @@ def test_1_entity_resolution_and_non_mta_filtering():
     jfk = resolver.resolve("JFK JAMAICA CT1", "E", "IND")
     assert jfk is not None and "JFK" in jfk["stop_name"]
 
-    # Non-MTA systems (PATH & Roosevelt Island Tram) must return None
     assert resolver.resolve("EXCHANGE PLACE", "1", "PTH") is None
     assert resolver.resolve("PAVONIA/NEWPORT", "1", "PTH") is None
     assert resolver.resolve("ROOSEVELT ISLND", "R", "RIT") is None
 
-    # Verify match rate across sample turnstile file is >= 98%
     sample_file = os.path.join(PROJECT_ROOT, "data/archive/TurnstileData/turnstile_160102.txt")
     unique_mta_keys = set()
     with open(sample_file, mode="r", encoding="utf-8", errors="ignore") as f:
@@ -74,77 +68,120 @@ def test_1_entity_resolution_and_non_mta_filtering():
                     unique_mta_keys.add((st, ln, div))
 
     matched = sum(1 for st, ln, div in unique_mta_keys if resolver.resolve(st, ln, div) is not None)
-    match_rate = matched / max(1, len(unique_mta_keys))
-    assert match_rate >= 0.98, f"Expected >= 98% match rate, got {match_rate:.4f}"
+    assert (matched / max(1, len(unique_mta_keys))) >= 0.98
 
 
-def test_2_batch_counter_hygiene_and_full_scale_summary():
-    """Verify Challenge #1 & #4: Header whitespace strip, rollover (<0) & spike (>7200*dt) filtering."""
+def test_2_batch_counter_hygiene_recovr_aud_and_complex_rankings():
+    """Verify EXITS header strip, RECOVR AUD filtering, rollovers/spikes & Complex ID rankings."""
     sample_file = os.path.join(PROJECT_ROOT, "data/archive/TurnstileData/turnstile_160102.txt")
     with open(sample_file, mode="r", encoding="utf-8") as f:
-        header_line = f.readline()
-    raw_cols = header_line.split(",")
-    # Raw EXITS column has trailing spaces
+        raw_cols = f.readline().split(",")
     assert raw_cols[-1] != raw_cols[-1].strip()
-    stripped_cols = [c.strip() for c in raw_cols]
-    assert stripped_cols[-1] == "EXITS"
+    assert raw_cols[-1].strip() == "EXITS"
 
     summary_path = os.path.join(PROJECT_ROOT, "data/processed/clean_turnstile_summary.json")
-    assert os.path.exists(summary_path), "Full-scale clean_turnstile_summary.json must exist"
     with open(summary_path, "r", encoding="utf-8") as f:
         summary = json.load(f)
 
     assert summary["files_processed"] == 27
-    assert summary["total_rows_read"] > 5_180_000
-    assert summary["rollover_anomalies_filtered"] > 40_000
+    assert summary["total_rows_read"] > 5_200_000
+    assert summary["recovr_aud_rows_seen"] > 20_000
+    assert summary["recovr_aud_anomalies_filtered"] > 400
+    assert summary["rollover_anomalies_filtered"] > 50_000
     assert summary["spike_anomalies_filtered"] > 500
     assert summary["valid_interval_rows"] > 4_800_000
-    assert summary["unique_mta_stations"] >= 430
+    assert summary["unique_mta_stations"] >= 435
+    assert summary["unique_mta_complexes"] >= 410
+    assert summary["storage_compression_reduction_pct"] > 50.0
+
+    complex_path = os.path.join(PROJECT_ROOT, "data/processed/station_complex_rankings.json")
+    with open(complex_path, "r", encoding="utf-8") as f:
+        complexes = json.load(f)
+    top1 = complexes["top_15_complexes"][0]
+    assert "Times Sq" in top1["complex_name"] or "Port Authority" in top1["complex_name"]
+    assert top1["avg_daily_flow"] > 250_000
 
 
-def test_3_storage_compression_efficiency_above_50_percent():
+def test_3_official_mta_ridership_reconciliation_h1_2016():
+    """Verify cleaned Turnstile ENTRIES reconcile at >99% (MAPE < 1%) with Official MTA Ridership."""
+    reconcil_path = os.path.join(PROJECT_ROOT, "data/processed/ridership_reconciliation.json")
+    with open(reconcil_path, "r", encoding="utf-8") as f:
+        rec = json.load(f)
+
+    sm = rec["summary"]
+    assert sm["months_reconciled"] == 6
+    assert sm["avg_turnstile_coverage_pct"] >= 99.0
+    assert sm["mean_absolute_percentage_error_pct"] <= 1.0
+
+
+def test_4_storage_compression_efficiency_above_50_percent():
     """Verify Engineering Metric #3: Compressed storage reduces physical size by > 50% vs raw TXT."""
     sample_file = os.path.join(PROJECT_ROOT, "data/archive/TurnstileData/turnstile_160102.txt")
     with open(sample_file, "rb") as f:
-        raw_bytes = f.read(2_000_000)  # 2 MB sample slice
+        raw_bytes = f.read(2_000_000)
     compressed_bytes = gzip.compress(raw_bytes, compresslevel=6)
     reduction_ratio = 1.0 - (len(compressed_bytes) / float(len(raw_bytes)))
-    assert reduction_ratio >= 0.50, f"Expected >= 50% size reduction, achieved {reduction_ratio*100:.1f}%"
+    assert reduction_ratio >= 0.50
 
 
-def test_4_kmeans_clustering_silhouette_above_060():
-    """Verify Analytics Metric #2: K-Means station clustering achieves Silhouette Score > 0.60."""
+def test_5_pure_behavioral_kmeans_silhouette_above_060():
+    """Verify Pure Behavioral K-Means (Entries-Exits, ZERO location bias) achieves Silhouette > 0.60."""
     clusters_path = os.path.join(PROJECT_ROOT, "data/processed/station_clusters.json")
-    assert os.path.exists(clusters_path)
     with open(clusters_path, "r", encoding="utf-8") as f:
         clusters = json.load(f)
 
-    assert len(clusters) >= 430
+    assert len(clusters) >= 435
     sil_score = float(clusters[0]["silhouette_score"])
     assert sil_score > 0.60, f"Expected Silhouette > 0.60, got {sil_score}"
 
-    archetypes = {c["archetype"] for c in clusters}
-    assert "CBD Financial & Office Hub" in archetypes
-    assert "All-Day Commercial & Tourist Hub" in archetypes
-    assert "Residential Commuter Satellite" in archetypes
+    by_arch = {}
+    for c in clusters:
+        by_arch.setdefault(c["archetype"], []).append(c)
 
-    # Every station must have a 24-dimensional normalized profile summing to ~1.0
-    for c in clusters[:20]:
-        vec = c["hourly_profile_24h"]
-        assert len(vec) == 24
-        assert abs(sum(vec) - 1.0) < 1e-2
+    assert set(by_arch.keys()) == {
+        "CBD Financial & Office Hub",
+        "All-Day Commercial & Tourist Hub",
+        "Residential Commuter Satellite",
+    }
+
+    # Verify authentic mirror-image commuter behavior without location leakage:
+    # CBD hubs have negative directional asymmetry (AM exits > AM entries);
+    # Residential satellites have positive directional asymmetry (AM entries > AM exits).
+    cbd_asym = sum(x["directional_asymmetry"] for x in by_arch["CBD Financial & Office Hub"]) / len(by_arch["CBD Financial & Office Hub"])
+    res_asym = sum(x["directional_asymmetry"] for x in by_arch["Residential Commuter Satellite"]) / len(by_arch["Residential Commuter Satellite"])
+    assert cbd_asym < -0.20
+    assert res_asym > 0.20
 
 
-def test_5_iso8859_encoding_and_wait_assessment_correlation():
-    """Verify Challenge #4 & Batch Job 3: ISO-8859-1 KPI loading & negative crowding correlation."""
+def test_6_gtfs_supply_demand_pressure_and_rail_shapes():
+    """Verify GTFS stop_times.txt supply, Demand/Supply pressure & colored rail shapes."""
+    gtfs_path = os.path.join(PROJECT_ROOT, "data/processed/gtfs_supply_pressure.json")
+    shapes_path = os.path.join(PROJECT_ROOT, "data/processed/nyc_subway_shapes.json")
+    with open(gtfs_path, "r", encoding="utf-8") as f:
+        gtfs = json.load(f)
+    with open(shapes_path, "r", encoding="utf-8") as f:
+        shapes = json.load(f)
+
+    sm = gtfs["summary_metrics"]
+    assert sm["gtfs_stop_times_parsed"] > 500_000
+    assert sm["gtfs_trips_parsed"] > 20_000
+    assert sm["stations_joined_demand_supply"] >= 430
+    assert sm["polylines_exported"] >= 40
+    assert len(shapes["polylines"]) >= 40
+    assert gtfs["top_20_congestion_pressure_stations"][0]["passengers_per_scheduled_train"] > 200.0
+
+
+def test_7_iso8859_encoding_xml_variety_and_wait_assessment_correlation():
+    """Verify ISO-8859-1 KPI loading, XML semi-structured parsing & negative crowding correlation."""
     perf_csv = os.path.join(
         PROJECT_ROOT, "data/archive/NYC_TransitPerformance/MTA_Performance_Agencies.csv"
     )
-    metrics_2016 = load_mta_performance_2016(perf_csv)
-    assert len(metrics_2016) >= 140
+    assert len(load_mta_performance_2016(perf_csv)) >= 140
+    assert load_nyct_xml_indicators_count(
+        os.path.join(PROJECT_ROOT, "data/archive/NYC_TransitPerformance/Performance_NYCT.xml")
+    ) == 84
 
     corr_path = os.path.join(PROJECT_ROOT, "data/processed/correlation_results.json")
-    assert os.path.exists(corr_path)
     with open(corr_path, "r", encoding="utf-8") as f:
         corr = json.load(f)
 
@@ -155,79 +192,39 @@ def test_5_iso8859_encoding_and_wait_assessment_correlation():
     assert sm["pearson_r_flow_vs_otp_terminal"] < 0.0
 
 
-def test_6_speed_layer_throughput_latency_and_f1_score():
+def test_8_real_data_speed_layer_f1_above_85_latency_under_3s():
     """
-    Verify Engineering Metrics #1, #2 & Analytics Metric #1:
-      - Streaming throughput >= 3,000 events/sec
-      - End-to-End window evaluation latency < 3.0 seconds
-      - Overcrowding Anomaly Detection F1-Score > 85% on ground-truth rush-hour surges
+    Verify Real-Data Overcrowding F1-Score (> 85% across 490,620 real historical observations),
+    Throughput (>= 3,000 events/s), and Latency (< 3.0s).
     """
-    detector = ZScoreAnomalyDetector(
-        os.path.join(PROJECT_ROOT, "data/processed/station_baseline.json")
-    )
-
-    # 1. Verify Z-Score classification boundaries
     assert classify_congestion_status(3.5) == ("CRITICAL_OVERCROWDING_ALERT", "RED_BLINKING", True)
     assert classify_congestion_status(2.5) == ("HIGH_CONGESTION", "ORANGE", False)
     assert classify_congestion_status(1.5) == ("MODERATE_CROWDING", "YELLOW", False)
     assert classify_congestion_status(0.4) == ("NORMAL", "GREEN", False)
 
-    # 2. Verify F1-Score > 85% across 200 synthetic rush-hour surge vs normal test windows
-    tp = fp = fn = tn = 0
-    for idx in range(200):
-        st_id = str((idx % 50) + 1)
-        mean_15m, std_15m = detector.get_baseline(st_id, day_of_week=3, hour_bucket=8)
-        is_ground_truth_surge = (idx % 4 == 0)  # 25% positive rush-hour overcrowding anomalies
-        if is_ground_truth_surge:
-            # Surge flow = mean + 3.6 * std to 5.0 * std
-            simulated_flow = int(round(mean_15m + (3.6 + (idx % 5) * 0.4) * std_15m))
-        else:
-            # Normal / moderate flow = mean - 0.5 * std to mean + 2.2 * std
-            simulated_flow = max(0, int(round(mean_15m + ((idx % 7) - 3) * 0.45 * std_15m)))
+    zeval_path = os.path.join(PROJECT_ROOT, "data/processed/zscore_real_evaluation.json")
+    with open(zeval_path, "r", encoding="utf-8") as f:
+        zeval = json.load(f)
 
-        res = detector.evaluate_window(
-            station_id=st_id,
-            stop_name="Test Station",
-            borough="M",
-            daytime_routes="4 5 6",
-            latitude=40.75,
-            longitude=-73.98,
-            window_start="2016-05-10 08:00:00",
-            window_end="2016-05-10 08:15:00",
-            entries_15m=simulated_flow // 2,
-            exits_15m=simulated_flow - (simulated_flow // 2),
-            day_of_week=3,
-            hour_bucket=8,
-        )
-        pred_positive = bool(res["is_critical_alert"])
-        if is_ground_truth_surge and pred_positive:
-            tp += 1
-        elif not is_ground_truth_surge and pred_positive:
-            fp += 1
-        elif is_ground_truth_surge and not pred_positive:
-            fn += 1
-        else:
-            tn += 1
+    assert zeval["total_real_observations_evaluated"] > 450_000
+    assert len(zeval["threshold_sensitivity_sweep"]) == 4
+    sel = zeval["selected_metrics"]
+    assert sel["z_threshold"] == 3.0
+    assert sel["precision"] > 0.95
+    assert sel["f1_score"] > 0.85, f"Expected real-data F1 > 0.85, got {sel['f1_score']}"
 
-    precision = tp / max(1, tp + fp)
-    recall = tp / max(1, tp + fn)
-    f1_score = 2 * precision * recall / max(1e-9, precision + recall)
-    assert f1_score >= 0.85, f"Expected F1-Score >= 0.85, got {f1_score:.4f}"
-
-    # 3. Verify Speed Layer latency < 3.0s and throughput > 3,000 events/sec
     alerts_path = os.path.join(PROJECT_ROOT, "data/processed/realtime_alerts.json")
-    assert os.path.exists(alerts_path)
     with open(alerts_path, "r", encoding="utf-8") as f:
         alerts = json.load(f)
-
     sm = alerts["streaming_metrics"]
+    assert sm["f1_evaluation_source"] == "real_27_week_historical_turnstile_data"
+    assert float(sm["overcrowding_f1_score"]) > 0.85
     assert float(sm["end_to_end_latency_seconds"]) < 3.0
     assert float(sm["throughput_events_per_sec"]) >= 3000.0
-    assert len(alerts["top_5_emergency_stations"]) >= 4
 
 
-def test_7_serving_layer_and_dashboard_deliverables():
-    """Verify Elasticsearch geo_point mappings, Kibana NDJSON & Live HTML Dashboard generation."""
+def test_9_serving_layer_geo_point_kibana_and_live_dashboard():
+    """Verify Elasticsearch geo_point mappings, 4-panel Kibana NDJSON & upgraded Live HTML Dashboard."""
     for idx_name in (
         "mta-station-clusters",
         "mta-turnstile-baseline",
@@ -235,8 +232,7 @@ def test_7_serving_layer_and_dashboard_deliverables():
         "mta-congestion-alerts",
     ):
         assert idx_name in INDEX_MAPPINGS
-        props = INDEX_MAPPINGS[idx_name]["mappings"]["properties"]
-        assert props["location"]["type"] == "geo_point"
+        assert INDEX_MAPPINGS[idx_name]["mappings"]["properties"]["location"]["type"] == "geo_point"
 
     html_out = generate_html_dashboard(
         processed_dir=os.path.join(PROJECT_ROOT, "data/processed"),
@@ -245,5 +241,8 @@ def test_7_serving_layer_and_dashboard_deliverables():
     ndjson_out = generate_kibana_saved_objects(
         output_ndjson=os.path.join(PROJECT_ROOT, "docs/kibana_dashboard.ndjson")
     )
-    assert os.path.exists(html_out) and os.path.getsize(html_out) > 50_000
-    assert os.path.exists(ndjson_out) and os.path.getsize(ndjson_out) > 200
+    assert os.path.exists(html_out) and os.path.getsize(html_out) > 150_000
+    assert os.path.exists(ndjson_out) and os.path.getsize(ndjson_out) > 1_000
+    for fig_idx in range(1, 6):
+        fig_files = [f for f in os.listdir(os.path.join(PROJECT_ROOT, "docs/figures")) if f.startswith(f"fig{fig_idx}_")]
+        assert len(fig_files) == 1

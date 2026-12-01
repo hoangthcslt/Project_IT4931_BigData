@@ -1,0 +1,53 @@
+{
+  "summary": {
+    "months_reconciled": 6,
+    "period": "2016-01 to 2016-06 (Full H1 2016; 1-day partial 2016-07-01 excluded)",
+    "avg_turnstile_coverage_pct": 99.54,
+    "mean_absolute_percentage_error_pct": 0.46,
+    "note": "Cleaned Turnstile ENTRIES reconcile at >99.5% with official MTA Subway Ridership across all 6 full months of H1 2016, confirming minimal distortion from rollover/spike filtering."
+  },
+  "monthly_comparison": [
+    {
+      "year_month": "2016-01",
+      "turnstile_cleaned_entries": 136092191,
+      "mta_official_ridership": 136398047,
+      "turnstile_coverage_pct": 99.78,
+      "relative_diff_pct": 0.22
+    },
+    {
+      "year_month": "2016-02",
+      "turnstile_cleaned_entries": 135938183,
+      "mta_official_ridership": 136664250,
+      "turnstile_coverage_pct": 99.47,
+      "relative_diff_pct": 0.53
+    },
+    {
+      "year_month": "2016-03",
+      "turnstile_cleaned_entries": 155320581,
+      "mta_official_ridership": 156301199,
+      "turnstile_coverage_pct": 99.37,
+      "relative_diff_pct": 0.63
+    },
+    {
+      "year_month": "2016-04",
+      "turnstile_cleaned_entries": 146901167,
+      "mta_official_ridership": 147249614,
+      "turnstile_coverage_pct": 99.76,
+      "relative_diff_pct": 0.24
+    },
+    {
+      "year_month": "2016-05",
+      "turnstile_cleaned_entries": 151038327,
+      "mta_official_ridership": 151920019,
+      "turnstile_coverage_pct": 99.42,
+      "relative_diff_pct": 0.58
+    },
+    {
+      "year_month": "2016-06",
+      "turnstile_cleaned_entries": 150179811,
+      "mta_official_ridership": 151015860,
+      "turnstile_coverage_pct": 99.45,
+      "relative_diff_pct": 0.55
+    }
+  ]
+}

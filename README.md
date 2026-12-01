@@ -148,25 +148,26 @@ Project_IT4931_BigData/
 │   ├── project_status.md           # Tóm tắt hiện trạng & Handoff Guide cho thành viên / AI Agent
 │   ├── live_dashboard.html         # Interactive Live Web Dashboard (Leaflet Map + Chart.js + Stream Sim)
 │   ├── kibana_dashboard.ndjson     # Cấu hình Saved Objects import 1-click vào Kibana
-│   └── figures/                    # Bộ 4 biểu đồ báo cáo độ phân giải cao (1600x1000 PNG)
+│   └── figures/                    # Bộ 5 biểu đồ báo cáo độ phân giải cao (1600x1000 PNG - 100% Real Data)
 ├── src/
 │   ├── ingestion/
 │   │   ├── kafka_producer.py       # Event Simulator phát luồng vào Kafka topic
 │   │   └── flow_interpolator.py    # Thuật toán phân rã lưu lượng 4h thành micro-events
 │   ├── batch/
-│   │   ├── clean_turnstile.py      # PySpark / Local job làm sạch công tơ mét & tính Baseline
-│   │   ├── entity_resolution.py    # Module ánh xạ 100% tên trạm sang Station ID chuẩn
-│   │   ├── kmeans_clustering.py    # Spark MLlib K-Means phân cụm 437 nhà ga metro
-│   │   └── correlation_analysis.py # Phân tích tương quan lưu lượng với MTA Wait Assessment
+│   │   ├── clean_turnstile.py      # Làm sạch công tơ mét, RECOVR AUD, Complex ID, Đối chiếu Ridership & F1 thật
+│   │   ├── entity_resolution.py    # Module ánh xạ 100% tên trạm sang Station ID & GTFS stops (location_type=1)
+│   │   ├── kmeans_clustering.py    # Pure Behavioral K-Means (Entries-Exits PCA, ZERO location bias, Sil=0.6727)
+│   │   ├── gtfs_supply_analysis.py # Khai thác GTFS stop_times & shapes: Cung-Cầu (Pax/Train) & Đường ray màu MTA
+│   │   └── correlation_analysis.py # Phân tích tương quan lưu lượng với MTA Wait Assessment & XML KPI
 │   ├── streaming/
 │   │   ├── stream_processor.py     # Spark Structured Streaming đọc Kafka, tính sliding window 15m
 │   │   └── anomaly_detector.py     # Thuật toán Z-Score phát hiện bất thường quá tải
 │   └── serving/
 │       ├── es_indexer.py           # Đồng bộ Batch Views & Real-time Alerts vào Elasticsearch
-│       ├── dashboard_server.py     # Tạo Live Web Dashboard & chạy FastAPI Server (:8050)
-│       └── generate_report_figures.py # Xuất 4 biểu đồ báo cáo từ kết quả Full-Scale
+│       ├── dashboard_server.py     # Tạo Live Web Dashboard (có 42 đường ray MTA) & chạy FastAPI Server (:8050)
+│       └── generate_report_figures.py # Xuất 5 biểu đồ báo cáo từ kết quả Full-Scale 27 tuần
 ├── tests/
-│   └── test_lambda_pipeline.py     # Bộ 7 kiểm thử tự động Unit & Acceptance Tests (pytest)
+│   └── test_lambda_pipeline.py     # Bộ 9 kiểm thử tự động Unit & Acceptance Tests (pytest 9/9 PASSED)
 └── notebooks/
     └── exploratory_analysis.ipynb  # Khảo sát dữ liệu và trực quan hóa kết quả K-Means & Z-Score
 ```
@@ -232,15 +233,17 @@ python src/ingestion/kafka_producer.py --mode interpolate --rate 3000
 
 ---
 
-## 📈 8. Kết quả thực nghiệm Full-Scale (27 Tuần - 5.254.533 Dòng)
+## 📈 8. Kết quả thực nghiệm Full-Scale (27 Tuần - 5.254.533 Dòng + 554.717 GTFS Schedules)
 
-![K-Means 24h Profiles](docs/figures/fig1_kmeans_24h_profiles.png)
+![Pure Behavioral K-Means 24h Net Directional Wave](docs/figures/fig1_kmeans_24h_profiles.png)
 
-![NYC Subway Geo Clusters & Alerts](docs/figures/fig2_nyc_subway_geo_clusters.png)
+![NYC Subway Geo Topology with Authentic MTA Rail Lines & Alerts](docs/figures/fig2_nyc_subway_geo_clusters.png)
 
 ![Wait Assessment Correlation](docs/figures/fig3_wait_assessment_correlation.png)
 
 ![Speed Layer Z-Score Alerts & Hygiene Funnel](docs/figures/fig4_speed_layer_zscore_alerts.png)
+
+![GTFS Demand-to-Supply Pressure, Ridership Reconciliation & Z-Score F1 Sensitivity](docs/figures/fig5_gtfs_supply_reconciliation_f1.png)
 
 ---
 
