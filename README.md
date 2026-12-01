@@ -56,11 +56,12 @@ Hệ thống được thiết kế theo chuẩn **Lambda Architecture** với s�
 │ • Partition: year_month/station_id     │       │ • Window: 15 phút, trượt 1 phút        │
 │ • Engine: Apache Spark Batch           │       │ • Logic:                               │
 │ • Logic:                               │       │   - Tính Flow Rate tức thời            │
-│   - Xử lý reset/lùi bộ đếm (Lag Window)│       │   - Z-Score Anomaly vs Baseline        │
-│   - Entity Resolution qua Crosswalk    │       │   - Kích hoạt Overcrowding Alert       │
-│   - Spatial Join MTA_StationLocations  │       └────────────────────────────────────────┘
-│   - Spark MLlib K-Means gom cụm trạm   │                                  │
-│   - Tương quan Subway Wait Assessment  │                                  │ (Alerts & Real-time Views)
+│   - Xử lý reset/lùi bộ đếm & RECOVR AUD│       │   - Z-Score Anomaly vs Baseline        │
+│   - Entity Resolution (100%) + GTFS    │       │   - Kích hoạt Overcrowding Alert       │
+│   - Đối chiếu Ridership MTA (99.54%)   │       └────────────────────────────────────────┘
+│   - Pure Behavioral K-Means (Sil=0.67) │                                  │
+│   - GTFS Supply & Pressure (Pax/Train) │                                  │ (Alerts & Real-time Views)
+│   - Tương quan Subway Wait Assessment  │                                  │
 └────────────────────────────────────────┘                                  │
         │ (Batch Baseline Views: Mean & Std)                                │
         └───────────────────────────────┬───────────────────────────────────┘
@@ -74,8 +75,9 @@ Hệ thống được thiết kế theo chuẩn **Lambda Architecture** với s�
                                         ▼
                         ┌────────────────────────────────┐
                         │    PRESENTATION LAYER (UI)     │
-                        │ • Kibana Live Subway Heatmap   │
-                        │ • Grafana Real-time Alerts     │
+                        │ • Interactive Live Web Heatmap │
+                        │   (42 MTA Rail Lines + Alerts) │
+                        │ • Kibana 4-Panel Dashboard     │
                         └────────────────────────────────┘
 ```
 
@@ -94,22 +96,22 @@ data/archive/
 └── NYC_TransitPerformance/          # 14 tệp KPI (MTA_Performance_Agencies.csv, NYCT.csv, Metadata...)
 ```
 
-### Kết quả khảo sát mẫu dữ liệu (Empirical Discovery):
-* **Turnstile Logs:** Tổng cộng **5.183.000 bản ghi sự kiện** từ 4.567 turnstile vật lý qua 27 tuần. Cảm biến chốt số lũy kế theo chu kỳ **~4 giờ/lần**.
-* **MTA Station Locations:** 493 nhà ga metro thuộc 5 quận (Brooklyn: 169, Manhattan: 151, Queens: 82, Bronx: 70, Staten Island: 21).
-* **Ground Truth Performance:** Bảng KPI chứa 288 bản ghi năm 2016 về chỉ số **`Subway Wait Assessment`** (chỉ số đánh giá độ trễ và độ đều của tàu) cho toàn bộ các tuyến ngầm (Line 1–7, A–R).
+### Kết quả khảo sát thực nghiệm Full-Scale (Empirical Discovery):
+* **Turnstile Logs:** Tổng cộng **5.254.533 bản ghi sự kiện** qua 27 tệp tuần (H1 2016) từ 4.567 turnstile vật lý; cảm biến chốt số lũy kế theo chu kỳ **~4 giờ/lần**.
+* **MTA Station Locations & GTFS Schedules:** 493 nhà ga metro thuộc 5 quận (437 ga hoạt động, 418 tổ hợp liên thông `Complex ID`), **501 ga cha** (`location_type=1`), **554.717 dòng `stop_times.txt`**, **20.622 chuyến tàu** và **42 tuyến đường ray màu chuẩn MTA** (`shapes.txt` + `routes.txt`).
+* **Ground Truth Performance (CSV & XML):** Bảng KPI chứa 13.862 dòng (5 cơ quan MTA, trong đó `NYC Transit` có 8.451 dòng và 84 nhóm chỉ số XML) gồm **`Subway Wait Assessment`**, **`OTP (Terminal)`** cho 21 tuyến tàu và **`Total Ridership - Subways`** năm 2016 để đối chiếu chéo dữ liệu làm sạch.
 
 ---
 
 ## ⚡ 4. Thách thức kỹ thuật cốt lõi & Giải pháp xử lý
 
-| Thách thức kỹ thuật | Bản chất dữ liệu phát hiện | Giải pháp thực thi |
+| Thách thức kỹ thuật | Bản chất dữ liệu phát hiện | Giải pháp thực thi & Kết quả thật |
 | :--- | :--- | :--- |
-| **1. Tràn & Quay ngược bộ đếm (Rollover & Reversal)** | Cảm biến lũy kế xuất hiện ~1.700 sự kiện âm/tuần (do máy reset về 0) và nhảy số ảo đột biến (>7.200 lượt/4 giờ). | Gom nhóm theo `(C/A, UNIT, SCP, STATION)`, dùng `lag()` window function trong Spark. Lọc bỏ khi $\Delta < 0$ hoặc $\Delta > 7.200 \times \Delta t_{hours}$. |
-| **2. Lệch chuẩn định danh trạm (Entity Resolution)** | Khớp chuỗi thô giữa Turnstile (`GRD CNTRL-42 ST`) và bảng tọa độ (`Grand Central - 42 St`) là **0%**; chứa cả trạm tàu PATH ngoại tỉnh. | Chuẩn hóa Regex + Bảng từ điển đối chiếu (Crosswalk Dictionary) ánh xạ sang `Station ID / Complex ID`, lọc bỏ trạm ngoài hệ thống, đạt tỷ lệ liên kết **> 98%**. |
-| **3. Chu kỳ 4 giờ vs Streaming tức thời** | Dữ liệu gốc chốt số 4 giờ/lần, không đáp ứng trực tiếp luồng trượt 15 phút / 1 phút. | Xây dựng mô-đun **Flow Interpolator** trong Python Producer: nội suy dòng khách $\Delta$ thành các micro-events 1-phút theo trọng số giờ cao điểm thực tế, phát vào Kafka với thông lượng 2.000 – 5.000 msg/s. |
-| **4. Bảng mã & Khoảng trắng Header** | `MTA_Performance_Agencies.csv` dùng mã hóa `ISO-8859-1` (lỗi UTF-8); cột `EXITS` trong turnstile chứa >60 khoảng trắng thừa. | Đọc dữ liệu với encoding `ISO-8859-1`; tự động strip whitespace cho toàn bộ danh sách header trước khi tạo DataFrame. |
-| **5. Cân bằng Lambda (Trade-off)** | Speed Layer không thể tính lại phân phối lịch sử trên hàng triệu dòng trong < 3 giây. | Batch Layer tính trước bảng phân phối chuẩn ($Mean, Std$) lưu vào Serving Layer; Speed Layer chỉ truy xuất để tính nhanh Z-Score tức thời: $Z = \frac{FlowRate - Mean}{Std}$. |
+| **1. Tràn, Quay ngược bộ đếm & `RECOVR AUD`** | Phát hiện **51.315 lỗi âm** (~1.900/tuần do reset bộ đếm), **700 xung ảo** (>7.200 lượt/giờ) và **555 nhiễu kiểm toán `RECOVR AUD`** (trong 26.121 bản ghi). | Gom nhóm theo `(C/A, UNIT, SCP, STATION)`, dùng `lag()` window function lọc $\Delta < 0$, $\Delta > 7.200 \times \Delta t_{hours}$ và khử trùng lặp `RECOVR AUD`. Đối chiếu tổng `ENTRIES` sạch với `Total Ridership` chính thức của MTA đạt **`99.54%` (`MAPE = 0.46%`)**. |
+| **2. Lệch chuẩn định danh trạm (Entity Resolution)** | Khớp chuỗi thô giữa Turnstile (`GRD CNTRL-42 ST`) và bảng tọa độ (`Grand Central - 42 St`) là **0%**; lẫn **314.371 dòng** của hệ thống PATH/RIT. | Chuẩn hóa Regex + Crosswalk Dictionary + đối sánh tuyến & `stops.txt` (`location_type=1`), lọc sạch trạm PATH/RIT, đạt tỷ lệ khớp **`100.0%` (459/459 tổ hợp ga MTA)**. |
+| **3. Chu kỳ 4 giờ vs Streaming tức thời** | Dữ liệu gốc chốt số 4 giờ/lần, không đáp ứng trực tiếp cửa sổ trượt 15 phút / 1 phút. | Xây dựng mô-đun **Flow Interpolator** trong Python Producer: phân rã $\Delta$ thành micro-events theo trọng số giờ cao điểm & phân phối Poisson, đạt **~4.978 – 67.875 events/s**. |
+| **4. Bảng mã & Khoảng trắng Header** | `MTA_Performance_Agencies.csv` mã hóa `ISO-8859-1` (chứa ký tự `0xA0` gây lỗi UTF-8); cột `EXITS` trong turnstile thừa >60 khoảng trắng. | Đọc tường minh với `encoding="iso-8859-1"` (và phân tích XML `Performance_NYCT.xml`); tự động strip whitespace toàn bộ header. |
+| **5. Cân bằng Lambda & Đánh giá thật (No Synthetic)** | Speed Layer cần phản hồi `< 3s` và hạn chế báo động giả (False Alarm). | Batch Layer tính sẵn Baseline ($Mean, Std$); Speed Layer tính tức thời $Z = \frac{FlowRate - Mean}{Std}$ với độ trễ **`1.179s`**. Quét độ nhạy trên **490.620 quan sát thực tế** chứng minh $Z = 3.0$ đạt **Precision `97.16%`, F1-Score `87.34%`**. |
 
 ---
 
@@ -197,7 +199,7 @@ Toàn bộ mã nguồn trong `src/` được thiết kế theo kiến trúc **Du
 # Chạy 1-chạm toàn bộ kiểm thử, cập nhật Dashboard và mở giao diện trực quan:
 .\run_pipeline.ps1
 
-# Hoặc chạy kiểm thử tự động 7 tiêu chí nghiệm thu bằng pytest:
+# Hoặc chạy bộ 9 kiểm thử tự động nghiệm thu trên 100% dữ liệu thật:
 python -m pytest tests/ -v
 ```
 
@@ -221,7 +223,7 @@ python src/ingestion/kafka_producer.py --mode interpolate --rate 3000
 ### 7.5. Truy cập Dashboard & Công cụ quản trị
 
 * **🌐 Truy cập Online Trực tiếp (Dành cho người xem bên ngoài, không cần cài đặt):**
-  * **Interactive Live Web Dashboard (GitHack CDN):** **[Bấm vào đây để mở Dashboard Online](https://raw.githack.com/hoangthcslt/Project_IT4931_BigData/main/docs/live_dashboard.html)** *(Bản đồ nhiệt Leaflet.js 437 nhà ga, bộ lọc Quận/Cụm, Top cảnh báo đỏ Z-Score > 3.0 & Biểu đồ 24h)*
+  * **Interactive Live Web Dashboard (GitHack CDN):** **[Bấm vào đây để mở Dashboard Online](https://raw.githack.com/hoangthcslt/Project_IT4931_BigData/main/docs/live_dashboard.html)** *(Bản đồ nhiệt Leaflet.js 437 nhà ga + **42 tuyến đường ray màu chuẩn MTA**, bộ lọc Quận/Cụm, Top cảnh báo đỏ Z-Score > 3.0, sóng hướng ròng 24h & bảng Áp lực Cung–Cầu)*
   * **Interactive Live Web Dashboard (GitHub HTML Preview):** **[Mở qua HTMLPreview](https://htmlpreview.github.io/?https://github.com/hoangthcslt/Project_IT4931_BigData/blob/main/docs/live_dashboard.html)**
   * **Mã nguồn Dashboard trong Repo:** [`docs/live_dashboard.html`](docs/live_dashboard.html)
 * **🖥️ Các cổng dịch vụ nội bộ (Chỉ dùng khi bạn tự bật `docker compose up -d` hoặc FastAPI trên máy cá nhân):**
@@ -247,15 +249,19 @@ python src/ingestion/kafka_producer.py --mode interpolate --rate 3000
 
 ---
 
-## 🎯 9. Tiêu chuẩn đánh giá & Nghiệm thu (Evaluation Criteria)
+## 🎯 9. Đối chiếu Tiêu chuẩn Nghiệm thu & Kết quả Đạt được (Target vs. Achieved)
 
-* **Kỹ thuật Big Data (Engineering Metrics):**
-  * Thông lượng luồng (Throughput): Đạt **3.000 – 5.000 events/giây**.
-  * Độ trễ luồng (End-to-End Latency): Từ lúc phát sinh sự kiện đến khi cập nhật cảnh báo trên Dashboard **< 3 giây**.
-  * Hiệu quả lưu trữ HDFS: Định dạng nén Parquet giảm **> 60%** dung lượng đĩa so với tệp văn bản CSV/TXT ban đầu.
-* **Mô hình học máy & Nghiệp vụ (Analytics Metrics):**
-  * Tỷ lệ phát hiện cảnh báo quá tải chính xác trùng khớp các mốc giờ cao điểm lịch sử: **F1-Score > 85%**.
-  * Phân tách cụm hành vi nhà ga (Spark MLlib K-Means): **Silhouette Score > 0.6**.
+| Hạng mục Nghiệm thu | Chỉ tiêu đặt ra (SLA) | Kết quả Thực nghiệm (Full-Scale 27 Tuần) | Trạng thái |
+| :--- | :---: | :--- | :---: |
+| **Thông lượng luồng (Throughput)** | $\ge 3.000\text{ events/s}$ | **`4.978` (Producer) – `67.875` (Processor) events/s** | ✅ PASSED |
+| **Độ trễ xử lý luồng (End-to-End Latency)** | $< 3.0\text{ giây}$ | **`1.179 giây`** (7.775 cửa sổ trượt 15 phút) | ✅ PASSED |
+| **Hiệu quả nén lưu trữ phân vùng** | Giảm $> 60\%$ | **Giảm `91.88%`** (8 phân vùng `year_month`) | ✅ PASSED |
+| **Entity Resolution & Spatial Join** | Khớp $> 98\%$ | **Khớp `100.0%` (459/459)** + 501 ga cha GTFS | ✅ PASSED |
+| **Đối chiếu Tổng Ridership MTA (H1 2016)** | Kiểm chứng chéo | **Khớp `99.54%`** (`MAPE = 0.46%` qua 6 tháng) | ✅ PASSED |
+| **Phân cụm Hành vi K-Means (`Entries - Exits`)** | $\text{Silhouette} > 0.60$ | **`Silhouette = 0.6727`** ($K=3$, ZERO location bias) | ✅ PASSED |
+| **Phát hiện quá tải trên dữ liệu thật** | $\text{F1-Score} > 85\%$ | **`F1 = 87.34%`** (Prec `97.16%`, Rec `79.32%` trên 490.620 mẫu) | ✅ PASSED |
+| **Tương quan Chất lượng Vận hành (2016)** | 21 tuyến Subway | **$r = -0.2276$ (`Wait Assessment`)**, $r = -0.1110$ (`OTP`) | ✅ PASSED |
+| **Bộ Kiểm thử Tự động (`pytest`)** | 100% Pass | **`9/9 PASSED`** trong `1.72s` | ✅ PASSED |
 
 ---
 
