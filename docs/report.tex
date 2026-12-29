@@ -70,7 +70,7 @@
 \begin{document}
 
 % ----------------------------------------------------------------------------
-% TRANG BÌA CHUẨN SOICT - ĐHBK HÀ NỘI (THEO MẪU BÁO CÁO ĐỒ ÁN HUST)
+% TRANG BÌA CHUẨN SOICT - ĐHBK HÀ NỘI (GỌN TRONG ĐÚNG 1 TRANG A4)
 % ----------------------------------------------------------------------------
 \begin{titlepage}
     \begin{tikzpicture}[remember picture, overlay]
@@ -85,35 +85,37 @@
     \end{tikzpicture}
 
     \centering
-    \vspace*{0.5cm}
-    {\Large\bfseries ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\[8pt]
-    {\Large\bfseries TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}\\[10pt]
-    \rule{6.2cm}{0.5pt}\\[1.0cm]
+    \vspace*{0.2cm}
+    {\Large\bfseries ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\[6pt]
+    {\Large\bfseries TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}\\[8pt]
+    \rule{6.2cm}{0.5pt}\\[0.7cm]
 
     % Logo trường ĐHBK Hà Nội (upload tại figure/logo.png hoặc figures/logo.png)
-    \includegraphics[width=3.6cm]{logo.png}\\[1.0cm]
+    \includegraphics[width=3.1cm]{logo.png}\\[0.7cm]
 
-    {\LARGE\bfseries BÁO CÁO ĐỒ ÁN MÔN HỌC}\\[8pt]
-    {\large (LƯU TRỮ VÀ XỬ LÝ DỮ LIỆU LỚN -- IT4931)}\\[1.2cm]
+    {\LARGE\bfseries BÁO CÁO BÀI TẬP LỚN MÔN HỌC}\\[6pt]
+    {\large (LƯU TRỮ VÀ XỬ LÝ DỮ LIỆU LỚN -- IT4931)}\\[0.8cm]
 
-    {\Large\bfseries\color{hustred} NYC TRANSIT REAL-TIME PASSENGER FLOW \& OVERCROWDING ANALYTICS:}\\[10pt]
-    {\large\bfseries HỆ THỐNG PHÂN TÍCH LƯU LƯỢNG HÀNH KHÁCH VÀ CẢNH BÁO QUÁ TẢI NHÀ GA THỜI GIAN THỰC DỰA TRÊN KIẾN TRÚC LAMBDA}\\[1.5cm]
+    {\large\bfseries ĐỀ TÀI}\\[6pt]
+    {\Large\bfseries\color{hustred} HỆ THỐNG PHÂN TÍCH LƯU LƯỢNG HÀNH KHÁCH VÀ CẢNH BÁO QUÁ TẢI NHÀ GA THỜI GIAN THỰC DỰA TRÊN KIẾN TRÚC LAMBDA}\\[1.0cm]
 
+    {\normalsize
     \begin{tabular}{>{\bfseries}l l}
-        Giảng viên hướng dẫn: & \underline{\hspace{6.5cm}} \\[6pt]
-        Sinh viên thực hiện:  & 1. Nguyễn Đình Hoàng -- \underline{\hspace{2.6cm}} \\[4pt]
-                              & 2. \underline{\hspace{4.2cm}} -- \underline{\hspace{2.6cm}} \\[4pt]
-                              & 3. \underline{\hspace{4.2cm}} -- \underline{\hspace{2.6cm}} \\[4pt]
-                              & 4. \underline{\hspace{4.2cm}} -- \underline{\hspace{2.6cm}} \\[6pt]
-        Ngành / Khóa:         & Khoa học Máy tính -- K68 \\[4pt]
-        Hệ đào tạo:           & Chính quy \\[4pt]
-        Mã nguồn (GitHub):    & \href{https://github.com/hoangthcslt/Project_IT4931_BigData}{\texttt{github.com/hoangthcslt/Project\_IT4931\_BigData}} \\[4pt]
+        Giảng viên hướng dẫn: & TS. Vũ Tuyết Trinh \\[5pt]
+        Nhóm:                 & Nguyễn Đình Hoàng \\[2pt]
+                              & Nguyễn Bá Hoàng \\[2pt]
+                              & Phan Đức Anh \\[2pt]
+                              & Bế Đình Hoàng Long \\[5pt]
+        Ngành / Khóa:         & Khoa học Máy tính -- K68 \\[3pt]
+        Hệ đào tạo:           & Chính quy \\[3pt]
+        Mã nguồn (GitHub):    & \href{https://github.com/hoangthcslt/Project_IT4931_BigData}{\small\texttt{github.com/hoangthcslt/Project\_IT4931\_BigData}} \\[3pt]
         Live Dashboard:       & \href{https://raw.githack.com/hoangthcslt/Project_IT4931_BigData/main/docs/live_dashboard.html}{Mở trực tuyến qua GitHack CDN}
     \end{tabular}
+    }
 
     \vfill
     {\bfseries HÀ NỘI -- 2026}
-    \vspace*{0.4cm}
+    \vspace*{0.2cm}
 \end{titlepage}
 
 % ----------------------------------------------------------------------------
@@ -156,17 +158,17 @@ Thiết kế tổng thể Kiến trúc Lambda \& hạ tầng 8 container Docker 
 \scriptsize\texttt{docker-compose.yml}\newline \texttt{clean\_turnstile.py}\newline \texttt{stream\_processor.py}\newline \texttt{anomaly\_detector.py}\newline \texttt{tests/}, \texttt{run\_pipeline.ps1} &
 \textbf{37\%} \\
 \midrule
-2 & \textbf{[Thành viên 2]}\newline \textit{(Thu thập \& Chuẩn hóa dữ liệu)} &
+2 & \textbf{Nguyễn Bá Hoàng}\newline \textit{(Thu thập \& Chuẩn hóa dữ liệu)} &
 Khảo sát chi tiết tập dữ liệu nguồn MTA; xây dựng mô-đun chuẩn hóa thực thể trạm kết hợp Regex, Crosswalk Dictionary và GTFS \texttt{stops.txt} (\texttt{location\_type='1'}) đạt 100\% tỷ lệ khớp; xây dựng bộ nội suy dòng khách Poisson và Kafka Producer 2 chế độ (\texttt{interpolate} / \texttt{replay}). &
 \scriptsize\texttt{entity\_resolution.py}\newline \texttt{flow\_interpolator.py}\newline \texttt{kafka\_producer.py}\newline \texttt{exploratory\_analysis.ipynb} &
 21\% \\
 \midrule
-3 & \textbf{[Thành viên 3]}\newline \textit{(Học máy \& Phân tích KPI)} &
+3 & \textbf{Phan Đức Anh}\newline \textit{(Học máy \& Phân tích KPI)} &
 Xây dựng và tinh chỉnh mô hình phân cụm hành vi K-Means thuần túy trên sóng hướng ròng 6D L2-Normalized $(\text{Entries}-\text{Exits})$ + PCA(1D) (đạt Silhouette = 0,6727); xây dựng pipeline đọc dữ liệu KPI \texttt{ISO-8859-1} \& XML phân tích tương quan lưu lượng với \textit{Subway Wait Assessment} và \textit{OTP}. &
 \scriptsize\texttt{kmeans\_clustering.py}\newline \texttt{correlation\_analysis.py}\newline \texttt{station\_clusters.json}\newline \texttt{correlation\_results.json} &
 21\% \\
 \midrule
-4 & \textbf{[Thành viên 4]}\newline \textit{(GTFS, Serving \& Trực quan hóa)} &
+4 & \textbf{Bế Đình Hoàng Long}\newline \textit{(GTFS, Serving \& Trực quan hóa)} &
 Khai thác 37,6 MB dữ liệu GTFS (\texttt{stop\_times.txt}, \texttt{shapes.txt}, \texttt{routes.txt}) tính áp lực Cung--Cầu (\textit{Pax/Train}) và trích xuất 42 tuyến đường ray màu MTA; cấu hình chỉ mục \texttt{geo\_point} Elasticsearch \& Kibana 4-Panel; phát triển \textit{Interactive Live Web Dashboard}, sinh 5 biểu đồ báo cáo và biên soạn tài liệu. &
 \scriptsize\texttt{gtfs\_supply\_analysis.py}\newline \texttt{es\_indexer.py}\newline \texttt{dashboard\_server.py}\newline \texttt{generate\_report\_figures.py}\newline \texttt{docs/} &
 21\% \\
