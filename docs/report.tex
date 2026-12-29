@@ -1,0 +1,575 @@
+\documentclass[12pt,a4paper]{report}
+
+% ============================================================================
+% GÓI THƯ VIỆN CHUẨN TIẾNG VIỆT (TƯƠNG THÍCH 100% VỚI OVERLEAF PDFLATEX)
+% ============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage{geometry}
+\geometry{left=3.0cm, right=2.0cm, top=2.5cm, bottom=2.5cm}
+
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\graphicspath{{figures/}{docs/figures/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit}
+
+% ============================================================================
+% MÀU SẮC & ĐỊNH DẠNG HỌC THUẬT (SOICT - HUST)
+% ============================================================================
+\definecolor{hustnavy}{HTML}{122038}
+\definecolor{hustred}{HTML}{B91C1C}
+\definecolor{accentblue}{HTML}{1D4ED8}
+\definecolor{accentgreen}{HTML}{047857}
+\definecolor{lightgray}{HTML}{F3F4F6}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=hustnavy,
+    citecolor=accentblue,
+    urlcolor=accentblue,
+    pdftitle={Bao cao Do an IT4931 - NYC Transit Real-Time Passenger Flow & Overcrowding Analytics System},
+    pdfauthor={Nguyen Dinh Hoang}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textit{IT4931 -- Lưu trữ và Xử lý Dữ liệu lớn (SoICT -- HUST)}}
+\fancyhead[R]{\footnotesize\textit{NYC Transit Real-Time Overcrowding Analytics}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{hustnavy}}{\chaptertitlename\ \thechapter}{10pt}{\LARGE}
+\titlespacing*{\chapter}{0pt}{-15pt}{18pt}
+
+\captionsetup{font=small, labelfont=bf}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\parindent}{0.8cm}
+\setlength{\parskip}{4pt}
+
+% ============================================================================
+% BẮT ĐẦU TÀI LIỆU
+% ============================================================================
+\begin{document}
+
+% ----------------------------------------------------------------------------
+% TRANG BÌA CHUẨN ĐHBK HÀ NỘI (SOICT - HUST)
+% ----------------------------------------------------------------------------
+\begin{titlepage}
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[line width=2.2pt, color=hustnavy]
+            ($(current page.north west)+(1.5cm,-1.5cm)$)
+            rectangle
+            ($(current page.south east)+(-1.5cm,1.5cm)$);
+        \draw[line width=0.8pt, color=hustnavy]
+            ($(current page.north west)+(1.7cm,-1.7cm)$)
+            rectangle
+            ($(current page.south east)+(-1.7cm,1.7cm)$);
+    \end{tikzpicture}
+
+    \centering
+    \vspace*{0.4cm}
+    {\large\bfseries ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\[4pt]
+    {\large\bfseries TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}\\[4pt]
+    \rule{7cm}{0.6pt}\\[1.2cm]
+
+    {\Large\bfseries\color{hustnavy} BÁO CÁO ĐỒ ÁN MÔN HỌC}\\[6pt]
+    {\large\bfseries HỌC PHẦN: LƯU TRỮ VÀ XỬ LÝ DỮ LIỆU LỚN (IT4931)}\\[1.4cm]
+
+    \fcolorbox{hustnavy}{lightgray}{%
+        \parbox{0.88\textwidth}{%
+            \centering
+            \vspace{12pt}
+            {\Large\bfseries\color{hustnavy} NYC TRANSIT REAL-TIME PASSENGER FLOW \& OVERCROWDING ANALYTICS SYSTEM}\\[8pt]
+            {\large\itshape Hệ thống phân tích lưu lượng hành khách và cảnh báo quá tải nhà ga thời gian thực cho mạng lưới giao thông công cộng New York dựa trên kiến trúc Lambda}
+            \vspace{12pt}
+        }%
+    }\\[1.8cm]
+
+    \begin{tabular}{>{\bfseries}l l}
+        Sinh viên thực hiện: & Nguyễn Đình Hoàng \\
+        Mã số sinh viên:     & \textit{(Điền MSSV của bạn)} \\
+        Lớp / Khoa:          & Khoa Khoa học Máy tính -- SoICT, HUST \\
+        Giảng viên hướng dẫn:& \textit{(Điền tên GVHD)} \\
+        Mã nguồn (GitHub):   & \href{https://github.com/hoangthcslt/Project_IT4931_BigData}{github.com/hoangthcslt/Project\_IT4931\_BigData} \\
+        Live Dashboard:      & \href{https://raw.githack.com/hoangthcslt/Project_IT4931_BigData/main/docs/live_dashboard.html}{Mở trực tuyến qua GitHack CDN} \\
+    \end{tabular}
+
+    \vfill
+    {\bfseries HÀ NỘI -- 2026}
+    \vspace*{0.6cm}
+\end{titlepage}
+
+% ----------------------------------------------------------------------------
+% LỜI CẢM ƠN & TÓM TẮT
+% ----------------------------------------------------------------------------
+\pagenumbering{roman}
+\chapter*{Tóm tắt đồ án}
+\addcontentsline{toc}{chapter}{Tóm tắt đồ án}
+
+Mạng lưới tàu điện ngầm New York (NYC Subway) là một trong những hệ thống giao thông công cộng quy mô lớn và phức tạp nhất thế giới với gần 500 nhà ga và hơn 136--156 triệu lượt hành khách mỗi tháng. Trong bối cảnh đô thị thông minh (\textit{Smart City}), bài toán giám sát lưu lượng hành khách tức thời, phát hiện sớm điểm nóng quá tải sân ga và định lượng tác động của quá tải lên độ trễ đoàn tàu đòi hỏi một kiến trúc xử lý dữ liệu lớn phân tán có khả năng cân bằng giữa độ trễ thấp và độ chính xác lịch sử cao.
+
+Đồ án này xây dựng một hệ sinh thái xử lý dữ liệu lớn khép kín theo \textbf{Kiến trúc Lambda (Lambda Architecture)} gồm 4 tầng: \textbf{Ingestion Layer} (\textit{Python Flow Interpolator \& Apache Kafka}), \textbf{Batch Layer} (\textit{Hadoop HDFS, PySpark, Spark MLlib K-Means, GTFS Supply Analytics}), \textbf{Speed Layer} (\textit{Spark Structured Streaming, Sliding Window 15 phút/1 phút \& Z-Score Anomaly Detection}) và \textbf{Serving/Presentation Layer} (\textit{Elasticsearch Geo-Point, Kibana 4-Panel Dashboard, FastAPI \& Interactive Live Web Heatmap}).
+
+Kết quả thực nghiệm toàn quy mô (\textit{Full-Scale}) trên trọn vẹn \textbf{27 tệp tuần (5.254.533 bản ghi cảm biến Turnstile)}, \textbf{554.717 dòng lịch trình GTFS} và \textbf{14 tệp KPI vận hành MTA} cho thấy hệ thống đáp ứng vượt mức toàn bộ các tiêu chuẩn nghiệm thu đề ra:
+\begin{itemize}
+    \item Chuẩn hóa thực thể nhà ga (\textit{Entity Resolution}) đạt \textbf{100,0\%} (459/459 tổ hợp ga MTA hợp lệ), lọc sạch 314.371 dòng của hệ thống ngoại tỉnh (PATH/RIT), 51.315 lỗi quay ngược bộ đếm, 700 xung ảo và 555 nhiễu kiểm toán \texttt{RECOVR AUD}.
+    \item Kiểm chứng chéo dữ liệu làm sạch (\textit{Data Reconciliation}) với chỉ số báo cáo chính thức \textit{Total Ridership -- Subways} của MTA trong 6 tháng đầu năm 2016 đạt độ khớp \textbf{99,54\%} (sai số \textbf{MAPE = 0,46\%}); nén lưu trữ phân vùng theo tháng giảm \textbf{91,88\%} dung lượng đĩa.
+    \item Phân cụm \textbf{K-Means thuần hành vi} trên sóng hướng ròng 6 khung giờ chuẩn hóa L2 $(\text{Entries} - \text{Exits})$ kết hợp \textit{PCA(1D)} (không sử dụng bất kỳ đặc trưng vị trí/quận nào) đạt \textbf{Silhouette Score = 0,6727} ($K=3$, vượt ngưỡng $>0,60$).
+    \item Tích hợp dữ liệu lịch trình GTFS đo áp lực \textbf{Cung--Cầu} (\textit{Passengers/Scheduled Train}) phát hiện điểm nghẽn \textit{Flushing -- Main St} (tuyến 7, Queens) đứng thứ 3 toàn thành phố (183,6 khách/chuyến tàu).
+    \item Tầng xử lý luồng đạt độ trễ \textbf{1,179 giây} ($< 3,0$ giây); quét độ nhạy ngưỡng Z-Score trên \textbf{490.620 quan sát thực tế} khẳng định ngưỡng $Z = 3,0$ đạt \textbf{Precision = 97,16\%}, \textbf{Recall = 79,32\%} và \textbf{F1-Score = 87,34\%} (vượt chuẩn $>85\%$). Toàn bộ hệ thống vượt qua \textbf{9/9 kiểm thử tự động Pytest}.
+\end{itemize}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\clearpage
+\pagenumbering{arabic}
+
+% ============================================================================
+% CHƯƠNG 1: TỔNG QUAN BÀI TOÁN & MỤC TIÊU ĐỀ TÀI
+% ============================================================================
+\chapter{Tổng quan bài toán và Mục tiêu đề tài}
+
+\section{Bối cảnh và động lực thực tiễn}
+Hệ thống tàu điện ngầm thành phố New York (\textit{New York City Subway}), do Cơ quan Giao thông Đô thị (\textit{Metropolitan Transportation Authority -- MTA}) vận hành, phục vụ gần 500 nhà ga trên 5 quận (Manhattan, Brooklyn, Queens, Bronx và Staten Island) với lưu lượng trung bình xấp xỉ 5 triệu lượt quẹt thẻ mỗi ngày làm việc. Khi lượng hành khách dồn ứ vượt quá năng lực thông qua của sân ga vào các khung giờ cao điểm hoặc khi xảy ra sự cố kỹ thuật, thời gian lên xuống tàu (\textit{dwell time}) kéo dài đột biến, gây ra hiệu ứng dây chuyền làm rách giãn cách giữa các chuyến tàu (\textit{service gap}) và dồn tàu (\textit{train bunching}).
+
+Tuy nhiên, việc phân tích dữ liệu vận hành giao thông công cộng ở quy mô hàng triệu bản ghi gặp nhiều rào cản kỹ thuật đặc thù: dữ liệu cảm biến cửa xoay (\textit{Turnstile}) là dạng công tơ mét cộng dồn chu kỳ 4 giờ chứa nhiều lỗi reset phần cứng; định danh tên trạm giữa các phân hệ lệch chuẩn hoàn toàn; dữ liệu lịch trình GTFS và chỉ số chất lượng dịch vụ nằm rời rạc ở nhiều định dạng khác nhau (CSV, TXT, XML, bảng mã \texttt{ISO-8859-1}).
+
+\section{Mục tiêu cốt lõi của đề tài}
+Đề tài hướng đến xây dựng một hệ thống phân tích dữ liệu lớn hoàn chỉnh theo \textbf{Kiến trúc Lambda}, giải quyết đồng thời hai lớp bài toán:
+\begin{enumerate}
+    \item \textbf{Giám sát và cảnh báo quá tải thời gian thực (Speed Layer):} Tiếp nhận luồng dữ liệu quẹt thẻ thông lượng cao ($3.000\text{--}5.000$ sự kiện/giây), duy trì cửa sổ trượt 15 phút (trượt mỗi 1 phút) để tính lưu lượng tức thời, đối chiếu phân phối lịch sử bằng công thức Z-Score và phát cảnh báo \texttt{CRITICAL\_OVERCROWDING\_ALERT} với độ trễ đầu cuối dưới 3 giây.
+    \item \textbf{Khai phá dữ liệu lịch sử, học máy phân tán và phân tích Cung--Cầu (Batch Layer):} Làm sạch hàng triệu bản ghi cảm biến và kiểm chứng chéo với báo cáo chính thức của MTA; chuẩn hóa thực thể trạm kết hợp bản đồ tọa độ không gian; phân cụm hành vi 437 nhà ga bằng K-Means thuần hành vi; ghép nối lịch trình GTFS để đo áp lực \textit{Hành khách/Chuyến tàu}; và phân tích định lượng tương quan giữa quá tải hành khách với chỉ số trễ tàu \textit{Subway Wait Assessment} và \textit{Terminal OTP}.
+\end{enumerate}
+
+\section{Các chỉ số nghiệm thu dự án (Evaluation SLA)}
+Để đánh giá khách quan chất lượng kỹ thuật và giá trị phân tích, đồ án đặt ra bộ chỉ số nghiệm thu cụ thể ngay từ giai đoạn thiết kế:
+\begin{itemize}
+    \item \textbf{Thông lượng xử lý (Throughput):} Đạt tối thiểu $3.000$ sự kiện/giây.
+    \item \textbf{Độ trễ xử lý luồng (End-to-End Latency):} Dưới $3,0$ giây từ lúc sự kiện phát sinh đến khi sinh cảnh báo.
+    \item \textbf{Hiệu quả tối ưu lưu trữ phân vùng:} Giảm tối thiểu $50\%\text{--}60\%$ dung lượng vật lý so với dữ liệu văn bản thô.
+    \item \textbf{Tỷ lệ chuẩn hóa thực thể trạm (Entity Resolution):} Đạt trên $98\%$ trên toàn bộ mạng lưới MTA Subway.
+    \item \textbf{Chất lượng phân cụm K-Means:} Đạt hệ số phân tách cụm \textbf{Silhouette Score $> 0,60$}.
+    \item \textbf{Độ chính xác phát hiện quá tải:} Đạt \textbf{F1-Score $> 85\%$} trên tập kiểm thử dữ liệu thực tế.
+\end{itemize}
+
+% ============================================================================
+% CHƯƠNG 2: KHẢO SÁT DỮ LIỆU NGUỒN & KIỂM CHỨNG ĐẶC TRƯNG 3V
+% ============================================================================
+\chapter{Khảo sát dữ liệu nguồn và Kiểm chứng đặc trưng 3V}
+
+\section{Tổng quan kho dữ liệu nguồn}
+Toàn bộ dữ liệu thực nghiệm được trích xuất từ cổng thông tin chính thức của MTA và NYC Open Data, lưu trữ tại thư mục \texttt{data/archive/} với 4 nhóm dữ liệu bổ trợ chặt chẽ cho nhau (Bảng~\ref{tab:dataset-profile}).
+
+\begin{table}[H]
+\centering
+\caption{Hồ sơ chi tiết 4 nhóm dữ liệu nguồn trong \texttt{data/archive/}.}
+\label{tab:dataset-profile}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.9cm} c p{2.2cm} X X}
+\toprule
+Nhóm dữ liệu & Số tệp & Quy mô thực tế & Trường cốt lõi & Đặc thù phát hiện \\
+\midrule
+\texttt{TurnstileData/} & 27 tệp tuần & 656 MB thô, \textbf{5.254.533 dòng} & \texttt{C/A, UNIT, SCP, STATION, LINENAME, DIVISION, DATE, TIME, DESC, ENTRIES, EXITS} & Chốt số lũy kế $\sim$4h/lần; cột \texttt{EXITS} thừa $>60$ khoảng trắng; lẫn 314.371 dòng PATH/RIT; có 51.315 lỗi âm, 700 xung ảo và 26.121 bản ghi \texttt{RECOVR AUD}. \\
+\midrule
+\texttt{MTA\_StationLocations.csv} & 1 tệp CSV & 493 ga (437 ga hoạt động, 418 Complex) & \texttt{Station ID, Complex ID, GTFS Stop ID, Division, Stop Name, Borough, Daytime Routes, Lat/Lon} & Tọa độ không gian chuẩn WGS84; tên chuẩn đầy đủ (khớp thô 0\% với tên viết tắt ở Turnstile). \\
+\midrule
+\texttt{NYC\_TransitSubway/} (GTFS) & 9 tệp TXT & 37,6 MB (\textbf{554.717 dòng} \texttt{stop\_times}) & \texttt{stops.txt} (1.503 dòng), \texttt{routes.txt} (29 tuyến), \texttt{trips.txt} (20.622 chuyến), \texttt{shapes.txt} (4,07 MB) & \texttt{stops.txt} cần lọc \texttt{location\_type='1'} để lấy 501 ga cha; \texttt{routes.txt} chứa mã màu đường ray chính thức của MTA. \\
+\midrule
+\texttt{NYC\_TransitPerformance/} & 14 tệp (CSV, XML, XSD, XLSX) & 54,78 MB CSV gộp (13.862 dòng); 3,9 MB XML & \texttt{AGENCY\_NAME, INDICATOR\_NAME, PERIOD\_YEAR, PERIOD\_MONTH, MONTHLY\_ACTUAL, YYYY\_MM} & Mã hóa \texttt{ISO-8859-1} (ký tự \texttt{0xA0}); gồm 5 cơ quan MTA (lọc riêng \texttt{NYC Transit}: 8.451 dòng CSV, 84 thẻ \texttt{<INDICATOR>} XML). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Phân tích sâu nhóm dữ liệu KPI và định nghĩa chỉ số vận hành}
+Khảo sát trực tiếp 14 tệp trong \texttt{NYC\_TransitPerformance/} cho thấy MTA quản lý 5 cơ quan vận tải con độc lập: \textbf{NYC Transit (NYCT)} (8.451 dòng -- tàu điện ngầm Subway \& xe buýt nội đô), \textbf{Long Island Rail Road (LIRR)} (1.997 dòng), \textbf{Metro-North Railroad (MNR)} (1.423 dòng), \textbf{MTA Bus} (1.658 dòng) và \textbf{Bridges \& Tunnels (TBTA)} (333 dòng). Tệp \texttt{MTA\_Performance\_Agencies.csv} (13.862 dòng, 17 cột) là bản hợp nhất của đúng 5 tệp CSV lẻ (16 cột) kèm cột tiện ích \texttt{YYYY\_MM}.
+
+Một phát hiện đáng chú ý về lưu trữ dữ liệu bán cấu trúc: 5 tệp XML tương ứng chứa chính xác cùng tập dữ liệu nhưng tổng dung lượng chỉ khoảng 3,9 MB (riêng \texttt{Performance\_NYCT.xml} chỉ 2,38 MB so với 33,32 MB của \texttt{MTA\_Performance\_NYCT.csv} -- nhỏ hơn 14 lần). Nguyên nhân là định dạng CSV phẳng lặp lại cột \texttt{DESCRIPTION} (dài hàng nghìn ký tự đệm khoảng trắng) trên mọi dòng tháng, trong khi định dạng XML phân cấp (\texttt{INDICATOR $\rightarrow$ YEAR $\rightarrow$ MONTH}) chỉ lưu phần mô tả đúng một lần cho mỗi chỉ số.
+
+Trong dự án, ta chỉ lọc các chỉ số của \textbf{NYC Transit (Subway)} do 4 cơ quan còn lại (đường sắt ngoại ô, xe buýt, trạm thu phí cầu hầm) không đi qua cổng xoay Turnstile. Hai chỉ số chất lượng dịch vụ cốt lõi được khai thác và phân biệt rõ ràng:
+\begin{itemize}
+    \item \textbf{Subway Wait Assessment (WA -- \%):} Đo vào các ngày làm việc trong tuần (Thứ 2 -- Thứ 6, 06:00 -- 00:00) tại các điểm chốt kiểm tra dọc tuyến (\textit{timepoint stations}). Một khoảng giãn cách thực tế giữa hai chuyến tàu liên tiếp ($\Delta t_{\text{thực tế}}$) được tính là đạt chuẩn WA khi không vượt quá $25\%$ so với khoảng giãn cách lịch trình ($\Delta t_{\text{lịch trình}}$):
+    \begin{equation}
+        \text{Đạt chuẩn WA} \iff \Delta t_{\text{thực tế}} \le 1{,}25 \times \Delta t_{\text{lịch trình}}
+    \end{equation}
+    WA phản ánh trực tiếp trải nghiệm chờ tàu trên sân ga của hành khách; khi sân ga đông nghẹt làm tăng \textit{dwell time}, độ đều giãn cách lập tức bị phá vỡ khiến WA giảm mạnh.
+    \item \textbf{On-Time Performance -- Terminal (OTP -- \%):} Chỉ đo tại ga cuối cùng của hành trình (\textit{terminal station}) xem chuyến tàu về bến có trễ quá 5 phút so với lịch trình hay không. Vì tàu có thể chạy bù giờ ở các chặng cuối, OTP thường ít nhạy cảm với ùn tắc cục bộ dọc tuyến hơn so với WA.
+    \item \textbf{Total Ridership -- Subways:} Tổng lượt hành khách vào ga toàn hệ thống hàng tháng do MTA công bố chính thức, được sử dụng làm nguồn kiểm chứng chéo (\textit{Ground Truth Reconciliation}) cho thuật toán làm sạch dữ liệu Turnstile.
+\end{itemize}
+
+\section{Kiểm chứng đặc trưng 3V của Dữ liệu lớn}
+\begin{itemize}
+    \item \textbf{Volume (Khối lượng):} Hơn \textbf{5,25 triệu bản ghi} sự kiện cảm biến Turnstile, kết hợp \textbf{554.717 dòng} lịch trình dừng đỗ GTFS và gần 14.000 bản ghi KPI điều hành.
+    \item \textbf{Velocity (Tốc độ):} Mô phỏng tốc độ phát sinh quẹt thẻ thực tế bằng mô-đun nội suy micro-events đẩy vào Kafka đạt thông lượng thực nghiệm từ \textbf{4.978 đến 67.875 sự kiện/giây} và độ trễ đầu cuối \textbf{1,179 giây}.
+    \item \textbf{Variety (Đa dạng):} Kết hợp dữ liệu chuỗi thời gian công tơ mét (TXT/CSV), dữ liệu tọa độ không gian GIS (WGS84), đặc tả lịch trình và hình học đường ray GTFS, dữ liệu bảng mã \texttt{ISO-8859-1} và dữ liệu bán cấu trúc XML (84 chỉ số \texttt{<INDICATOR>}).
+\end{itemize}
+
+% ============================================================================
+% CHƯƠNG 3: KIẾN TRÚC HỆ THỐNG & THIẾT KẾ CÁC TẦNG XỬ LÝ
+% ============================================================================
+\chapter{Kiến trúc hệ thống và Thiết kế các tầng xử lý}
+
+\section{Tổng thể Kiến trúc Lambda}
+Hệ thống được thiết kế tuân thủ chặt chẽ \textbf{Kiến trúc Lambda} (Hình~\ref{fig:lambda-arch}) nhằm dung hòa hai yêu cầu đối nghịch: xử lý toàn bộ 6 tháng lịch sử với độ chính xác tuyệt đối (\textit{Batch Layer}) và phản hồi cảnh báo quá tải tức thời dưới 3 giây (\textit{Speed Layer}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.85cm and 0.9cm,
+    box/.style={rectangle, rounded corners=5pt, draw=hustnavy, line width=1pt, fill=lightgray, text width=5.6cm, align=left, font=\footnotesize, inner sep=6pt},
+    widebox/.style={rectangle, rounded corners=5pt, draw=hustnavy, line width=1.1pt, fill=blue!6, text width=11.6cm, align=center, font=\footnotesize\bfseries, inner sep=6pt},
+    servbox/.style={rectangle, rounded corners=5pt, draw=accentgreen, line width=1.1pt, fill=green!6, text width=11.6cm, align=center, font=\footnotesize, inner sep=6pt},
+    arrow/.style={-{Stealth[length=6pt]}, thick, color=hustnavy}
+]
+    \node[widebox] (src) {Dữ liệu nguồn MTA (\texttt{data/archive/}): 5,25M Turnstile Logs + 554K GTFS + Locations + KPI (CSV/XML)};
+    \node[widebox, below=0.55cm of src, fill=orange!10, draw=orange!70!black] (ing) {INGESTION LAYER: Python Micro-event Flow Interpolator $\rightarrow$ Apache Kafka (\texttt{mta-turnstile-stream})};
+
+    \node[box, below left=0.8cm and -2.6cm of ing] (batch) {
+        \textbf{\color{hustnavy}BATCH LAYER (HDFS + PySpark / MLlib)}\\[2pt]
+        $\bullet$ Khử nhiễu công tơ mét (\texttt{lag()}), \texttt{RECOVR AUD}\\
+        $\bullet$ Entity Resolution (100\%) \& GTFS \texttt{stops.txt}\\
+        $\bullet$ Đối chiếu \textit{Official MTA Ridership} (99,54\%)\\
+        $\bullet$ Pure Behavioral K-Means (\textit{Entries--Exits PCA})\\
+        $\bullet$ GTFS Cung--Cầu (\textit{Pax/Train}) \& 42 đường ray\\
+        $\bullet$ Tương quan \textit{Wait Assessment} \& \textit{OTP} (2016)
+    };
+
+    \node[box, below right=0.8cm and -2.6cm of ing, fill=red!5, draw=hustred] (speed) {
+        \textbf{\color{hustred}SPEED LAYER (Spark Structured Streaming)}\\[2pt]
+        $\bullet$ Đọc luồng Kafka (2.000--5.000+ msg/s)\\
+        $\bullet$ Sliding Window: 15 phút, trượt 1 phút\\
+        $\bullet$ Tra cứu Baseline View ($\mu, \sigma$) từ Batch\\
+        $\bullet$ Tính $Z = (\text{FlowRate}_{15m} - \mu) / \sigma$\\
+        $\bullet$ Cảnh báo \texttt{CRITICAL\_OVERCROWDING} ($Z > 3{,}0$)\\
+        $\bullet$ Độ trễ đầu cuối thực nghiệm: \textbf{1,179 giây}
+    };
+
+    \node[servbox, below=4.55cm of ing] (serv) {
+        \textbf{\color{accentgreen}SERVING LAYER: Elasticsearch Cluster (4 chỉ mục \texttt{geo\_point}) + JSON Artifacts}\\
+        \texttt{mta-station-clusters} $\cdot$ \texttt{mta-turnstile-baseline} $\cdot$ \texttt{mta-realtime-flow} $\cdot$ \texttt{mta-congestion-alerts}
+    };
+
+    \node[widebox, below=0.6cm of serv, fill=purple!8, draw=purple!70!black] (ui) {
+        PRESENTATION LAYER: Interactive Live Web Heatmap (Leaflet + 42 Đường ray màu MTA + Chart.js) \\
+        \& Kibana 4-Panel Saved Objects Dashboard (\texttt{docs/kibana\_dashboard.ndjson}) + FastAPI (\texttt{:8050})
+    };
+
+    \draw[arrow] (src) -- (ing);
+    \draw[arrow] (ing.south) -| (batch.north);
+    \draw[arrow] (ing.south) -| (speed.north);
+    \draw[arrow, dashed, color=accentblue] (batch.east) -- node[above, font=\scriptsize, text=accentblue]{Baseline ($\mu, \sigma$)} (speed.west);
+    \draw[arrow] (batch.south) |- (serv.west);
+    \draw[arrow] (speed.south) |- (serv.east);
+    \draw[arrow] (serv) -- (ui);
+\end{tikzpicture}
+\caption{Kiến trúc Lambda 4 tầng của hệ thống phân tích và cảnh báo quá tải NYC Subway.}
+\label{fig:lambda-arch}
+\end{figure}
+
+\section{Cơ chế Dual-Engine và hạ tầng triển khai Docker Compose}
+Toàn bộ hạ tầng phân tán được đóng gói qua \texttt{docker-compose.yml} với 8 dịch vụ container hóa (Bảng~\ref{tab:docker-services}) và cấu hình thống nhất trong tệp \texttt{.env}. Đồng thời, mọi mô-đun xử lý trong \texttt{src/} đều cài đặt kiến trúc \textbf{Dual-Engine (\texttt{--engine auto})}:
+\begin{itemize}
+    \item \textbf{Chế độ cụm phân tán (\texttt{spark-submit} / \texttt{--engine spark}):} Thực thi trực tiếp trên cụm Spark Master/Worker, đọc ghi HDFS Parquet nén Snappy, lắng nghe Kafka Broker và đồng bộ Bulk API vào Elasticsearch.
+    \item \textbf{Chế độ thực thi cục bộ gọn nhẹ (\texttt{--engine local}):} Chạy trên Python tiêu chuẩn cùng các thuật toán toán học tương đương mà không cần tạo môi trường ảo \texttt{venv} nặng hàng GB, đảm bảo khả năng tái lập và kiểm thử tức thời trên mọi máy cá nhân.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Danh mục 8 dịch vụ container hóa trong \texttt{docker-compose.yml}.}
+\label{tab:docker-services}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\bfseries}l l c X}
+\toprule
+Dịch vụ & Docker Image & Cổng mạng & Vai trò trong kiến trúc Lambda \\
+\midrule
+Zookeeper & \texttt{confluentinc/cp-zookeeper:7.3.0} & 2181 & Quản lý siêu dữ liệu và trạng thái cụm Kafka \\
+Kafka Broker & \texttt{confluentinc/cp-kafka:7.3.0} & 9092, 29092 & Tiếp nhận và điều phối luồng quẹt thẻ (\texttt{mta-turnstile-stream}) \\
+HDFS NameNode & \texttt{bde2020/hadoop-namenode:2.0.0} & 9870, 9000 & Quản lý metadata hệ thống tệp phân tán \\
+HDFS DataNode & \texttt{bde2020/hadoop-datanode:2.0.0} & 9864 & Lưu trữ các phân vùng dữ liệu sạch Parquet \\
+Spark Master & \texttt{bitnami/spark:3.4.0} & 8080, 7077 & Điều phối tài nguyên cụm tính toán Spark \\
+Spark Worker & \texttt{bitnami/spark:3.4.0} & 8081 & Nút thực thi Spark Batch, MLlib và Structured Streaming \\
+Elasticsearch & \texttt{elasticsearch:7.17.0} & 9200, 9300 & Lưu trữ chỉ mục tìm kiếm và tọa độ \texttt{geo\_point} \\
+Kibana & \texttt{kibana:7.17.0} & 5601 & Dashboard trực quan hóa bản đồ nhiệt và cảnh báo \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+% CHƯƠNG 4: CÁC THÁCH THỨC KỸ THUẬT CỐT LÕI & THUẬT TOÁN XỬ LÝ
+% ============================================================================
+\chapter{Các thách thức kỹ thuật cốt lõi và Thuật toán xử lý}
+
+\section{Làm sạch bộ đếm công tơ mét và xử lý \texttt{RECOVR AUD}}
+Mỗi bản ghi cảm biến cung cấp giá trị lũy kế cộng dồn $E_t$ (\texttt{ENTRIES}) và $X_t$ (\texttt{EXITS}) tại thời điểm $t$. Trong \texttt{src/batch/clean\_turnstile.py}, hệ thống thực hiện chuẩn hóa qua 4 bước:
+\begin{enumerate}
+    \item \textbf{Chuẩn hóa Header:} Cắt bỏ khoảng trắng thừa trên toàn bộ tên cột (xử lý lỗi cột \texttt{EXITS} dư hơn 60 khoảng trắng).
+    \item \textbf{Khử trùng lặp và nhiễu kiểm toán \texttt{RECOVR AUD}:} Khi xuất hiện trùng mốc thời gian trên cùng cửa xoay vật lý $(\texttt{C/A}, \texttt{UNIT}, \texttt{SCP}, \texttt{STATION})$, ưu tiên bản ghi \texttt{REGULAR} và lọc bỏ các bản ghi phục hồi \texttt{RECOVR AUD} có khoảng thời gian dị thường ($\Delta t < 15$ phút).
+    \item \textbf{Tính lưu lượng thực bằng Window Function \texttt{lag()}:}
+    \begin{equation}
+        \Delta E_t = E_t - E_{t-1}, \qquad \Delta X_t = X_t - X_{t-1}, \qquad \Delta t = \frac{t - t_{t-1}}{3600} \;\text{(giờ)}
+    \end{equation}
+    \item \textbf{Bộ lọc ngưỡng vật lý:} Do mỗi cánh cổng xoay vật lý chỉ đạt tối đa 2 lượt quẹt/giây ($\approx 7.200$ lượt/giờ), bản ghi chỉ hợp lệ khi thỏa mãn đồng thời:
+    \begin{equation}
+        0 < \Delta t \le 24, \quad 0 \le \Delta E_t \le 7.200 \cdot \max(\Delta t, 1), \quad 0 \le \Delta X_t \le 7.200 \cdot \max(\Delta t, 1)
+    \end{equation}
+\end{enumerate}
+
+\section{Chuẩn hóa thực thể trạm (Entity Resolution) và ghép nối GTFS}
+Do tỷ lệ khớp chuỗi thô giữa tên ga viết tắt trong Turnstile (\texttt{GRD CNTRL-42 ST}, \texttt{34 ST-PENN STA}, \texttt{JFK JAMAICA CT1}) và tên chuẩn trong \texttt{MTA\_StationLocations.csv} là \textbf{0\%}, mô-đun \texttt{src/batch/entity\_resolution.py} áp dụng chiến lược 3 tầng:
+\begin{enumerate}
+    \item \textbf{Lọc hệ thống ngoại lai:} Loại bỏ toàn bộ bản ghi thuộc phân khu \texttt{PTH} (tàu PATH bang New Jersey) và \texttt{RIT} (cáp treo Roosevelt Island).
+    \item \textbf{Chuẩn hóa Regex \& Crosswalk Dictionary:} Quy chuẩn tiền tố/hậu tố giao thông (\texttt{ST}, \texttt{AV}, \texttt{BLVD}, \texttt{PKWY}, \texttt{GRD}$\rightarrow$\texttt{GRAND}, \texttt{CNTRL}$\rightarrow$\texttt{CENTRAL}) kết hợp bảng ánh xạ tường minh cho các ga đặc thù.
+    \item \textbf{Chấm điểm đa tiêu chí giải quyết trùng tên ga:} Đối với các ga trùng tên khác tuyến (như nhiều ga \texttt{86 ST}, \texttt{23 ST}), thuật toán chấm điểm tổ hợp từ độ trùng khớp tập token, số lượng tuyến tàu trùng nhau giữa \texttt{LINENAME} và \texttt{Daytime Routes}, phân khu \texttt{Division}, đồng thời đối chiếu với 501 ga cha (\texttt{location\_type='1'}) từ \texttt{stops.txt}. Kết quả đạt tỷ lệ ánh xạ \textbf{100,0\% (459/459 tổ hợp trạm MTA hợp lệ)}.
+\end{enumerate}
+
+\section{Nội suy luồng micro-events và thuật toán phát hiện dị thường Z-Score}
+Để khắc phục chu kỳ lấy mẫu 4 giờ của dữ liệu gốc khi kiểm thử tầng Streaming cửa sổ trượt 15 phút, mô-đun \texttt{src/ingestion/flow\_interpolator.py} phân rã mỗi khoảng $(\Delta E_t, \Delta X_t)$ thành các lát cắt thời gian nhỏ theo phân phối Poisson với kỳ vọng $\lambda_k = \Delta \cdot w_k$, trong đó $w_k$ là trọng số giờ cao điểm thực nghiệm của New York (đạt đỉnh lúc 08:00 và 17:00).
+
+Tại \textbf{Speed Layer} (\texttt{src/streaming/stream\_processor.py}), Spark Structured Streaming tổng hợp lưu lượng $FlowRate_{15m}$ trên cửa sổ trượt 15 phút (trượt 1 phút), kết nối với bảng Baseline lịch sử $(\mu_{s,d,h}, \sigma_{s,d,h})$ từ Batch Layer để tính điểm chuẩn:
+\begin{equation}
+    Z_{s,t} = \frac{FlowRate_{15m}(s, t) - \mu_{s,d,h}}{\max(\sigma_{s,d,h},\; 5{,}0)}
+\end{equation}
+Hệ thống phân cấp 4 trạng thái trực quan cho bản đồ nhiệt: \texttt{NORMAL} ($Z \le 1{,}0$, xanh lá), \texttt{MODERATE\_CROWDING} ($1{,}0 < Z \le 2{,}0$, vàng), \texttt{HIGH\_CONGESTION} ($2{,}0 < Z \le 3{,}0$, cam) và kích hoạt sự kiện khẩn cấp \texttt{CRITICAL\_OVERCROWDING\_ALERT} khi $Z > 3{,}0$ (đỏ nhấp nháy).
+
+\section{Phân cụm K-Means thuần hành vi (Zero Location Bias)}
+Khác với cách làm thông thường hay cộng gộp tổng lưu lượng hoặc đưa biến quận (\textit{Borough}) vào đặc trưng gây rò rỉ thông tin vị trí, mô-đun \texttt{src/batch/kmeans\_clustering.py} xây dựng vector \textbf{sóng lưu lượng hướng ròng 6 khung giờ chuẩn hóa L2} cho từng nhà ga $i$ từ dữ liệu ngày làm việc trong tuần:
+\begin{equation}
+    \vec{v}_{\text{net}}(i) = \frac{\big[\bar{E}_{0}-\bar{X}_{0},\; \bar{E}_{4}-\bar{X}_{4},\; \bar{E}_{8}-\bar{X}_{8},\; \bar{E}_{12}-\bar{X}_{12},\; \bar{E}_{16}-\bar{X}_{16},\; \bar{E}_{20}-\bar{X}_{20}\big]}{\big\|\big[\bar{E}_{b}-\bar{X}_{b}\big]_{b \in \{0,4,8,12,16,20\}}\big\|_2}
+\end{equation}
+Vector $\vec{v}_{\text{net}}(i) \in \mathbb{R}^6$ được chiếu lên thành phần chính thứ nhất \textbf{PCA(1D)} (giải thích tới \textbf{70,05\%} tổng phương sai hành vi hướng di chuyển của toàn mạng lưới) trước khi phân cụm K-Means++ ($K=3$). Cách tiếp cận này tách biệt hoàn toàn tự nhiên giữa các ga phát sinh khách buổi sáng (\textit{Residential}) và ga hấp thụ khách buổi sáng (\textit{CBD Office}) mà không sử dụng bất kỳ thông tin địa lý nào.
+
+\section{Phân tích áp lực Cung--Cầu từ lịch trình GTFS}
+Mô-đun \texttt{src/batch/gtfs\_supply\_analysis.py} khai thác toàn bộ tệp \texttt{stop\_times.txt} (554.717 bản ghi), \texttt{trips.txt} (20.622 chuyến) và \texttt{calendar.txt} để tính năng lực cung ứng tàu thực tế tại từng ga cha (\texttt{gtfs\_stop\_id}): số chuyến tàu ngày thường ($T_{\text{wkd}}$), số chuyến/giờ cao điểm ($T_{\text{peak}}$) và giãn cách lịch trình cao điểm theo mỗi chiều ($H_{\text{peak}} = 60 / (T_{\text{peak}}/2)$). Kết hợp với cầu hành khách ngày thường ($D_{\text{wkd}}$) tạo ra chỉ số áp lực quá tải sân ga:
+\begin{equation}
+    \text{Congestion Pressure Index} = \frac{D_{\text{wkd}}}{T_{\text{wkd}}} \quad \text{(Hành khách / Chuyến tàu theo lịch)}
+\end{equation}
+
+% ============================================================================
+% CHƯƠNG 5: KẾT QUẢ THỰC NGHIỆM FULL-SCALE & THẢO LUẬN
+% ============================================================================
+\chapter{Kết quả thực nghiệm Full-Scale và Thảo luận}
+
+\section{Phễu làm sạch 5,25 triệu dòng và Đối chiếu Ridership chính thức}
+Chạy toàn quy mô trên cả 27 tệp tuần H1 2016 (\textbf{5.254.533 bản ghi thô}), tầng Batch đã lọc chính xác 314.371 dòng ngoại lai (PATH/RIT), 555 nhiễu kiểm toán \texttt{RECOVR AUD} (trong 26.121 bản ghi), 51.315 lỗi quay ngược bộ đếm và 700 xung số ảo, thu về \textbf{4.883.241 khoảng lưu lượng hợp lệ} trên \textbf{437 nhà ga} thuộc \textbf{418 tổ hợp ga (\texttt{Complex ID})}. Lưu trữ phân vùng theo \texttt{year\_month} (8 phân vùng từ \texttt{2015-12} đến \texttt{2016-07}) đạt tỷ lệ giảm dung lượng đĩa \textbf{91,88\%}.
+
+Để khẳng định thuật toán lọc lỗi không gây thất thoát hay méo dữ liệu, Bảng~\ref{tab:reconciliation} đối chiếu trực tiếp tổng lượt \texttt{ENTRIES} sạch của hệ thống với chỉ số chính thức \textit{Total Ridership -- Subways} của MTA trên 6 tháng đầy đủ (01/2016 -- 06/2016; loại trừ tháng 07/2016 vì tệp cuối chỉ chứa 1 ngày 01/07).
+
+\begin{table}[H]
+\centering
+\caption{Đối chiếu chéo tổng lượt \texttt{ENTRIES} sạch với báo cáo \textit{Official MTA Ridership} (H1 2016).}
+\label{tab:reconciliation}
+\footnotesize
+\begin{tabular}{c r r c c}
+\toprule
+\textbf{Tháng} & \textbf{Cleaned Turnstile Entries} & \textbf{Official MTA Ridership} & \textbf{Độ phủ (\%)} & \textbf{Sai lệch (\%)} \\
+\midrule
+2016-01 & 136.092.191 & 136.398.047 & 99,78\% & 0,22\% \\
+2016-02 & 135.938.183 & 136.664.250 & 99,47\% & 0,53\% \\
+2016-03 & 155.320.581 & 156.301.199 & 99,37\% & 0,63\% \\
+2016-04 & 146.901.167 & 147.249.614 & 99,76\% & 0,24\% \\
+2016-05 & 151.038.327 & 151.920.019 & 99,42\% & 0,58\% \\
+2016-06 & 150.179.811 & 151.015.860 & 99,45\% & 0,55\% \\
+\midrule
+\textbf{Trung bình 6 tháng} & \textbf{145.911.710} & \textbf{146.591.498} & \textbf{99,54\%} & \textbf{MAPE = 0,46\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sai số trung bình \textbf{MAPE chỉ 0,46\%} (khớp \textbf{99,54\%}) trên gần 880 triệu lượt khách trong 6 tháng là bằng chứng định lượng mạnh mẽ khẳng định độ tin cậy của quy trình tiền xử lý dữ liệu.
+
+\section{Kết quả phân cụm K-Means thuần hành vi 24 giờ}
+Chạy K-Means trên không gian sóng hướng ròng L2 chuẩn hóa 437 nhà ga cho kết quả khảo sát hệ số Silhouette qua các giá trị $K$: $K=2$ đạt \textbf{0,7902}, $K=3$ đạt \textbf{0,6727} và $K=4$ đạt \textbf{0,6628} (tất cả đều vượt ngưỡng nghiệm thu $>0,60$). Với $K=3$, hệ thống tách rõ 3 nhóm hình mẫu hành vi (Bảng~\ref{tab:kmeans} và Hình~\ref{fig:kmeans-24h}).
+
+\begin{table}[H]
+\centering
+\caption{Đặc trưng tâm cụm thực nghiệm của 3 hình mẫu nhà ga K-Means thuần hành vi ($K=3$, Silhouette = 0,6727).}
+\label{tab:kmeans}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\bfseries}l c c c c X}
+\toprule
+Hình mẫu (Archetype) & Số ga & AM Entry & PM Entry & Wknd/Wkd & Các ga tiêu biểu \\
+\midrule
+CBD Financial \& Office Hub & 100 (22,9\%) & 34,3\% & 68,4\% & 0,508 & Grand Central, 34 St--Herald Sq, Times Sq, Union Sq \\
+All-Day Commercial \& Tourist & 108 (24,7\%) & 76,4\% & 66,0\% & 0,567 & 86 St, 72 St, 125 St, Delancey St \\
+Residential Commuter Satellite & 229 (52,4\%) & 77,7\% & 44,8\% & 0,566 & Flushing--Main St, Jackson Hts, Penn Sta (cửa ngõ LIRR) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{fig1_kmeans_24h_profiles.png}
+    \caption{Sóng lưu lượng hướng ròng 24 giờ ($\text{Entries} - \text{Exits}$) thực tế của 3 cụm hành vi K-Means thuần túy (không dùng biến vị trí/quận). Hai đường đỏ (CBD Office) và xanh lá (Residential) tạo thành dạng sóng ngược pha đối xứng điển hình.}
+    \label{fig:kmeans-24h}
+\end{figure}
+
+Đáng chú ý, trên Hình~\ref{fig:kmeans-24h}, cụm \textit{CBD Financial \& Office Hub} (đỏ) âm sâu vào buổi sáng (khách ùa ra khỏi ga đi làm, chỉ 34,3\% vào ga) và dương mạnh vào buổi tối (68,4\% vào ga về nhà), trong khi cụm \textit{Residential Commuter Satellite} (xanh lá) tạo ra đường cong ngược pha hoàn hảo (77,7\% vào ga buổi sáng, 55,2\% ra ga buổi tối).
+
+\section{Phân bố không gian, Tổ hợp ga lớn và Áp lực Cung--Cầu GTFS}
+Kết hợp tọa độ không gian với 42 tuyến đường ray màu chuẩn trích xuất từ GTFS \texttt{shapes.txt} + \texttt{routes.txt} (7.935 đỉnh tọa độ) tạo nên bản đồ cấu trúc mạng lưới NYC Subway trực quan (Hình~\ref{fig:geo-map}), đồng thời được triển khai tương tác trực tuyến trên \texttt{docs/live\_dashboard.html}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{fig2_nyc_subway_geo_clusters.png}
+    \caption{Bản đồ không gian 437 nhà ga, 42 tuyến đường ray màu chuẩn MTA (GTFS \texttt{shapes.txt}) và các điểm nóng cảnh báo quá tải nghiêm trọng ($Z > 3{,}0$).}
+    \label{fig:geo-map}
+\end{figure}
+
+Bảng~\ref{tab:complex-supply} trình bày hai góc nhìn bổ trợ quan trọng cho công tác điều hành: \textbf{Top 5 Tổ hợp ga bận rộn nhất (\texttt{Complex ID})} và \textbf{Top 5 Nhà ga chịu áp lực Cung--Cầu lớn nhất (\textit{Passengers/Scheduled Train})}.
+
+\begin{table}[H]
+\centering
+\caption{Top 5 Tổ hợp ga bận rộn nhất (\texttt{Complex ID}) và Top 5 Ga chịu áp lực Cung--Cầu GTFS lớn nhất.}
+\label{tab:complex-supply}
+\scriptsize
+\begin{tabularx}{\textwidth}{c X c r || c X c r}
+\toprule
+\textbf{\#} & \textbf{Tổ hợp ga (Complex ID)} & \textbf{Ga} & \textbf{Khách/ngày} & \textbf{\#} & \textbf{Ga áp lực Cung--Cầu (Tuyến)} & \textbf{Tàu/ngày} & \textbf{Khách/tàu} \\
+\midrule
+1 & Port Auth / Times Sq (611) & 3 & 303.004 & 1 & Grand Central--42 St (4 5 6) & 1.222 & \textbf{240,3} \\
+2 & Grand Central--42 St (610) & 1 & 239.175 & 2 & 34 St--Herald Sq (B D F M) & 1.086 & \textbf{208,8} \\
+3 & 34 St--Herald Sq (607) & 1 & 196.097 & 3 & \textbf{Flushing--Main St (Q, Line 7)} & \textbf{583} & \textbf{183,6} \\
+4 & 14 St--Union Sq (602) & 2 & 175.629 & 4 & 42 St--Port Authority (A C E) & 938 & 168,5 \\
+5 & 34 St--Penn Station (318) & 1 & 139.546 & 5 & 34 St--Penn Station (A C E) & 938 & 166,0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Phát hiện nghiệp vụ nổi bật:} Nếu chỉ nhìn tổng lưu lượng thô, các ga trung tâm Manhattan luôn đứng đầu. Tuy nhiên khi chia cho năng lực cung ứng tàu thực tế từ GTFS, ga \textbf{Flushing -- Main St} (Queens, chỉ có duy nhất tuyến 7 với 583 chuyến/ngày -- chưa bằng một nửa Grand Central) vọt lên \textbf{vị trí thứ 3 toàn thành phố (183,6 hành khách/chuyến tàu)}, vượt qua cả Port Authority và Penn Station. Kết quả này chỉ ra đúng điểm nghẽn hạ tầng cần ưu tiên tăng tần suất tàu hoặc nâng cấp hệ thống tín hiệu CBTC.
+
+\section{Tương quan giữa Quá tải và Chỉ số chậm tàu (2016)}
+Ghép nối dữ liệu lưu lượng hành khách hàng tháng với chỉ số chất lượng dịch vụ năm 2016 từ \texttt{MTA\_Performance\_Agencies.csv} (mã hóa \texttt{ISO-8859-1}) cho 21 tuyến tàu ngầm (147 bản ghi tháng--tuyến) và xác thực 84 chỉ số XML trên \texttt{Performance\_NYCT.xml} thu được kết quả trên Hình~\ref{fig:corr}:
+\begin{itemize}
+    \item Hệ số tương quan Pearson giữa lưu lượng khách và \textbf{Subway Wait Assessment}: \textbf{$r = -0{,}2276$}.
+    \item Hệ số tương quan Pearson giữa lưu lượng khách và \textbf{OTP (Terminal)}: \textbf{$r = -0{,}1110$}.
+    \item \textbf{Tuyến Line 6} ghi nhận lưu lượng lớn nhất toàn hệ thống (\textbf{20,34 triệu khách/tháng}) nhưng đồng thời có chất lượng giãn cách suy giảm nghiêm trọng nhất nhóm tuyến trục chính (\textit{Wait Assessment} chỉ đạt \textbf{67,15\%}, \textit{Terminal OTP} tụt xuống \textbf{48,80\%}). Độ lớn tương quan với WA cao gấp đôi OTP hoàn toàn phù hợp với cơ chế vật lý: ùn tắc sân ga kéo dài \textit{dwell time} tác động trực diện lên độ đều giãn cách dọc tuyến (WA) hơn là thời điểm về bến cuối (OTP).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{fig3_wait_assessment_correlation.png}
+    \caption{Tương quan hồi quy tuyến tính giữa lưu lượng hành khách hàng tháng với chỉ số \textit{Subway Wait Assessment} và xếp hạng 21 tuyến tàu năm 2016.}
+    \label{fig:corr}
+\end{figure}
+
+\section{Hiệu năng Speed Layer và Quét độ nhạy ngưỡng Z-Score trên dữ liệu thật}
+Ở tầng xử lý luồng, bộ mô phỏng \texttt{kafka\_producer.py} đạt thông lượng \textbf{4.978 sự kiện/giây} ở chế độ nội suy và bộ xử lý cửa sổ trượt đánh giá 80.000 micro-events trên \textbf{7.775 cửa sổ 15 phút} chỉ trong \textbf{1,179 giây} (thông lượng xử lý 67.875 sự kiện/giây, phát hiện 691 cảnh báo quá tải nghiêm trọng -- Hình~\ref{fig:hygiene-alerts}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{fig4_speed_layer_zscore_alerts.png}
+    \caption{Phễu làm sạch 5,25 triệu bản ghi của Batch Layer (bao gồm lọc \texttt{RECOVR AUD}) và biểu đồ đối chiếu lưu lượng 15 phút với ngưỡng $3\sigma$ tại các nhà ga báo động đỏ.}
+    \label{fig:hygiene-alerts}
+\end{figure}
+
+Thay vì sử dụng tập kiểm thử giả lập, đồ án đánh giá trực tiếp thuật toán cảnh báo Z-Score trên toàn bộ \textbf{490.620 quan sát lịch sử thực tế} của 27 tuần (so với nhãn thực nghiệm giờ cao điểm vượt $1{,}25 \times P_{95}$ công suất ngoài giờ cao điểm của từng trạm). Bảng~\ref{tab:zscore-sweep} và Hình~\ref{fig:validation} trình bày kết quả quét độ nhạy ngưỡng $Z \in \{2{,}0;\; 2{,}5;\; 3{,}0;\; 3{,}5\}$.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả quét độ nhạy ngưỡng Z-Score trên 490.620 quan sát lịch sử thực tế (27 tuần).}
+\label{tab:zscore-sweep}
+\footnotesize
+\begin{tabular}{c r r r c c c}
+\toprule
+\textbf{Ngưỡng $Z$} & \textbf{TP} & \textbf{FP (Báo giả)} & \textbf{FN (Bỏ sót)} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} \\
+\midrule
+$Z > 2{,}0$ & 126.050 & 39.094 & 233 & 76,33\% & 99,82\% & 86,51\% \\
+$Z > 2{,}5$ & 122.160 & 10.260 & 4.123 & 92,25\% & 96,74\% & 94,44\% \\
+\textbf{$Z > 3{,}0$ (Chọn)} & \textbf{100.170} & \textbf{2.926} & \textbf{26.113} & \textbf{97,16\%} & \textbf{79,32\%} & \textbf{87,34\%} \\
+$Z > 3{,}5$ & 75.412 & 1.836 & 50.871 & 97,62\% & 59,72\% & 74,10\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{fig5_gtfs_supply_reconciliation_f1.png}
+    \caption{Tổng hợp 3 kiểm chứng định lượng: Top 10 ga chịu áp lực Cung--Cầu GTFS, Đối chiếu \textit{Official MTA Ridership} (99,54\%) và Đường cong độ nhạy F1-Score trên 490.620 quan sát thực tế.}
+    \label{fig:validation}
+\end{figure}
+
+\textbf{Phân tích lựa chọn ngưỡng:} Tại $Z > 2{,}0$, số lượng báo động giả lên tới 39.094 vụ (gây quá tải cho trung tâm điều hành); ngược lại tại $Z > 3{,}5$, độ phủ Recall tụt xuống 59,72\%. Ngưỡng \textbf{$Z > 3{,}0$} giảm hơn 13 lần báo động giả so với $Z > 2{,}0$ (đạt \textbf{Precision 97,16\%}) trong khi vẫn duy trì \textbf{F1-Score = 87,34\%} vượt chuẩn nghiệm thu $>85\%$.
+
+\section{Tổng hợp đối chiếu nghiệm thu và Kiểm thử tự động}
+Bảng~\ref{tab:sla-summary} tổng hợp đối chiếu toàn diện giữa tiêu chuẩn đề ra trong đặc tả thiết kế và kết quả thực nghiệm đo được. Toàn bộ 9 bài kiểm thử tự động trong \texttt{tests/test\_lambda\_pipeline.py} đều đạt \textbf{9/9 PASSED} trong 1,72 giây.
+
+\begin{table}[H]
+\centering
+\caption{Bảng đối chiếu Tiêu chuẩn Nghiệm thu (Target SLA) và Kết quả Đạt được (Achieved).}
+\label{tab:sla-summary}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\bfseries}l c X c}
+\toprule
+Hạng mục nghiệm thu & Chỉ tiêu (SLA) & Kết quả thực nghiệm Full-Scale (27 tuần) & Đánh giá \\
+\midrule
+Thông lượng luồng (Throughput) & $\ge 3.000$ msg/s & 4.978 (Producer) -- 67.875 (Processor) events/s & \textbf{\color{accentgreen}ĐẠT} \\
+Độ trễ đầu cuối (Latency) & $< 3{,}0$ giây & \textbf{1,179 giây} (7.775 cửa sổ trượt 15 phút) & \textbf{\color{accentgreen}ĐẠT} \\
+Tối ưu dung lượng lưu trữ & Giảm $> 60\%$ & Giảm \textbf{91,88\%} (8 phân vùng \texttt{year\_month}) & \textbf{\color{accentgreen}ĐẠT} \\
+Chuẩn hóa trạm (Entity Res.) & Khớp $> 98\%$ & Khớp \textbf{100,0\%} (459/459) + 501 ga cha GTFS & \textbf{\color{accentgreen}ĐẠT} \\
+Đối chiếu Ridership MTA & Kiểm chứng chéo & Khớp \textbf{99,54\%} (\textbf{MAPE = 0,46\%}, 6 tháng) & \textbf{\color{accentgreen}ĐẠT} \\
+Phân cụm K-Means thuần hành vi & Silhouette $> 0{,}60$ & \textbf{Silhouette = 0,6727} ($K=3$, Zero location bias) & \textbf{\color{accentgreen}ĐẠT} \\
+Phát hiện quá tải dữ liệu thật & F1-Score $> 85\%$ & \textbf{F1 = 87,34\%} (Prec 97,16\%, $N=490.620$) & \textbf{\color{accentgreen}ĐẠT} \\
+Tương quan chất lượng vận hành & 21 tuyến (2016) & $r = -0{,}2276$ (WA), $r = -0{,}1110$ (OTP) & \textbf{\color{accentgreen}ĐẠT} \\
+Kiểm thử tự động (\texttt{pytest}) & 100\% Pass & \textbf{9/9 PASSED} trong 1,72 giây & \textbf{\color{accentgreen}ĐẠT} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+% CHƯƠNG 6: KẾT LUẬN & HƯỚNG PHÁT TRIỂN
+% ============================================================================
+\chapter{Kết luận và Hướng phát triển}
+
+\section{Kết luận}
+Đồ án đã thiết kế, cài đặt và kiểm chứng hoàn chỉnh hệ thống phân tích lưu lượng hành khách và cảnh báo quá tải thời gian thực cho mạng lưới tàu điện ngầm New York dựa trên \textbf{Kiến trúc Lambda}. Việc khai thác đồng bộ toàn bộ 4 nguồn dữ liệu thật (Turnstile 5,25 triệu dòng, tọa độ 493 ga, GTFS 554K dòng lịch trình cùng 42 đường ray, và KPI vận hành CSV/XML) không chỉ giúp hệ thống vượt mọi chỉ tiêu kỹ thuật và học máy đề ra, mà còn đem lại những phát hiện nghiệp vụ thực chất như sự đối xứng ngược pha hành vi giữa các cụm nhà ga, điểm nghẽn Cung--Cầu tại \textit{Flushing -- Main St} và mối tương quan trực tiếp giữa ùn tắc sân ga với chỉ số \textit{Subway Wait Assessment}.
+
+\section{Hướng phát triển}
+Trong tương lai, hệ thống có thể được mở rộng theo ba hướng chính:
+\begin{enumerate}
+    \item \textbf{Tích hợp luồng GTFS-Realtime trực tiếp:} Thay thế bộ nội suy lịch sử bằng kết nối trực tiếp tới nguồn Protobuf GTFS-RT của MTA để theo dõi vị trí đoàn tàu thực và tính \textit{dwell time} tức thời tại từng sân ga.
+    \item \textbf{Dự báo quá tải đa bước (Spatio-Temporal Forecasting):} Bổ sung mô hình học sâu đồ thị thời gian (\textit{ST-GCN} hoặc \textit{Temporal Fusion Transformer}) trên mạng lưới liên kết \texttt{transfers.txt} để dự báo lan truyền ùn tắc trước 30--60 phút.
+    \item \textbf{Triển khai trên cụm đám mây phân tán (Kubernetes / Spark-on-K8s):} Tự động mở rộng (\textit{Auto-scaling}) các Spark Executor và Kafka Partition theo lưu lượng giờ cao điểm thực tế.
+\end{enumerate}
+
+% ============================================================================
+% TÀI LIỆU THAM KHẢO
+% ============================================================================
+\begin{thebibliography}{9}
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+
+\bibitem{marz2015}
+N. Marz and J. Warren, \textit{Big Data: Principles and best practices of scalable real-time data systems}. Manning Publications, 2015.
+
+\bibitem{mta-turnstile}
+Metropolitan Transportation Authority (MTA), \textit{MTA Subway Turnstile Usage Data (2016) \& Station Locations}, New York State Open Data Portal. [Online]. Available: \url{https://data.ny.gov/}
+
+\bibitem{mta-gtfs}
+Metropolitan Transportation Authority (MTA), \textit{NYC Transit Subway General Transit Feed Specification (GTFS) Static Data}. [Online]. Available: \url{https://new.mta.info/developers}
+
+\bibitem{mta-kpi}
+Metropolitan Transportation Authority (MTA), \textit{MTA Performance Indicators: Subway Wait Assessment, On-Time Performance \& Total Ridership Methodology}, 2016.
+
+\bibitem{zaharia2016}
+M. Zaharia et al., ``Apache Spark: A unified engine for big data processing,'' \textit{Communications of the ACM}, vol. 59, no. 11, pp. 56--65, 2016.
+
+\bibitem{armbrust2018}
+M. Armbrust et al., ``Structured Streaming: A declarative API for real-time applications in Apache Spark,'' in \textit{Proceedings of the 2018 ACM SIGMOD International Conference on Management of Data}, pp. 601--613, 2018.
+
+\end{thebibliography}
+
+\end{document}

@@ -146,6 +146,7 @@ Project_IT4931_BigData/
 │   ├── archive/                    # Tập dữ liệu nguồn (Turnstile 27 tuần, MTA Locations, GTFS, Performance)
 │   └── processed/                  # Kết quả thực nghiệm Full-Scale 5.25M dòng (Baseline, K-Means, Alerts, Correlation)
 ├── docs/
+│   ├── report.tex                  # Báo cáo tổng kết đồ án LaTeX chuẩn SoICT-HUST (nhúng 5 biểu đồ, sẵn sàng cho Overleaf)
 │   ├── overview.md                 # Tài liệu đặc tả kỹ thuật và kiến trúc chi tiết của dự án
 │   ├── project_status.md           # Tóm tắt hiện trạng & Handoff Guide cho thành viên / AI Agent
 │   ├── live_dashboard.html         # Interactive Live Web Dashboard (Leaflet Map + Chart.js + Stream Sim)

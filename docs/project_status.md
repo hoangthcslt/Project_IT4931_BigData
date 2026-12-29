@@ -43,6 +43,7 @@ Project_IT4931_BigData/
 ├── run_pipeline.ps1                    # Script 1-chạm chạy toàn bộ Pipeline, Pytest & mở Live Dashboard
 ├── requirements.txt                    # Danh sách thư viện Python 3.11+
 ├── docs/
+│   ├── report.tex                      # Báo cáo tổng kết đồ án LaTeX chuẩn SoICT-HUST (Overleaf ready)
 │   ├── overview.md                     # Đặc tả kỹ thuật chi tiết & Kiến trúc Lambda của dự án
 │   ├── project_status.md               # [FILE NÀY] Tóm tắt hiện trạng & Handoff cho Agent/Team
 │   ├── live_dashboard.html             # Interactive Live Web Dashboard (Leaflet Map + Chart.js + Live Sim)
