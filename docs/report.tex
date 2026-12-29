@@ -10,7 +10,7 @@
 
 \usepackage{amsmath, amssymb}
 \usepackage{graphicx}
-\graphicspath{{figures/}{docs/figures/}}
+\graphicspath{{figures/}{figure/}{docs/figures/}}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{array}
@@ -29,8 +29,8 @@
 % ============================================================================
 % MÀU SẮC & ĐỊNH DẠNG HỌC THUẬT (SOICT - HUST)
 % ============================================================================
+\definecolor{hustred}{HTML}{990000}
 \definecolor{hustnavy}{HTML}{122038}
-\definecolor{hustred}{HTML}{B91C1C}
 \definecolor{accentblue}{HTML}{1D4ED8}
 \definecolor{accentgreen}{HTML}{047857}
 \definecolor{lightgray}{HTML}{F3F4F6}
@@ -56,9 +56,13 @@
 \titlespacing*{\chapter}{0pt}{-15pt}{18pt}
 
 \captionsetup{font=small, labelfont=bf}
-\renewcommand{\arraystretch}{1.22}
+\renewcommand{\arraystretch}{1.25}
 \setlength{\parindent}{0.8cm}
 \setlength{\parskip}{4pt}
+
+% Định nghĩa kiểu cột căn trái tự xuống dòng gọn gàng (tránh giãn chữ xấu)
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 % ============================================================================
 % BẮT ĐẦU TÀI LIỆU
@@ -66,55 +70,54 @@
 \begin{document}
 
 % ----------------------------------------------------------------------------
-% TRANG BÌA CHUẨN ĐHBK HÀ NỘI (SOICT - HUST)
+% TRANG BÌA CHUẨN SOICT - ĐHBK HÀ NỘI (THEO MẪU BÁO CÁO ĐỒ ÁN HUST)
 % ----------------------------------------------------------------------------
 \begin{titlepage}
     \begin{tikzpicture}[remember picture, overlay]
-        \draw[line width=2.2pt, color=hustnavy]
-            ($(current page.north west)+(1.5cm,-1.5cm)$)
+        \draw[line width=2.0pt, color=hustred]
+            ($(current page.north west)+(1.5cm,-1.4cm)$)
             rectangle
-            ($(current page.south east)+(-1.5cm,1.5cm)$);
-        \draw[line width=0.8pt, color=hustnavy]
-            ($(current page.north west)+(1.7cm,-1.7cm)$)
+            ($(current page.south east)+(-1.5cm,1.4cm)$);
+        \draw[line width=0.6pt, color=hustred]
+            ($(current page.north west)+(1.7cm,-1.6cm)$)
             rectangle
-            ($(current page.south east)+(-1.7cm,1.7cm)$);
+            ($(current page.south east)+(-1.7cm,1.6cm)$);
     \end{tikzpicture}
 
     \centering
-    \vspace*{0.4cm}
-    {\large\bfseries ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\[4pt]
-    {\large\bfseries TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}\\[4pt]
-    \rule{7cm}{0.6pt}\\[1.2cm]
+    \vspace*{0.5cm}
+    {\Large\bfseries ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\[8pt]
+    {\Large\bfseries TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}\\[10pt]
+    \rule{6.2cm}{0.5pt}\\[1.0cm]
 
-    {\Large\bfseries\color{hustnavy} BÁO CÁO ĐỒ ÁN MÔN HỌC}\\[6pt]
-    {\large\bfseries HỌC PHẦN: LƯU TRỮ VÀ XỬ LÝ DỮ LIỆU LỚN (IT4931)}\\[1.4cm]
+    % Logo trường ĐHBK Hà Nội (upload tại figure/logo.png hoặc figures/logo.png)
+    \includegraphics[width=3.6cm]{logo.png}\\[1.0cm]
 
-    \fcolorbox{hustnavy}{lightgray}{%
-        \parbox{0.88\textwidth}{%
-            \centering
-            \vspace{12pt}
-            {\Large\bfseries\color{hustnavy} NYC TRANSIT REAL-TIME PASSENGER FLOW \& OVERCROWDING ANALYTICS SYSTEM}\\[8pt]
-            {\large\itshape Hệ thống phân tích lưu lượng hành khách và cảnh báo quá tải nhà ga thời gian thực cho mạng lưới giao thông công cộng New York dựa trên kiến trúc Lambda}
-            \vspace{12pt}
-        }%
-    }\\[1.8cm]
+    {\LARGE\bfseries BÁO CÁO ĐỒ ÁN MÔN HỌC}\\[8pt]
+    {\large (LƯU TRỮ VÀ XỬ LÝ DỮ LIỆU LỚN -- IT4931)}\\[1.2cm]
+
+    {\Large\bfseries\color{hustred} NYC TRANSIT REAL-TIME PASSENGER FLOW \& OVERCROWDING ANALYTICS:}\\[10pt]
+    {\large\bfseries HỆ THỐNG PHÂN TÍCH LƯU LƯỢNG HÀNH KHÁCH VÀ CẢNH BÁO QUÁ TẢI NHÀ GA THỜI GIAN THỰC DỰA TRÊN KIẾN TRÚC LAMBDA}\\[1.5cm]
 
     \begin{tabular}{>{\bfseries}l l}
-        Sinh viên thực hiện: & Nguyễn Đình Hoàng \\
-        Mã số sinh viên:     & \textit{(Điền MSSV của bạn)} \\
-        Lớp / Khoa:          & Khoa Khoa học Máy tính -- SoICT, HUST \\
-        Giảng viên hướng dẫn:& \textit{(Điền tên GVHD)} \\
-        Mã nguồn (GitHub):   & \href{https://github.com/hoangthcslt/Project_IT4931_BigData}{github.com/hoangthcslt/Project\_IT4931\_BigData} \\
-        Live Dashboard:      & \href{https://raw.githack.com/hoangthcslt/Project_IT4931_BigData/main/docs/live_dashboard.html}{Mở trực tuyến qua GitHack CDN} \\
+        Giảng viên hướng dẫn: & \underline{\hspace{6.5cm}} \\[6pt]
+        Sinh viên thực hiện:  & 1. Nguyễn Đình Hoàng -- \underline{\hspace{2.6cm}} \\[4pt]
+                              & 2. \underline{\hspace{4.2cm}} -- \underline{\hspace{2.6cm}} \\[4pt]
+                              & 3. \underline{\hspace{4.2cm}} -- \underline{\hspace{2.6cm}} \\[4pt]
+                              & 4. \underline{\hspace{4.2cm}} -- \underline{\hspace{2.6cm}} \\[6pt]
+        Ngành / Khóa:         & Khoa học Máy tính -- K68 \\[4pt]
+        Hệ đào tạo:           & Chính quy \\[4pt]
+        Mã nguồn (GitHub):    & \href{https://github.com/hoangthcslt/Project_IT4931_BigData}{\texttt{github.com/hoangthcslt/Project\_IT4931\_BigData}} \\[4pt]
+        Live Dashboard:       & \href{https://raw.githack.com/hoangthcslt/Project_IT4931_BigData/main/docs/live_dashboard.html}{Mở trực tuyến qua GitHack CDN}
     \end{tabular}
 
     \vfill
     {\bfseries HÀ NỘI -- 2026}
-    \vspace*{0.6cm}
+    \vspace*{0.4cm}
 \end{titlepage}
 
 % ----------------------------------------------------------------------------
-% LỜI CẢM ƠN & TÓM TẮT
+% TÓM TẮT ĐỒ ÁN & PHÂN CHIA CÔNG VIỆC NHÓM
 % ----------------------------------------------------------------------------
 \pagenumbering{roman}
 \chapter*{Tóm tắt đồ án}
@@ -132,6 +135,46 @@ Kết quả thực nghiệm toàn quy mô (\textit{Full-Scale}) trên trọn v�
     \item Tích hợp dữ liệu lịch trình GTFS đo áp lực \textbf{Cung--Cầu} (\textit{Passengers/Scheduled Train}) phát hiện điểm nghẽn \textit{Flushing -- Main St} (tuyến 7, Queens) đứng thứ 3 toàn thành phố (183,6 khách/chuyến tàu).
     \item Tầng xử lý luồng đạt độ trễ \textbf{1,179 giây} ($< 3,0$ giây); quét độ nhạy ngưỡng Z-Score trên \textbf{490.620 quan sát thực tế} khẳng định ngưỡng $Z = 3,0$ đạt \textbf{Precision = 97,16\%}, \textbf{Recall = 79,32\%} và \textbf{F1-Score = 87,34\%} (vượt chuẩn $>85\%$). Toàn bộ hệ thống vượt qua \textbf{9/9 kiểm thử tự động Pytest}.
 \end{itemize}
+
+\chapter*{Phân chia công việc nhóm}
+\addcontentsline{toc}{chapter}{Phân chia công việc nhóm}
+
+Đồ án được thực hiện bởi nhóm 4 sinh viên với sự phân công rõ ràng theo từng phân hệ chức năng trong Kiến trúc Lambda nhằm đảm bảo tiến độ tích hợp đầu cuối (Bảng~\ref{tab:team-roles}).
+
+\begin{table}[H]
+\centering
+\caption{Bảng phân chia công việc và tỷ trọng đóng góp của các thành viên trong nhóm.}
+\label{tab:team-roles}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{c L{3.1cm} Y L{3.2cm} c}
+\toprule
+\textbf{STT} & \textbf{Thành viên \& Vai trò} & \textbf{Nhiệm vụ chính đảm nhận} & \textbf{Module phụ trách} & \textbf{Tỷ trọng} \\
+\midrule
+1 & \textbf{Nguyễn Đình Hoàng}\newline \textit{(Nhóm trưởng -- Kiến trúc \& Streaming)} &
+Thiết kế tổng thể Kiến trúc Lambda \& hạ tầng 8 container Docker Compose; xây dựng lõi làm sạch dữ liệu Turnstile (\texttt{lag()}, lọc lỗi bộ đếm/\texttt{RECOVR AUD}, đối chiếu \textit{Official MTA Ridership} 99,54\%, xếp hạng \texttt{Complex ID}); triển khai tầng Speed Layer (\textit{Spark Structured Streaming}, Sliding Window 15m/1m, thuật toán Z-Score \& đánh giá F1 trên 490.620 mẫu thật); viết bộ 9 kiểm thử tự động \texttt{pytest} và tích hợp toàn hệ thống. &
+\scriptsize\texttt{docker-compose.yml}\newline \texttt{clean\_turnstile.py}\newline \texttt{stream\_processor.py}\newline \texttt{anomaly\_detector.py}\newline \texttt{tests/}, \texttt{run\_pipeline.ps1} &
+\textbf{37\%} \\
+\midrule
+2 & \textbf{[Thành viên 2]}\newline \textit{(Thu thập \& Chuẩn hóa dữ liệu)} &
+Khảo sát chi tiết tập dữ liệu nguồn MTA; xây dựng mô-đun chuẩn hóa thực thể trạm kết hợp Regex, Crosswalk Dictionary và GTFS \texttt{stops.txt} (\texttt{location\_type='1'}) đạt 100\% tỷ lệ khớp; xây dựng bộ nội suy dòng khách Poisson và Kafka Producer 2 chế độ (\texttt{interpolate} / \texttt{replay}). &
+\scriptsize\texttt{entity\_resolution.py}\newline \texttt{flow\_interpolator.py}\newline \texttt{kafka\_producer.py}\newline \texttt{exploratory\_analysis.ipynb} &
+21\% \\
+\midrule
+3 & \textbf{[Thành viên 3]}\newline \textit{(Học máy \& Phân tích KPI)} &
+Xây dựng và tinh chỉnh mô hình phân cụm hành vi K-Means thuần túy trên sóng hướng ròng 6D L2-Normalized $(\text{Entries}-\text{Exits})$ + PCA(1D) (đạt Silhouette = 0,6727); xây dựng pipeline đọc dữ liệu KPI \texttt{ISO-8859-1} \& XML phân tích tương quan lưu lượng với \textit{Subway Wait Assessment} và \textit{OTP}. &
+\scriptsize\texttt{kmeans\_clustering.py}\newline \texttt{correlation\_analysis.py}\newline \texttt{station\_clusters.json}\newline \texttt{correlation\_results.json} &
+21\% \\
+\midrule
+4 & \textbf{[Thành viên 4]}\newline \textit{(GTFS, Serving \& Trực quan hóa)} &
+Khai thác 37,6 MB dữ liệu GTFS (\texttt{stop\_times.txt}, \texttt{shapes.txt}, \texttt{routes.txt}) tính áp lực Cung--Cầu (\textit{Pax/Train}) và trích xuất 42 tuyến đường ray màu MTA; cấu hình chỉ mục \texttt{geo\_point} Elasticsearch \& Kibana 4-Panel; phát triển \textit{Interactive Live Web Dashboard}, sinh 5 biểu đồ báo cáo và biên soạn tài liệu. &
+\scriptsize\texttt{gtfs\_supply\_analysis.py}\newline \texttt{es\_indexer.py}\newline \texttt{dashboard\_server.py}\newline \texttt{generate\_report\_figures.py}\newline \texttt{docs/} &
+21\% \\
+\midrule
+\multicolumn{4}{r}{\textbf{Tổng cộng tỷ trọng đóng góp toàn nhóm}} & \textbf{100\%} \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \tableofcontents
 \listoffigures
@@ -180,18 +223,31 @@ Toàn bộ dữ liệu thực nghiệm được trích xuất từ cổng thông
 \centering
 \caption{Hồ sơ chi tiết 4 nhóm dữ liệu nguồn trong \texttt{data/archive/}.}
 \label{tab:dataset-profile}
-\footnotesize
-\begin{tabularx}{\textwidth}{>{\bfseries}p{2.9cm} c p{2.2cm} X X}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}L{2.7cm} L{2.3cm} L{4.2cm} Y}
 \toprule
-Nhóm dữ liệu & Số tệp & Quy mô thực tế & Trường cốt lõi & Đặc thù phát hiện \\
+Nhóm dữ liệu & Quy mô thực tế & Trường thông tin cốt lõi & Đặc thù kỹ thuật phát hiện \\
 \midrule
-\texttt{TurnstileData/} & 27 tệp tuần & 656 MB thô, \textbf{5.254.533 dòng} & \texttt{C/A, UNIT, SCP, STATION, LINENAME, DIVISION, DATE, TIME, DESC, ENTRIES, EXITS} & Chốt số lũy kế $\sim$4h/lần; cột \texttt{EXITS} thừa $>60$ khoảng trắng; lẫn 314.371 dòng PATH/RIT; có 51.315 lỗi âm, 700 xung ảo và 26.121 bản ghi \texttt{RECOVR AUD}. \\
+\textbf{Turnstile Data}\newline (\texttt{TurnstileData/}, 27 tệp tuần) &
+656 MB thô,\newline \textbf{5.254.533 dòng} &
+\texttt{C/A}, \texttt{UNIT}, \texttt{SCP}, \texttt{STATION}, \texttt{LINENAME}, \texttt{DIVISION}, \texttt{DATE}, \texttt{TIME}, \texttt{DESC}, \texttt{ENTRIES}, \texttt{EXITS} &
+Chốt số lũy kế $\sim$4h/lần; cột \texttt{EXITS} thừa $>60$ khoảng trắng; lẫn 314.371 dòng PATH/RIT; có 51.315 lỗi âm, 700 xung ảo và 26.121 bản ghi \texttt{RECOVR AUD}. \\
 \midrule
-\texttt{MTA\_StationLocations.csv} & 1 tệp CSV & 493 ga (437 ga hoạt động, 418 Complex) & \texttt{Station ID, Complex ID, GTFS Stop ID, Division, Stop Name, Borough, Daytime Routes, Lat/Lon} & Tọa độ không gian chuẩn WGS84; tên chuẩn đầy đủ (khớp thô 0\% với tên viết tắt ở Turnstile). \\
+\textbf{Station Locations}\newline (\texttt{MTA\_Station Locations.csv}) &
+1 tệp CSV,\newline 493 ga (437 ga hoạt động, 418 Complex) &
+\texttt{Station ID}, \texttt{Complex ID}, \texttt{GTFS Stop ID}, \texttt{Division}, \texttt{Stop Name}, \texttt{Borough}, \texttt{Daytime Routes}, Lat/Lon &
+Tọa độ không gian chuẩn WGS84; tên chuẩn đầy đủ (tỷ lệ khớp chuỗi thô 0\% với tên viết tắt ở Turnstile). \\
 \midrule
-\texttt{NYC\_TransitSubway/} (GTFS) & 9 tệp TXT & 37,6 MB (\textbf{554.717 dòng} \texttt{stop\_times}) & \texttt{stops.txt} (1.503 dòng), \texttt{routes.txt} (29 tuyến), \texttt{trips.txt} (20.622 chuyến), \texttt{shapes.txt} (4,07 MB) & \texttt{stops.txt} cần lọc \texttt{location\_type='1'} để lấy 501 ga cha; \texttt{routes.txt} chứa mã màu đường ray chính thức của MTA. \\
+\textbf{GTFS Subway}\newline (\texttt{NYC\_Transit Subway/}, 9 tệp) &
+37,6 MB,\newline \textbf{554.717 dòng} \texttt{stop\_times} &
+\texttt{stops.txt} (1.503 dòng), \texttt{routes.txt} (29 tuyến), \texttt{trips.txt} (20.622 chuyến), \texttt{shapes.txt} (4,07 MB), \texttt{calendar.txt} &
+Cần lọc \texttt{location\_type = '1'} ở \texttt{stops.txt} để lấy đúng 501 ga cha; \texttt{routes.txt} chứa mã màu đường ray chính thức của MTA. \\
 \midrule
-\texttt{NYC\_TransitPerformance/} & 14 tệp (CSV, XML, XSD, XLSX) & 54,78 MB CSV gộp (13.862 dòng); 3,9 MB XML & \texttt{AGENCY\_NAME, INDICATOR\_NAME, PERIOD\_YEAR, PERIOD\_MONTH, MONTHLY\_ACTUAL, YYYY\_MM} & Mã hóa \texttt{ISO-8859-1} (ký tự \texttt{0xA0}); gồm 5 cơ quan MTA (lọc riêng \texttt{NYC Transit}: 8.451 dòng CSV, 84 thẻ \texttt{<INDICATOR>} XML). \\
+\textbf{Transit KPI}\newline (\texttt{NYC\_Transit Performance/}, 14 tệp) &
+54,78 MB CSV gộp (13.862 dòng); 3,9 MB XML &
+\texttt{AGENCY\_NAME}, \texttt{INDICATOR\_NAME}, \texttt{PERIOD\_YEAR}, \texttt{PERIOD\_MONTH}, \texttt{MONTHLY\_ACTUAL}, \texttt{YYYY\_MM} &
+Mã hóa \texttt{ISO-8859-1} (chứa ký tự \texttt{0xA0}); gồm 5 cơ quan MTA (lọc riêng \texttt{NYC Transit}: 8.451 dòng CSV, 84 thẻ \texttt{<INDICATOR>} XML). \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -229,54 +285,66 @@ Hệ thống được thiết kế tuân thủ chặt chẽ \textbf{Kiến trúc
 
 \begin{figure}[H]
 \centering
+\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
-    node distance=0.85cm and 0.9cm,
-    box/.style={rectangle, rounded corners=5pt, draw=hustnavy, line width=1pt, fill=lightgray, text width=5.6cm, align=left, font=\footnotesize, inner sep=6pt},
-    widebox/.style={rectangle, rounded corners=5pt, draw=hustnavy, line width=1.1pt, fill=blue!6, text width=11.6cm, align=center, font=\footnotesize\bfseries, inner sep=6pt},
-    servbox/.style={rectangle, rounded corners=5pt, draw=accentgreen, line width=1.1pt, fill=green!6, text width=11.6cm, align=center, font=\footnotesize, inner sep=6pt},
+    box/.style={rectangle, rounded corners=6pt, draw=hustnavy, line width=1pt, fill=lightgray, text width=7.2cm, align=left, font=\footnotesize, inner sep=9pt},
+    widebox/.style={rectangle, rounded corners=6pt, draw=hustnavy, line width=1.1pt, fill=blue!6, text width=15.6cm, align=center, font=\footnotesize\bfseries, inner sep=8pt},
+    servbox/.style={rectangle, rounded corners=6pt, draw=accentgreen, line width=1.1pt, fill=green!6, text width=15.6cm, align=center, font=\footnotesize, inner sep=8pt},
     arrow/.style={-{Stealth[length=6pt]}, thick, color=hustnavy}
 ]
-    \node[widebox] (src) {Dữ liệu nguồn MTA (\texttt{data/archive/}): 5,25M Turnstile Logs + 554K GTFS + Locations + KPI (CSV/XML)};
-    \node[widebox, below=0.55cm of src, fill=orange!10, draw=orange!70!black] (ing) {INGESTION LAYER: Python Micro-event Flow Interpolator $\rightarrow$ Apache Kafka (\texttt{mta-turnstile-stream})};
+    % Tầng 0: Dữ liệu nguồn
+    \node[widebox] (src) at (0, 0) {
+        DỮ LIỆU NGUỒN MTA (\texttt{data/archive/}): 5,25M Turnstile Logs + 554K GTFS + 493 Locations + KPI (CSV/XML)
+    };
 
-    \node[box, below left=0.8cm and -2.6cm of ing] (batch) {
-        \textbf{\color{hustnavy}BATCH LAYER (HDFS + PySpark / MLlib)}\\[2pt]
-        $\bullet$ Khử nhiễu công tơ mét (\texttt{lag()}), \texttt{RECOVR AUD}\\
+    % Tầng 1: Ingestion
+    \node[widebox, fill=orange!10, draw=orange!70!black, below=0.65cm of src] (ing) {
+        INGESTION LAYER: Python Micro-event Flow Interpolator $\longrightarrow$ Apache Kafka (\texttt{mta-turnstile-stream})
+    };
+
+    % Tầng 2: Batch Layer (trái) và Speed Layer (phải) tách rộng, mỗi dòng gọn trong 1 hàng
+    \node[box, anchor=north] (batch) at ([xshift=-4.2cm, yshift=-0.8cm]ing.south) {
+        \textbf{\color{hustnavy}BATCH LAYER (HDFS + PySpark / MLlib)}\\[5pt]
+        $\bullet$ Khử lỗi công tơ mét (\texttt{lag()}), lọc \texttt{RECOVR AUD}\\
         $\bullet$ Entity Resolution (100\%) \& GTFS \texttt{stops.txt}\\
         $\bullet$ Đối chiếu \textit{Official MTA Ridership} (99,54\%)\\
-        $\bullet$ Pure Behavioral K-Means (\textit{Entries--Exits PCA})\\
+        $\bullet$ K-Means thuần hành vi (\textit{Entries--Exits PCA})\\
         $\bullet$ GTFS Cung--Cầu (\textit{Pax/Train}) \& 42 đường ray\\
         $\bullet$ Tương quan \textit{Wait Assessment} \& \textit{OTP} (2016)
     };
 
-    \node[box, below right=0.8cm and -2.6cm of ing, fill=red!5, draw=hustred] (speed) {
-        \textbf{\color{hustred}SPEED LAYER (Spark Structured Streaming)}\\[2pt]
+    \node[box, anchor=north, fill=red!5, draw=hustred] (speed) at ([xshift=4.2cm, yshift=-0.8cm]ing.south) {
+        \textbf{\color{hustred}SPEED LAYER (Spark Structured Streaming)}\\[5pt]
         $\bullet$ Đọc luồng Kafka (2.000--5.000+ msg/s)\\
         $\bullet$ Sliding Window: 15 phút, trượt 1 phút\\
-        $\bullet$ Tra cứu Baseline View ($\mu, \sigma$) từ Batch\\
-        $\bullet$ Tính $Z = (\text{FlowRate}_{15m} - \mu) / \sigma$\\
+        $\bullet$ Tra cứu Baseline View ($\mu, \sigma$) từ Batch Layer\\
+        $\bullet$ Tính điểm dị thường $Z = (\text{Flow}_{15m} - \mu)/\sigma$\\
         $\bullet$ Cảnh báo \texttt{CRITICAL\_OVERCROWDING} ($Z > 3{,}0$)\\
         $\bullet$ Độ trễ đầu cuối thực nghiệm: \textbf{1,179 giây}
     };
 
-    \node[servbox, below=4.55cm of ing] (serv) {
-        \textbf{\color{accentgreen}SERVING LAYER: Elasticsearch Cluster (4 chỉ mục \texttt{geo\_point}) + JSON Artifacts}\\
-        \texttt{mta-station-clusters} $\cdot$ \texttt{mta-turnstile-baseline} $\cdot$ \texttt{mta-realtime-flow} $\cdot$ \texttt{mta-congestion-alerts}
+    % Tầng 3: Serving Layer (định vị tương đối động dưới đáy batch & speed -> KHÔNG BAO GIỜ CHÈN CHỮ)
+    \node[servbox, below=1.0cm of $(batch.south)!0.5!(speed.south)$] (serv) {
+        \textbf{\color{accentgreen}SERVING LAYER: Elasticsearch Cluster (4 chỉ mục \texttt{geo\_point}) + JSON Artifacts}\\[3pt]
+        \texttt{mta-station-clusters} $\;\cdot\;$ \texttt{mta-turnstile-baseline} $\;\cdot\;$ \texttt{mta-realtime-flow} $\;\cdot\;$ \texttt{mta-congestion-alerts}
     };
 
-    \node[widebox, below=0.6cm of serv, fill=purple!8, draw=purple!70!black] (ui) {
-        PRESENTATION LAYER: Interactive Live Web Heatmap (Leaflet + 42 Đường ray màu MTA + Chart.js) \\
+    % Tầng 4: Presentation Layer
+    \node[widebox, fill=purple!8, draw=purple!70!black, below=0.7cm of serv] (ui) {
+        PRESENTATION LAYER: Interactive Live Web Heatmap (Leaflet + 42 Đường ray màu MTA + Chart.js)\\[3pt]
         \& Kibana 4-Panel Saved Objects Dashboard (\texttt{docs/kibana\_dashboard.ndjson}) + FastAPI (\texttt{:8050})
     };
 
-    \draw[arrow] (src) -- (ing);
-    \draw[arrow] (ing.south) -| (batch.north);
-    \draw[arrow] (ing.south) -| (speed.north);
-    \draw[arrow, dashed, color=accentblue] (batch.east) -- node[above, font=\scriptsize, text=accentblue]{Baseline ($\mu, \sigma$)} (speed.west);
-    \draw[arrow] (batch.south) |- (serv.west);
-    \draw[arrow] (speed.south) |- (serv.east);
-    \draw[arrow] (serv) -- (ui);
-\end{tikzpicture}
+    % Các mũi tên nối vuông góc sạch sẽ
+    \draw[arrow] (src.south) -- (ing.north);
+    \draw[arrow] (ing.south) -- ++(0,-0.35) -| (batch.north);
+    \draw[arrow] (ing.south) -- ++(0,-0.35) -| (speed.north);
+    \draw[arrow, dashed, color=accentblue] (batch.east) -- node[above, font=\scriptsize, text=accentblue]{Baseline} node[below, font=\scriptsize, text=accentblue]{($\mu, \sigma$)} (speed.west);
+    \draw[arrow] (batch.south) -- ([xshift=-4.2cm]serv.north);
+    \draw[arrow] (speed.south) -- ([xshift=4.2cm]serv.north);
+    \draw[arrow] (serv.south) -- (ui.north);
+\end{tikzpicture}%
+}
 \caption{Kiến trúc Lambda 4 tầng của hệ thống phân tích và cảnh báo quá tải NYC Subway.}
 \label{fig:lambda-arch}
 \end{figure}
@@ -293,18 +361,19 @@ Toàn bộ hạ tầng phân tán được đóng gói qua \texttt{docker-compos
 \caption{Danh mục 8 dịch vụ container hóa trong \texttt{docker-compose.yml}.}
 \label{tab:docker-services}
 \footnotesize
-\begin{tabularx}{\textwidth}{>{\bfseries}l l c X}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}L{2.4cm} L{4.7cm} c Y}
 \toprule
-Dịch vụ & Docker Image & Cổng mạng & Vai trò trong kiến trúc Lambda \\
+Dịch vụ & Docker Image & Cổng & Vai trò trong kiến trúc Lambda \\
 \midrule
-Zookeeper & \texttt{confluentinc/cp-zookeeper:7.3.0} & 2181 & Quản lý siêu dữ liệu và trạng thái cụm Kafka \\
-Kafka Broker & \texttt{confluentinc/cp-kafka:7.3.0} & 9092, 29092 & Tiếp nhận và điều phối luồng quẹt thẻ (\texttt{mta-turnstile-stream}) \\
-HDFS NameNode & \texttt{bde2020/hadoop-namenode:2.0.0} & 9870, 9000 & Quản lý metadata hệ thống tệp phân tán \\
-HDFS DataNode & \texttt{bde2020/hadoop-datanode:2.0.0} & 9864 & Lưu trữ các phân vùng dữ liệu sạch Parquet \\
-Spark Master & \texttt{bitnami/spark:3.4.0} & 8080, 7077 & Điều phối tài nguyên cụm tính toán Spark \\
-Spark Worker & \texttt{bitnami/spark:3.4.0} & 8081 & Nút thực thi Spark Batch, MLlib và Structured Streaming \\
-Elasticsearch & \texttt{elasticsearch:7.17.0} & 9200, 9300 & Lưu trữ chỉ mục tìm kiếm và tọa độ \texttt{geo\_point} \\
-Kibana & \texttt{kibana:7.17.0} & 5601 & Dashboard trực quan hóa bản đồ nhiệt và cảnh báo \\
+Zookeeper & \scriptsize\texttt{confluentinc/cp-zookeeper:7.3.0} & 2181 & Quản lý siêu dữ liệu và trạng thái cụm Kafka \\
+Kafka Broker & \scriptsize\texttt{confluentinc/cp-kafka:7.3.0} & 9092 & Tiếp nhận và điều phối luồng quẹt thẻ (\texttt{mta-turnstile-stream}) \\
+HDFS NameNode & \scriptsize\texttt{bde2020/hadoop-namenode:2.0.0} & 9870, 9000 & Quản lý metadata hệ thống tệp phân tán \\
+HDFS DataNode & \scriptsize\texttt{bde2020/hadoop-datanode:2.0.0} & 9864 & Lưu trữ các phân vùng dữ liệu sạch Parquet \\
+Spark Master & \scriptsize\texttt{bitnami/spark:3.4.0} & 8080, 7077 & Điều phối tài nguyên cụm tính toán Spark \\
+Spark Worker & \scriptsize\texttt{bitnami/spark:3.4.0} & 8081 & Nút thực thi Spark Batch, MLlib và Structured Streaming \\
+Elasticsearch & \scriptsize\texttt{elasticsearch:7.17.0} & 9200 & Lưu trữ chỉ mục tìm kiếm và tọa độ \texttt{geo\_point} \\
+Kibana & \scriptsize\texttt{kibana:7.17.0} & 5601 & Dashboard trực quan hóa bản đồ nhiệt và cảnh báo \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -374,9 +443,11 @@ Chạy toàn quy mô trên cả 27 tệp tuần H1 2016 (\textbf{5.254.533 bản
 \caption{Đối chiếu chéo tổng lượt \texttt{ENTRIES} sạch với báo cáo \textit{Official MTA Ridership} (H1 2016).}
 \label{tab:reconciliation}
 \footnotesize
+\setlength{\tabcolsep}{6pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{c r r c c}
 \toprule
-\textbf{Tháng} & \textbf{Cleaned Turnstile Entries} & \textbf{Official MTA Ridership} & \textbf{Độ phủ (\%)} & \textbf{Sai lệch (\%)} \\
+\textbf{Tháng} & \textbf{Turnstile Entries (Sạch)} & \textbf{Official MTA Ridership} & \textbf{Độ phủ (\%)} & \textbf{Sai lệch (\%)} \\
 \midrule
 2016-01 & 136.092.191 & 136.398.047 & 99,78\% & 0,22\% \\
 2016-02 & 135.938.183 & 136.664.250 & 99,47\% & 0,53\% \\
@@ -387,7 +458,8 @@ Chạy toàn quy mô trên cả 27 tệp tuần H1 2016 (\textbf{5.254.533 bản
 \midrule
 \textbf{Trung bình 6 tháng} & \textbf{145.911.710} & \textbf{146.591.498} & \textbf{99,54\%} & \textbf{MAPE = 0,46\%} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 Sai số trung bình \textbf{MAPE chỉ 0,46\%} (khớp \textbf{99,54\%}) trên gần 880 triệu lượt khách trong 6 tháng là bằng chứng định lượng mạnh mẽ khẳng định độ tin cậy của quy trình tiền xử lý dữ liệu.
@@ -400,7 +472,8 @@ Chạy K-Means trên không gian sóng hướng ròng L2 chuẩn hóa 437 nhà g
 \caption{Đặc trưng tâm cụm thực nghiệm của 3 hình mẫu nhà ga K-Means thuần hành vi ($K=3$, Silhouette = 0,6727).}
 \label{tab:kmeans}
 \footnotesize
-\begin{tabularx}{\textwidth}{>{\bfseries}l c c c c X}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}L{3.5cm} c c c c Y}
 \toprule
 Hình mẫu (Archetype) & Số ga & AM Entry & PM Entry & Wknd/Wkd & Các ga tiêu biểu \\
 \midrule
@@ -430,22 +503,42 @@ Kết hợp tọa độ không gian với 42 tuyến đường ray màu chuẩn 
     \label{fig:geo-map}
 \end{figure}
 
-Bảng~\ref{tab:complex-supply} trình bày hai góc nhìn bổ trợ quan trọng cho công tác điều hành: \textbf{Top 5 Tổ hợp ga bận rộn nhất (\texttt{Complex ID})} và \textbf{Top 5 Nhà ga chịu áp lực Cung--Cầu lớn nhất (\textit{Passengers/Scheduled Train})}.
+Bảng~\ref{tab:top-complex} và Bảng~\ref{tab:gtfs-pressure} trình bày hai góc nhìn bổ trợ quan trọng cho công tác điều hành: \textbf{Top 5 Tổ hợp ga bận rộn nhất (\texttt{Complex ID})} và \textbf{Top 5 Nhà ga chịu áp lực Cung--Cầu lớn nhất (\textit{Passengers/Scheduled Train})}.
 
 \begin{table}[H]
 \centering
-\caption{Top 5 Tổ hợp ga bận rộn nhất (\texttt{Complex ID}) và Top 5 Ga chịu áp lực Cung--Cầu GTFS lớn nhất.}
-\label{tab:complex-supply}
-\scriptsize
-\begin{tabularx}{\textwidth}{c X c r || c X c r}
+\caption{Top 5 Tổ hợp ga liên thông (\texttt{Complex ID}) có lưu lượng lớn nhất NYC (H1 2016).}
+\label{tab:top-complex}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{c c Y c c r}
 \toprule
-\textbf{\#} & \textbf{Tổ hợp ga (Complex ID)} & \textbf{Ga} & \textbf{Khách/ngày} & \textbf{\#} & \textbf{Ga áp lực Cung--Cầu (Tuyến)} & \textbf{Tàu/ngày} & \textbf{Khách/tàu} \\
+\textbf{\#} & \textbf{Complex ID} & \textbf{Tên Tổ hợp ga} & \textbf{Số ga con} & \textbf{Các tuyến phục vụ} & \textbf{Khách/ngày} \\
 \midrule
-1 & Port Auth / Times Sq (611) & 3 & 303.004 & 1 & Grand Central--42 St (4 5 6) & 1.222 & \textbf{240,3} \\
-2 & Grand Central--42 St (610) & 1 & 239.175 & 2 & 34 St--Herald Sq (B D F M) & 1.086 & \textbf{208,8} \\
-3 & 34 St--Herald Sq (607) & 1 & 196.097 & 3 & \textbf{Flushing--Main St (Q, Line 7)} & \textbf{583} & \textbf{183,6} \\
-4 & 14 St--Union Sq (602) & 2 & 175.629 & 4 & 42 St--Port Authority (A C E) & 938 & 168,5 \\
-5 & 34 St--Penn Station (318) & 1 & 139.546 & 5 & 34 St--Penn Station (A C E) & 938 & 166,0 \\
+1 & 611 & 42 St -- Port Authority / Times Sq -- 42 St & 3 & \texttt{1 2 3 A C E N Q R W} & \textbf{303.004} \\
+2 & 610 & Grand Central -- 42 St & 1 & \texttt{4 5 6} & \textbf{239.175} \\
+3 & 607 & 34 St -- Herald Sq & 1 & \texttt{B D F M} & \textbf{196.097} \\
+4 & 602 & 14 St -- Union Sq & 2 & \texttt{4 5 6 N Q R W} & \textbf{175.629} \\
+5 & 318 & 34 St -- Penn Station & 1 & \texttt{1 2 3} & \textbf{139.546} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Top 5 Nhà ga chịu áp lực Cung--Cầu GTFS lớn nhất (\textit{Hành khách / Chuyến tàu theo lịch}).}
+\label{tab:gtfs-pressure}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{c Y c c c c r}
+\toprule
+\textbf{\#} & \textbf{Tên Nhà ga} & \textbf{Quận} & \textbf{Tuyến} & \textbf{Tàu/ngày} & \textbf{Headway} & \textbf{Khách/tàu} \\
+\midrule
+1 & Grand Central -- 42 St & M & \texttt{4 5 6} & 1.222 & 1,55 phút & \textbf{240,3} \\
+2 & 34 St -- Herald Sq & M & \texttt{B D F M} & 1.086 & 1,78 phút & \textbf{208,8} \\
+3 & \textbf{Flushing -- Main St} & \textbf{Q} & \textbf{\texttt{7}} & \textbf{583} & \textbf{3,26 phút} & \textbf{183,6} \\
+4 & 42 St -- Port Authority Bus Terminal & M & \texttt{A C E} & 938 & 2,06 phút & 168,5 \\
+5 & 34 St -- Penn Station & M & \texttt{A C E} & 938 & 2,05 phút & 166,0 \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -484,6 +577,8 @@ Thay vì sử dụng tập kiểm thử giả lập, đồ án đánh giá trự
 \caption{Kết quả quét độ nhạy ngưỡng Z-Score trên 490.620 quan sát lịch sử thực tế (27 tuần).}
 \label{tab:zscore-sweep}
 \footnotesize
+\setlength{\tabcolsep}{6pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{c r r r c c c}
 \toprule
 \textbf{Ngưỡng $Z$} & \textbf{TP} & \textbf{FP (Báo giả)} & \textbf{FN (Bỏ sót)} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} \\
@@ -493,7 +588,8 @@ $Z > 2{,}5$ & 122.160 & 10.260 & 4.123 & 92,25\% & 96,74\% & 94,44\% \\
 \textbf{$Z > 3{,}0$ (Chọn)} & \textbf{100.170} & \textbf{2.926} & \textbf{26.113} & \textbf{97,16\%} & \textbf{79,32\%} & \textbf{87,34\%} \\
 $Z > 3{,}5$ & 75.412 & 1.836 & 50.871 & 97,62\% & 59,72\% & 74,10\% \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \begin{figure}[H]
@@ -513,7 +609,8 @@ Bảng~\ref{tab:sla-summary} tổng hợp đối chiếu toàn diện giữa ti�
 \caption{Bảng đối chiếu Tiêu chuẩn Nghiệm thu (Target SLA) và Kết quả Đạt được (Achieved).}
 \label{tab:sla-summary}
 \footnotesize
-\begin{tabularx}{\textwidth}{>{\bfseries}l c X c}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{>{\bfseries}L{4.0cm} c Y c}
 \toprule
 Hạng mục nghiệm thu & Chỉ tiêu (SLA) & Kết quả thực nghiệm Full-Scale (27 tuần) & Đánh giá \\
 \midrule
