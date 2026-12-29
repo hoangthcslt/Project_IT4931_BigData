@@ -33,7 +33,12 @@ def main():
     distinct = out.select(*KEY).distinct().count()
     bounds = kafka.agg(F.min("offset"), F.max("offset"), F.count("*")).first()
     missing = kafka.join(out, KEY, "left_anti").count()
-    extra = out.join(kafka, KEY, "left_anti").count()
+    # Kafka deletes old segments (7 days by default). HDFS rows older than the first offset that
+    # Kafka still has cannot be checked against it and are reported separately.
+    firsts = kafka.groupBy("topic", "partition").agg(F.min("offset").alias("first_offset"))
+    in_range = out.join(firsts, ["topic", "partition"]).filter(F.col("offset") >= F.col("first_offset"))
+    older = rows - in_range.count()
+    extra = in_range.join(kafka, KEY, "left_anti").count()
     changed = out.alias("o").join(kafka.alias("k"), KEY).filter(F.col("o.value") != F.col("k.value")).count()
 
     # A cached DataFrame reports no input files, so list them from a fresh read.
@@ -55,7 +60,7 @@ def main():
     print(json.dumps({
         "kafka_offsets_available": bounds[2], "kafka_first_offset": bounds[0], "kafka_last_offset": bounds[1],
         "hdfs_rows_via_metadata": rows, "distinct_topic_partition_offset": distinct,
-        "duplicated": rows - distinct, "missing_from_hdfs": missing, "not_in_kafka": extra,
+        "duplicated": rows - distinct, "older_than_kafka_retention": older, "missing_from_hdfs": missing, "not_in_kafka": extra,
         "value_differs": changed, "exactly_once": ok,
         "files_committed_in_spark_metadata": committed_files, "part_files_on_disk": on_disk,
         "orphan_files": on_disk - committed_files,

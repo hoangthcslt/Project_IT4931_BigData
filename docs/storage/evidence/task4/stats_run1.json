@@ -1,0 +1,72 @@
+{
+  "path": "hdfs://namenode:9000/mta/curated/turnstile_job_run1",
+  "rows": 4883723,
+  "entries": 904488436,
+  "exits": 676544114,
+  "monthly": {
+    "2015-12": {
+      "rows": 149124,
+      "entries": 23983894,
+      "exits": 18537681
+    },
+    "2016-01": {
+      "rows": 802581,
+      "entries": 136091721,
+      "exits": 102318926
+    },
+    "2016-02": {
+      "rows": 761130,
+      "entries": 135938183,
+      "exits": 101416134
+    },
+    "2016-03": {
+      "rows": 800076,
+      "entries": 155320581,
+      "exits": 115362010
+    },
+    "2016-04": {
+      "rows": 772260,
+      "entries": 146901167,
+      "exits": 109596145
+    },
+    "2016-05": {
+      "rows": 799776,
+      "entries": 151038327,
+      "exits": 112410234
+    },
+    "2016-06": {
+      "rows": 772958,
+      "entries": 150179811,
+      "exits": 113083167
+    },
+    "2016-07": {
+      "rows": 25818,
+      "entries": 5034752,
+      "exits": 3819817
+    }
+  },
+  "parquet_files": 32691,
+  "parquet_bytes": 246190188,
+  "avg_file_bytes": 7531,
+  "schema": [
+    "borough: string",
+    "ca: string",
+    "complex_id: string",
+    "day_of_week: int",
+    "daytime_routes: string",
+    "delta_entries: bigint",
+    "delta_exits: bigint",
+    "delta_hours: double",
+    "event_timestamp: timestamp",
+    "gtfs_stop_id: string",
+    "hour_bucket: int",
+    "latitude: double",
+    "longitude: double",
+    "scp: string",
+    "station_id: string",
+    "stop_name: string",
+    "total_flow: bigint",
+    "unit: string",
+    "year_month: string"
+  ]
+}

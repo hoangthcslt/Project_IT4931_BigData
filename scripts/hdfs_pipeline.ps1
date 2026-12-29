@@ -35,12 +35,21 @@ $submit = "/opt/spark/bin/spark-submit --master spark://spark-master:7077 --conf
           "--driver-memory 1g --executor-memory 1g --conf spark.executorEnv.PYTHONPATH=$pyPath " +
           "--conf spark.ui.showConsoleProgress=false"
 
+$timingFile = Join-Path $EvidenceDir 'timings.csv'
+'step,seconds' | Out-File -FilePath $timingFile -Encoding ascii
+$total = [Diagnostics.Stopwatch]::StartNew()
+function Add-Timing {
+    param([string]$Step, $Watch)
+    "$Step,$([int]$Watch.Elapsed.TotalSeconds)" | Out-File -FilePath $timingFile -Append -Encoding ascii
+}
+
 function Fail { param([string]$Message) Write-Host "[FAIL] $Message"; if ($sampler) { Stop-Job $sampler; Remove-Job $sampler }; exit 1 }
 
 function Invoke-Job {
     # spark-submit in spark-master; stdout is returned and saved, stderr goes to a log in the container.
     param([string]$Name, [string]$Arguments, [string]$SaveAs)
     Write-Host "== $Name"
+    $watch = [Diagnostics.Stopwatch]::StartNew()
     $out = Invoke-InService spark-master "mkdir -p $logDir && cd /opt/project && $submit $Arguments 2>$logDir/$Name.log"
     $code = $LASTEXITCODE
     if ($SaveAs) { $out | Save-Utf8 (Join-Path $EvidenceDir $SaveAs) | Write-Host } else { $out | Write-Host }
@@ -48,6 +57,7 @@ function Invoke-Job {
         Invoke-InService spark-master "tail -40 $logDir/$Name.log" | Write-Host
         Fail "$Name exited with code $code"
     }
+    Add-Timing "job $Name" $watch
 }
 
 function Invoke-Hdfs {
@@ -67,21 +77,26 @@ $sampler = Start-MemorySampler (Join-Path $EvidenceDir 'memory_samples.csv')
 Write-Host ("Free host RAM: {0} GB" -f (Get-FreeRamGB))
 
 if (Test-Stage 'replication') {
+    $stageWatch = [Diagnostics.Stopwatch]::StartNew()
     Write-Host '== replication: set every existing file to 1 replica (nothing is deleted)'
     Invoke-Hdfs 'dfs -setrep -w 1 / > /dev/null' | Write-Host
     $fsck = Invoke-Hdfs 'fsck /'
     $fsck | Save-Utf8 (Join-Path $EvidenceDir 'replication_fsck_all.txt') | Out-Null
     $fsck | Select-String 'Under-replicated|Average block replication|Missing|Corrupt|HEALTHY' | ForEach-Object { Write-Host $_.Line }
     if (-not ($fsck -match 'Under-replicated blocks:\s+0 ')) { Fail 'under-replicated blocks remain' }
+    Add-Timing 'stage replication' $stageWatch
 }
 
 if (Test-Stage 'raw') {
+    $stageWatch = [Diagnostics.Stopwatch]::StartNew()
     Invoke-Job 'load_raw' '/opt/project/src/storage/load_raw.py' 'load_raw.json'
     Invoke-Hdfs 'dfs -ls /mta/raw' | Save-Utf8 (Join-Path $EvidenceDir 'hdfs_raw_ls.txt') | Out-Null
     Invoke-Hdfs 'dfs -du -s /mta/raw' | Save-Utf8 (Join-Path $EvidenceDir 'hdfs_raw_du.txt') | Write-Host
+    Add-Timing 'stage raw' $stageWatch
 }
 
 if (Test-Stage 'curated') {
+    $stageWatch = [Diagnostics.Stopwatch]::StartNew()
     $job = "/opt/project/src/batch/clean_turnstile.py --engine spark " +
            "--input 'hdfs://namenode:9000/mta/raw/turnstile_*.txt' " +
            "--locations /opt/project/data/archive/MTA_StationLocations.csv"
@@ -109,9 +124,11 @@ if (Test-Stage 'curated') {
     Invoke-Job 'stats_curated' "/opt/project/src/storage/curated.py stats --input $curatedRoot/turnstile" 'stats_curated.json'
     Invoke-Hdfs 'dfs -ls /mta/curated/turnstile /mta/curated/turnstile/year_month=2016-01' | Save-Utf8 (Join-Path $EvidenceDir 'hdfs_curated_ls.txt') | Write-Host
     Invoke-Hdfs 'dfs -du /mta/curated' | Save-Utf8 (Join-Path $EvidenceDir 'hdfs_curated_du.txt') | Write-Host
+    Add-Timing 'stage curated' $stageWatch
 }
 
 if (Test-Stage 'compare') {
+    $stageWatch = [Diagnostics.Stopwatch]::StartNew()
     Write-Host '== compare: local engine against the Spark job (runs on the host, a few minutes)'
     $stats = Join-Path $EvidenceDir 'stats_curated.json'
     if (-not (Test-Path $stats)) { Fail "$stats not found, run -Stage curated with the same -EvidenceDir" }
@@ -119,18 +136,26 @@ if (Test-Stage 'compare') {
     $code = $LASTEXITCODE
     $out | Save-Utf8 (Join-Path $EvidenceDir 'compare_engines.json') | Write-Host
     if ($code -ne 0) { Fail 'the rule emulation does not reproduce both engines' }
+    Add-Timing 'stage compare' $stageWatch
 }
 
 if (Test-Stage 'stream') {
+    $stageWatch = [Diagnostics.Stopwatch]::StartNew()
     $stream = '/opt/project/src/storage/stream_to_hdfs.py'
     $streamCount = 0
 
     function Start-Stream {
-        param([int]$MaxOffsets)
+        # Waits until the job has started, because it removes an old stop file while starting.
+        # -NoWait is for the kill test: its watcher has to be running while the first batches run.
+        param([int]$MaxOffsets, [switch]$NoWait)
         $script:streamCount++
         $log = "$logDir/stream_$($script:streamCount).log"
         docker compose exec -d spark-master bash -c "mkdir -p $logDir && cd /opt/project && $submit $stream --max-offsets-per-trigger $MaxOffsets > $log 2>&1"
-        Write-Host "   stream started (log $log in spark-master)"
+        Write-Host "   stream submitted (log $log in spark-master)"
+        if (-not $NoWait) {
+            $up = Wait-Until 'stream job started' { [bool](Invoke-InService spark-master "grep -s 'stream started' $log || true") } 120
+            if (-not $up) { Invoke-InService spark-master "tail -30 $log" | Write-Host; Fail 'stream job did not start' }
+        }
     }
     function Test-StreamRunning {
         $p = Invoke-InService spark-master 'pgrep -f [s]tream_to_hdfs.py || true'
@@ -172,6 +197,12 @@ if (Test-Stage 'stream') {
     if (Test-StreamRunning) { Fail 'a stream_to_hdfs driver is already running' }
     if ($ResetStream) { Invoke-Hdfs 'dfs -rm -r -f -skipTrash /mta/stream' | Write-Host }
     Invoke-Hdfs 'dfs -rm -f /mta/stream/_control/stop' | Out-Null
+    docker compose exec -T kafka kafka-topics --bootstrap-server kafka:29092 --create --if-not-exists --topic $topic --partitions 1 --replication-factor 1 | Out-Null
+    if ((Get-EndOffset) -eq 0) { Publish-Events $Events }
+    $previous = (Get-State).committed_end_offset
+    if ($previous -gt (Get-EndOffset)) {
+        Fail "checkpoint is at offset $previous but Kafka ends at $(Get-EndOffset) (topic was recreated). Rerun with -ResetStream"
+    }
 
     Write-Host '== stream run 1 (earliest)'
     Start-Stream 10000
@@ -189,7 +220,7 @@ if (Test-Stage 'stream') {
 
     Write-Host '== restart test 2: kill -9 the driver while a batch is running'
     Publish-Events $Events
-    Start-Stream 10000
+    Start-Stream 10000 -NoWait
     $kill = Invoke-InService spark-master 'cd /opt/project && python3 src/storage/kill_mid_batch.py'
     $killCode = $LASTEXITCODE
     $kill | Save-Utf8 (Join-Path $EvidenceDir 'kill_mid_batch.json') | Write-Host
@@ -213,8 +244,10 @@ if (Test-Stage 'stream') {
     $fsck | Save-Utf8 (Join-Path $EvidenceDir 'replication_fsck_mta.txt') | Out-Null
     $fsck | Select-String 'Under-replicated blocks|Average block replication|HEALTHY' | ForEach-Object { Write-Host $_.Line }
     if (-not ($fsck -match 'Under-replicated blocks:\s+0 ')) { Fail 'under-replicated blocks under /mta' }
+    Add-Timing 'stage stream' $stageWatch
 }
 
+Add-Timing 'total' $total
 Stop-Job $sampler; Remove-Job $sampler
 Show-PeakMemory (Join-Path $EvidenceDir 'memory_samples.csv')
 $oom = Get-OomKilledContainers

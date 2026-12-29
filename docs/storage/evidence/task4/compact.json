@@ -1,0 +1,17 @@
+{
+  "content_identical": true,
+  "before": {
+    "path": "hdfs://namenode:9000/mta/curated/turnstile_job_run1",
+    "rows": 4883723,
+    "parquet_files": 32691,
+    "parquet_bytes": 246190188,
+    "avg_file_bytes": 7531
+  },
+  "after": {
+    "path": "hdfs://namenode:9000/mta/curated/turnstile",
+    "rows": 4883723,
+    "parquet_files": 8,
+    "parquet_bytes": 23044683,
+    "avg_file_bytes": 2880585
+  }
+}

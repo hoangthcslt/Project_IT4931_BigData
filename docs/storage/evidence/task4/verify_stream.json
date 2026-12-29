@@ -1,0 +1,27 @@
+{
+  "kafka_offsets_available": 280000,
+  "kafka_first_offset": 0,
+  "kafka_last_offset": 279999,
+  "hdfs_rows_via_metadata": 280000,
+  "distinct_topic_partition_offset": 280000,
+  "duplicated": 0,
+  "older_than_kafka_retention": 0,
+  "missing_from_hdfs": 0,
+  "not_in_kafka": 0,
+  "value_differs": 0,
+  "exactly_once": true,
+  "files_committed_in_spark_metadata": 28,
+  "part_files_on_disk": 30,
+  "orphan_files": 2,
+  "rows_if_read_with_glob": null,
+  "glob_read_error": "org.apache.spark.SparkException: Job aborted due to stage failure: Task 1 in stage 54.0 failed 4 times, most recent failure: Lost task 1.3 in stage 54.0 (TID 42) (172.21.0.7 executor 0): java.lang.RuntimeException: hdfs://namenode:9000/mta/stream/raw",
+  "parquet_bytes_on_disk": 11495723,
+  "schema": [
+    "key: string",
+    "value: string",
+    "topic: string",
+    "partition: int",
+    "offset: bigint",
+    "kafka_timestamp: timestamp"
+  ]
+}

@@ -1,0 +1,13 @@
+step,seconds
+stage replication,3
+job load_raw,4
+stage raw,7
+job clean_run1,2283
+job stats_run1,86
+job compact,326
+job stats_curated,9
+stage curated,2709
+stage compare,34
+job verify_stream,18
+stage stream,148
+total,2902

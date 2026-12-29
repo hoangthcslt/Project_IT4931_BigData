@@ -1,0 +1,20 @@
+merge worktree at 4fa1fb2, origin/main 3e3c88c: Already up to date, no conflicts
+============================= test session starts ==============================
+platform linux -- Python 3.8.10, pytest-8.3.5, pluggy-1.5.0 -- /usr/bin/python3
+rootdir: /tmp/mergetest
+collecting ... collected 12 items
+
+tests/storage/test_query_sql.py::test_day_is_taken_from_the_interval_midpoint PASSED [  8%]
+tests/storage/test_query_sql.py::test_complex_shows_every_route_of_the_station_list PASSED [ 16%]
+tests/storage/test_query_sql.py::test_weekday_weekend_average_uses_daily_totals PASSED [ 25%]
+tests/storage/test_query_sql.py::test_unusual_days_use_median_and_mad_per_weekday PASSED [ 33%]
+tests/storage/test_smoke_analyze.py::test_parse_progress_and_ranges PASSED [ 41%]
+tests/storage/test_smoke_analyze.py::test_classify_full_partial_and_on_time PASSED [ 50%]
+tests/storage/test_smoke_analyze.py::test_batch_uses_previous_batch_watermark_for_late_rows PASSED [ 58%]
+tests/storage/test_storage_rules.py::test_close_audit_reading_splits_the_interval_only_in_spark PASSED [ 66%]
+tests/storage/test_storage_rules.py::test_out_of_order_rows_are_recovered_by_sorting PASSED [ 75%]
+tests/storage/test_storage_rules.py::test_equal_timestamps_keep_the_regular_row_in_spark PASSED [ 83%]
+tests/storage/test_storage_rules.py::test_rollover_and_gap_are_dropped_and_move_the_reference PASSED [ 91%]
+tests/storage/test_storage_rules.py::test_parse_offset_log PASSED        [100%]
+
+============================= 12 passed in 10.32s ==============================

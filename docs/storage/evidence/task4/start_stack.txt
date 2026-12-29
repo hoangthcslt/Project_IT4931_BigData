@@ -1,0 +1,67 @@
+﻿Free RAM before start: 3.29 GB
+Starting group 'kafka': zookeeper, kafka
+powershell : time="2026-12-29T23:52:55+07:00" level=warning 
+msg="D:\\HocLapTrinh\\bigdata\\Project_IT4931_BigData\\docker-compose.yml: the attribute `version` is obsolete, it 
+will be ignored, please remove it to avoid potential confusion"
+At line:4 char:1
++ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\start_sta ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (time="2026-12-2...tial confusion":String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container mta-kafka Running 
+ Container mta-zookeeper Running 
+  [OK]   zookeeper (1s)
+  [OK]   kafka (1s)
+time="2026-12-29T23:52:58+07:00" level=warning 
+msg="D:\\HocLapTrinh\\bigdata\\Project_IT4931_BigData\\docker-compose.yml: the attribute `version` is obsolete, it 
+will be ignored, please remove it to avoid potential confusion"
+  Free RAM now: 3.26 GB
+Starting group 'hdfs': namenode, datanode
+time="2026-12-29T23:52:59+07:00" level=warning 
+msg="D:\\HocLapTrinh\\bigdata\\Project_IT4931_BigData\\docker-compose.yml: the attribute `version` is obsolete, it 
+will be ignored, please remove it to avoid potential confusion"
+ Container mta-namenode Running 
+ Container mta-datanode Running 
+  [OK]   namenode (1s)
+  [OK]   datanode (1s)
+time="2026-12-29T23:53:01+07:00" level=warning 
+msg="D:\\HocLapTrinh\\bigdata\\Project_IT4931_BigData\\docker-compose.yml: the attribute `version` is obsolete, it 
+will be ignored, please remove it to avoid potential confusion"
+  Free RAM now: 3.22 GB
+Starting group 'spark': spark-master, spark-worker
+time="2026-12-29T23:53:02+07:00" level=warning 
+msg="D:\\HocLapTrinh\\bigdata\\Project_IT4931_BigData\\docker-compose.yml: the attribute `version` is obsolete, it 
+will be ignored, please remove it to avoid potential confusion"
+ Container mta-spark-worker Running 
+ Container mta-spark-master Running 
+  [OK]   spark-master (0s)
+  [OK]   spark-worker (0s)
+time="2026-12-29T23:53:03+07:00" level=warning 
+msg="D:\\HocLapTrinh\\bigdata\\Project_IT4931_BigData\\docker-compose.yml: the attribute `version` is obsolete, it 
+will be ignored, please remove it to avoid potential confusion"
+  Free RAM now: 3.23 GB
+Network checks from the Spark container:
+time="2026-12-29T23:53:04+07:00" level=warning 
+msg="D:\\HocLapTrinh\\bigdata\\Project_IT4931_BigData\\docker-compose.yml: the attribute `version` is obsolete, it 
+will be ignored, please remove it to avoid potential confusion"
+  [OK]   spark-master -> kafka:29092
+time="2026-12-29T23:53:04+07:00" level=warning 
+msg="D:\\HocLapTrinh\\bigdata\\Project_IT4931_BigData\\docker-compose.yml: the attribute `version` is obsolete, it 
+will be ignored, please remove it to avoid potential confusion"
+  [OK]   spark-master -> namenode:9000
+
+Service status:
+time="2026-12-29T23:53:04+07:00" level=warning 
+msg="D:\\HocLapTrinh\\bigdata\\Project_IT4931_BigData\\docker-compose.yml: the attribute `version` is obsolete, it 
+will be ignored, please remove it to avoid potential confusion"
+SERVICE         IMAGE                                                  STATUS
+datanode        bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8        Up 16 minutes (healthy)
+elasticsearch   docker.elastic.co/elasticsearch/elasticsearch:7.17.0   Exited (143) 2 hours ago
+kafka           confluentinc/cp-kafka:7.3.0                            Up 3 hours
+kibana          docker.elastic.co/kibana/kibana:7.17.0                 Exited (0) 2 hours ago
+namenode        bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8        Up 16 minutes (healthy)
+spark-master    mta-spark:3.4.0                                        Up 15 minutes
+spark-worker    mta-spark:3.4.0                                        Up 15 minutes
+zookeeper       confluentinc/cp-zookeeper:7.3.0                        Up 3 hours
+All requested services are ready (kafka, hdfs, spark).
