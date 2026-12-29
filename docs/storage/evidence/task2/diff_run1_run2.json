@@ -1,0 +1,7 @@
+{
+  "a": "hdfs://namenode:9000/mta/curated/turnstile_job_run1",
+  "b": "hdfs://namenode:9000/mta/curated/turnstile_job_run2",
+  "rows_only_in_a": 0,
+  "rows_only_in_b": 0,
+  "identical": true
+}

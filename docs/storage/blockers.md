@@ -29,3 +29,14 @@ Ghi nhận khi chạy thật. Các file này **không** bị sửa.
 ## B6. README hướng dẫn image và lệnh không còn đúng
 - Vị trí: `README.md:128-129` (`bitnami/spark:3.4.0`), `README.md:212-220` (`spark-submit` từ host với `localhost`).
 - Đề xuất: dùng đoạn thay thế trong `report_snippets.md` (viết ở cuối dự án).
+
+## B7. Job làm sạch partition theo station_id, sinh rất nhiều file nhỏ
+- Vị trí: `src/batch/clean_turnstile.py:371` (`partitionBy("year_month", "station_id")`).
+- Bằng chứng: 32.691 file Parquet, trung bình 7.531 byte, tổng 246 MB; một lần chạy mất khoảng 36 phút. Viết lại chỉ partition theo `year_month`: 8 file, 23 MB (`evidence/task2/compact.json`).
+- Cách đi vòng (đã làm): `src/storage/curated.py compact`.
+- Đề xuất: chỉ `partitionBy("year_month")`.
+
+## B8. Engine Spark và engine local lọc khác nhau
+- Vị trí: `src/batch/clean_turnstile.py:515` bỏ bản ghi không phải REGULAR cách bản ghi trước dưới 0,25 giờ; đường Spark (dòng 343-350) không có luật này.
+- Bằng chứng: Spark nhiều hơn 482 dòng, ít hơn 470 lượt vào (đều trong tháng 1/2016) và 704 lượt ra. Luật này giải thích toàn bộ chênh lệch (`evidence/task2/compare_engines.json`).
+- Đề xuất: thêm cùng điều kiện vào đường Spark.

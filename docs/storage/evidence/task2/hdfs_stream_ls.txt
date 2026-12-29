@@ -1,0 +1,41 @@
+Found 18 items
+drwxr-xr-x   - spark supergroup          0 2026-12-29 16:20 /mta/stream/raw/_spark_metadata
+-rw-r--r--   1 spark supergroup     407411 2026-12-29 16:18 /mta/stream/raw/part-00000-09f85b29-97fa-440e-a365-f30f8f8a161b-c000.snappy.parquet
+-rw-r--r--   1 spark supergroup     408829 2026-12-29 16:19 /mta/stream/raw/part-00000-0a8ff818-707e-4bb1-b95e-f0a0817ee589-c000.snappy.parquet
+-rw-r--r--   1 spark supergroup     402998 2026-12-29 16:19 /mta/stream/raw/part-00000-25117535-045e-432b-a3e4-8eca16233966-c000.snappy.parquet
+-rw-r--r--   1 spark supergroup     402997 2026-12-29 16:20 /mta/stream/raw/part-00000-3608291c-0f81-45a8-b1e4-070d0ee3556b-c000.snappy.parquet
+-rw-r--r--   1 spark supergroup     415952 2026-12-29 16:19 /mta/stream/raw/part-00000-5e236013-be0b-4783-a553-4de763031210-c000.snappy.parquet
+-rw-r--r--   1 spark supergroup     410305 2026-12-29 16:19 /mta/stream/raw/part-00000-5e6277b9-bb93-4558-9e3e-aeafde30a2b8-c000.snappy.parquet
+-rw-r--r--   1 spark supergroup     410357 2026-12-29 16:20 /mta/stream/raw/part-00000-6abd8265-0423-4975-a99a-db14dd56c6e2-c000.snappy.parquet
+-rw-r--r--   1 spark supergroup     415303 2026-12-29 16:20 /mta/stream/raw/part-00000-78f7d1d2-35ba-4fa8-8489-1d0c71ad261a-c000.snappy.parquet
+-rw-r--r--   1 spark supergroup     415610 2026-12-29 16:20 /mta/stream/raw/part-00000-95127aa1-a108-4b98-b624-62915339baac-c000.snappy.parquet
+-rw-r--r--   1 spark supergroup     410576 2026-12-29 16:18 /mta/stream/raw/part-00000-a6c55a0c-cd39-4be1-b18e-839ae604da14-c000.snappy.parquet
+-rw-r--r--   1 spark supergroup     413158 2026-12-29 16:20 /mta/stream/raw/part-00000-c423c1df-1bd4-441d-882b-5530a532f64e-c000.snappy.parquet
+-rw-r--r--   1 spark supergroup     415449 2026-12-29 16:19 /mta/stream/raw/part-00000-d95b3921-dcd3-4abe-b8ea-f80d2fab2c8c-c000.snappy.parquet
+-rw-r--r--   1 spark supergroup     412850 2026-12-29 16:19 /mta/stream/raw/part-00000-df562b49-4aa1-4da9-8622-88648c9a0dde-c000.snappy.parquet
+-rw-r--r--   1 spark supergroup     407567 2026-12-29 16:18 /mta/stream/raw/part-00000-e5086c8c-833a-4fae-8817-cc05d7df42fe-c000.snappy.parquet
+-rw-r--r--   1 spark supergroup     408261 2026-12-29 16:18 /mta/stream/raw/part-00000-e829c7f8-b257-4cac-be55-041ae4d62d99-c000.snappy.parquet
+-rw-r--r--   1 spark supergroup     408944 2026-12-29 16:20 /mta/stream/raw/part-00000-f51c703d-be23-43af-85c5-4b50f8cae919-c000.snappy.parquet
+-rw-r--r--   1 spark supergroup          4 2026-12-29 16:20 /mta/stream/raw/part-00000-fb18b0cf-8f88-48a8-bcb1-52a5fcbd637f-c000.snappy.parquet
+Found 16 items
+-rw-r--r--   1 spark supergroup        236 2026-12-29 16:18 /mta/stream/raw/_spark_metadata/0
+-rw-r--r--   1 spark supergroup        236 2026-12-29 16:18 /mta/stream/raw/_spark_metadata/1
+-rw-r--r--   1 spark supergroup        236 2026-12-29 16:20 /mta/stream/raw/_spark_metadata/10
+-rw-r--r--   1 spark supergroup        236 2026-12-29 16:20 /mta/stream/raw/_spark_metadata/11
+-rw-r--r--   1 spark supergroup        236 2026-12-29 16:20 /mta/stream/raw/_spark_metadata/12
+-rw-r--r--   1 spark supergroup        236 2026-12-29 16:20 /mta/stream/raw/_spark_metadata/13
+-rw-r--r--   1 spark supergroup        236 2026-12-29 16:20 /mta/stream/raw/_spark_metadata/14
+-rw-r--r--   1 spark supergroup        236 2026-12-29 16:20 /mta/stream/raw/_spark_metadata/15
+-rw-r--r--   1 spark supergroup        236 2026-12-29 16:18 /mta/stream/raw/_spark_metadata/2
+-rw-r--r--   1 spark supergroup        236 2026-12-29 16:18 /mta/stream/raw/_spark_metadata/3
+-rw-r--r--   1 spark supergroup        236 2026-12-29 16:19 /mta/stream/raw/_spark_metadata/4
+-rw-r--r--   1 spark supergroup        236 2026-12-29 16:19 /mta/stream/raw/_spark_metadata/5
+-rw-r--r--   1 spark supergroup        236 2026-12-29 16:19 /mta/stream/raw/_spark_metadata/6
+-rw-r--r--   1 spark supergroup        236 2026-12-29 16:19 /mta/stream/raw/_spark_metadata/7
+-rw-r--r--   1 spark supergroup        236 2026-12-29 16:19 /mta/stream/raw/_spark_metadata/8
+-rw-r--r--   1 spark supergroup       2342 2026-12-29 16:19 /mta/stream/raw/_spark_metadata/9.compact
+Found 4 items
+drwxr-xr-x   - spark supergroup          0 2026-12-29 16:20 /mta/stream/checkpoint/commits
+-rw-r--r--   1 spark supergroup         45 2026-12-29 16:18 /mta/stream/checkpoint/metadata
+drwxr-xr-x   - spark supergroup          0 2026-12-29 16:20 /mta/stream/checkpoint/offsets
+drwxr-xr-x   - spark supergroup          0 2026-12-29 16:18 /mta/stream/checkpoint/sources

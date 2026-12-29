@@ -1,0 +1,5 @@
+23:18:59  run 1 caught up: planned batch 3 (end 40000), committed batch 3 (end 40000)
+23:19:02  graceful stop: planned batch 3 (end 40000), committed batch 3 (end 40000)
+23:19:43  restart after graceful stop caught up: planned batch 9 (end 100000), committed batch 9 (end 100000)
+23:20:22  after kill: planned batch 11 (end 120000), committed batch 10 (end 110000)
+23:20:47  restart after kill caught up: planned batch 15 (end 160000), committed batch 15 (end 160000)

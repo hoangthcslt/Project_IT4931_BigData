@@ -1,0 +1,12 @@
+{
+  "copied": 27,
+  "skipped_already_identical_size": 0,
+  "local_files": 27,
+  "local_bytes": 693601920,
+  "hdfs_files": 27,
+  "hdfs_bytes": 693601920,
+  "missing": [],
+  "unexpected": [],
+  "size_mismatch": [],
+  "ok": true
+}

@@ -1,0 +1,110 @@
+{
+  "local_engine": {
+    "rows": 4883241,
+    "entries": 904488906
+  },
+  "spark_job": {
+    "rows": 4883723,
+    "entries": 904488436,
+    "exits": 676544114
+  },
+  "emulation_matches_local_engine": true,
+  "emulation_matches_spark_parquet": true,
+  "steps_local_to_spark": [
+    {
+      "cause": "Spark keeps non-REGULAR readings < 15 min after the previous one",
+      "delta_rows": 482,
+      "delta_entries": -470,
+      "delta_exits": -704
+    },
+    {
+      "cause": "Spark orders by timestamp and de-duplicates, not by file order",
+      "delta_rows": 0,
+      "delta_entries": 0,
+      "delta_exits": 0
+    },
+    {
+      "cause": "Spark prefers the REGULAR row among equal timestamps",
+      "delta_rows": 0,
+      "delta_entries": 0,
+      "delta_exits": 0
+    }
+  ],
+  "duplicate_timestamps": {
+    "timestamps_with_several_rows": 67,
+    "with_different_counters": 67,
+    "with_different_counters_and_same_DESC_priority": 0
+  },
+  "monthly": [
+    {
+      "month": "2015-12",
+      "local_entries": 23983894,
+      "spark_entries": 23983894,
+      "spark_minus_local": 0
+    },
+    {
+      "month": "2016-01",
+      "local_entries": 136092191,
+      "spark_entries": 136091721,
+      "spark_minus_local": -470,
+      "official": 136398047,
+      "local_vs_official_pct": 99.78,
+      "spark_vs_official_pct": 99.78
+    },
+    {
+      "month": "2016-02",
+      "local_entries": 135938183,
+      "spark_entries": 135938183,
+      "spark_minus_local": 0,
+      "official": 136664250,
+      "local_vs_official_pct": 99.47,
+      "spark_vs_official_pct": 99.47
+    },
+    {
+      "month": "2016-03",
+      "local_entries": 155320581,
+      "spark_entries": 155320581,
+      "spark_minus_local": 0,
+      "official": 156301199,
+      "local_vs_official_pct": 99.37,
+      "spark_vs_official_pct": 99.37
+    },
+    {
+      "month": "2016-04",
+      "local_entries": 146901167,
+      "spark_entries": 146901167,
+      "spark_minus_local": 0,
+      "official": 147249614,
+      "local_vs_official_pct": 99.76,
+      "spark_vs_official_pct": 99.76
+    },
+    {
+      "month": "2016-05",
+      "local_entries": 151038327,
+      "spark_entries": 151038327,
+      "spark_minus_local": 0,
+      "official": 151920019,
+      "local_vs_official_pct": 99.42,
+      "spark_vs_official_pct": 99.42
+    },
+    {
+      "month": "2016-06",
+      "local_entries": 150179811,
+      "spark_entries": 150179811,
+      "spark_minus_local": 0,
+      "official": 151015860,
+      "local_vs_official_pct": 99.45,
+      "spark_vs_official_pct": 99.45
+    },
+    {
+      "month": "2016-07",
+      "local_entries": 5034752,
+      "spark_entries": 5034752,
+      "spark_minus_local": 0
+    }
+  ],
+  "h1_2016_avg_coverage_pct": {
+    "local": 99.54,
+    "spark": 99.54
+  }
+}

@@ -1,0 +1,94 @@
+time="2026-12-29T21:28:15+07:00" level=warning msg="D:\\HocLapTrinh\\bigdata\\Project_IT4931_BigData\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+26/12/29 14:28:17 INFO SparkContext: Running Spark version 3.4.0
+26/12/29 14:28:17 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/29 14:28:17 INFO ResourceUtils: ==============================================================
+26/12/29 14:28:17 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/29 14:28:17 INFO ResourceUtils: ==============================================================
+26/12/29 14:28:17 INFO SparkContext: Submitted application: mta-load-raw
+26/12/29 14:28:17 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/29 14:28:17 INFO ResourceProfile: Limiting resource is cpu
+26/12/29 14:28:17 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/29 14:28:17 INFO SecurityManager: Changing view acls to: spark
+26/12/29 14:28:17 INFO SecurityManager: Changing modify acls to: spark
+26/12/29 14:28:17 INFO SecurityManager: Changing view acls groups to: 
+26/12/29 14:28:17 INFO SecurityManager: Changing modify acls groups to: 
+26/12/29 14:28:17 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/29 14:28:17 INFO Utils: Successfully started service 'sparkDriver' on port 46427.
+26/12/29 14:28:17 INFO SparkEnv: Registering MapOutputTracker
+26/12/29 14:28:17 INFO SparkEnv: Registering BlockManagerMaster
+26/12/29 14:28:17 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/29 14:28:17 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/29 14:28:17 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/29 14:28:17 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-5081e914-e04e-4974-97d7-015cdd303b39
+26/12/29 14:28:17 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/29 14:28:17 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/29 14:28:17 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/29 14:28:18 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/29 14:28:18 INFO Executor: Starting executor ID driver on host 98aad49d749c
+26/12/29 14:28:18 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/29 14:28:18 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 41801.
+26/12/29 14:28:18 INFO NettyBlockTransferService: Server created on 98aad49d749c:41801
+26/12/29 14:28:18 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/29 14:28:18 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 98aad49d749c, 41801, None)
+26/12/29 14:28:18 INFO BlockManagerMasterEndpoint: Registering block manager 98aad49d749c:41801 with 434.4 MiB RAM, BlockManagerId(driver, 98aad49d749c, 41801, None)
+26/12/29 14:28:18 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 98aad49d749c, 41801, None)
+26/12/29 14:28:18 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 98aad49d749c, 41801, None)
+26/12/29 14:28:30 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/12/29 14:28:30 INFO SparkUI: Stopped Spark web UI at http://98aad49d749c:4040
+26/12/29 14:28:30 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/12/29 14:28:30 INFO MemoryStore: MemoryStore cleared
+26/12/29 14:28:30 INFO BlockManager: BlockManager stopped
+26/12/29 14:28:30 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/12/29 14:28:30 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/12/29 14:28:30 INFO SparkContext: Successfully stopped SparkContext
+26/12/29 14:28:30 INFO ShutdownHookManager: Shutdown hook called
+26/12/29 14:28:30 INFO ShutdownHookManager: Deleting directory /tmp/spark-61ac10d2-f62b-4b27-90af-35bd75aab1f6/pyspark-54b9f19a-c8da-45cc-8e53-4e8d8b131dcc
+26/12/29 14:28:30 INFO ShutdownHookManager: Deleting directory /tmp/spark-b7703e9e-81ec-4852-9a85-47d015c02375
+26/12/29 14:28:30 INFO ShutdownHookManager: Deleting directory /tmp/spark-61ac10d2-f62b-4b27-90af-35bd75aab1f6
+time="2026-12-29T21:28:30+07:00" level=warning msg="D:\\HocLapTrinh\\bigdata\\Project_IT4931_BigData\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+26/12/29 14:28:32 INFO SparkContext: Running Spark version 3.4.0
+26/12/29 14:28:32 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/29 14:28:32 INFO ResourceUtils: ==============================================================
+26/12/29 14:28:32 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/29 14:28:32 INFO ResourceUtils: ==============================================================
+26/12/29 14:28:32 INFO SparkContext: Submitted application: mta-load-raw
+26/12/29 14:28:32 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/29 14:28:32 INFO ResourceProfile: Limiting resource is cpu
+26/12/29 14:28:32 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/29 14:28:32 INFO SecurityManager: Changing view acls to: spark
+26/12/29 14:28:32 INFO SecurityManager: Changing modify acls to: spark
+26/12/29 14:28:32 INFO SecurityManager: Changing view acls groups to: 
+26/12/29 14:28:32 INFO SecurityManager: Changing modify acls groups to: 
+26/12/29 14:28:32 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/29 14:28:32 INFO Utils: Successfully started service 'sparkDriver' on port 37289.
+26/12/29 14:28:32 INFO SparkEnv: Registering MapOutputTracker
+26/12/29 14:28:32 INFO SparkEnv: Registering BlockManagerMaster
+26/12/29 14:28:32 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/29 14:28:32 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/29 14:28:32 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/29 14:28:32 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-65681508-ed85-4389-a4ca-2d44dcf7db3d
+26/12/29 14:28:32 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/29 14:28:32 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/29 14:28:32 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/29 14:28:32 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/29 14:28:32 INFO Executor: Starting executor ID driver on host 98aad49d749c
+26/12/29 14:28:32 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/29 14:28:32 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 45353.
+26/12/29 14:28:32 INFO NettyBlockTransferService: Server created on 98aad49d749c:45353
+26/12/29 14:28:32 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/29 14:28:32 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 98aad49d749c, 45353, None)
+26/12/29 14:28:32 INFO BlockManagerMasterEndpoint: Registering block manager 98aad49d749c:45353 with 434.4 MiB RAM, BlockManagerId(driver, 98aad49d749c, 45353, None)
+26/12/29 14:28:32 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 98aad49d749c, 45353, None)
+26/12/29 14:28:32 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 98aad49d749c, 45353, None)
+26/12/29 14:28:33 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/12/29 14:28:33 INFO SparkUI: Stopped Spark web UI at http://98aad49d749c:4040
+26/12/29 14:28:33 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/12/29 14:28:33 INFO MemoryStore: MemoryStore cleared
+26/12/29 14:28:33 INFO BlockManager: BlockManager stopped
+26/12/29 14:28:33 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/12/29 14:28:33 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/12/29 14:28:33 INFO SparkContext: Successfully stopped SparkContext
+26/12/29 14:28:34 INFO ShutdownHookManager: Shutdown hook called
+26/12/29 14:28:34 INFO ShutdownHookManager: Deleting directory /tmp/spark-d121de6d-3ccd-4b58-ab21-822da7d199d6
+26/12/29 14:28:34 INFO ShutdownHookManager: Deleting directory /tmp/spark-6c25e8c4-d1f6-4aa8-92d9-7c5b9ed47ded
+26/12/29 14:28:34 INFO ShutdownHookManager: Deleting directory /tmp/spark-d121de6d-3ccd-4b58-ab21-822da7d199d6/pyspark-3b939062-8621-4216-b2ea-17e257cf2631

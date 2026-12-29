@@ -30,6 +30,9 @@ RUN set -eu; cd /opt/spark/jars; B=https://repo1.maven.org/maven2; \
       chmod 644 "$file"; \
     done
 
+# Hadoop client configuration (replication factor for files written by Spark jobs).
+COPY conf/ /opt/spark/conf/
+
 # Writable working directory for scripts that create relative local files.
 RUN mkdir -p /tmp/work && chmod 1777 /tmp/work
 

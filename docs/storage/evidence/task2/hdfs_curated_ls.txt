@@ -1,0 +1,12 @@
+Found 9 items
+-rw-r--r--   1 spark supergroup          0 2026-12-29 16:13 /mta/curated/turnstile/_SUCCESS
+drwxr-xr-x   - spark supergroup          0 2026-12-29 16:13 /mta/curated/turnstile/year_month=2015-12
+drwxr-xr-x   - spark supergroup          0 2026-12-29 16:13 /mta/curated/turnstile/year_month=2016-01
+drwxr-xr-x   - spark supergroup          0 2026-12-29 16:13 /mta/curated/turnstile/year_month=2016-02
+drwxr-xr-x   - spark supergroup          0 2026-12-29 16:13 /mta/curated/turnstile/year_month=2016-03
+drwxr-xr-x   - spark supergroup          0 2026-12-29 16:13 /mta/curated/turnstile/year_month=2016-04
+drwxr-xr-x   - spark supergroup          0 2026-12-29 16:13 /mta/curated/turnstile/year_month=2016-05
+drwxr-xr-x   - spark supergroup          0 2026-12-29 16:13 /mta/curated/turnstile/year_month=2016-06
+drwxr-xr-x   - spark supergroup          0 2026-12-29 16:13 /mta/curated/turnstile/year_month=2016-07
+Found 1 items
+-rw-r--r--   1 spark supergroup    3753881 2026-12-29 16:13 /mta/curated/turnstile/year_month=2016-01/part-00002-a278a0a4-ecbe-403d-be2f-206dfd64496a.c000.snappy.parquet

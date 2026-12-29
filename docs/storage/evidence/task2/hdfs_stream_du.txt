@@ -1,0 +1,2 @@
+6572453  6572453  /mta/stream/raw
+11384    11384    /mta/stream/checkpoint
