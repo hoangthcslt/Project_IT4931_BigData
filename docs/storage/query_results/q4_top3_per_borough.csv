@@ -1,0 +1,15 @@
+borough,rank_in_borough,complex_id,station_names,routes,avg_daily_entries
+Bronx,1,604,161 St - Yankee Stadium,4 B D,22675
+Bronx,2,434,3 Av - 149 St,2 5,19512
+Bronx,3,366,Parkchester,6,14639
+Brooklyn,1,617,Atlantic Av - Barclays Ctr,2 3 B D N Q R,39613
+Brooklyn,2,636,Jay St - MetroTech,A C F R,36690
+Brooklyn,3,620,Borough Hall,2 3 4 5 R,31774
+Manhattan,1,611,42 St - Port Authority Bus Terminal / Times Sq - 42 St,1 2 3 7 A C E N Q R S W,164407
+Manhattan,2,610,Grand Central - 42 St,4 5 6 7 S,126822
+Manhattan,3,607,34 St - Herald Sq,B D F M N Q R W,103299
+Queens,1,447,Flushing - Main St,7,52896
+Queens,2,616,74 St - Broadway / Jackson Hts - Roosevelt Av,7 E F M R,47941
+Queens,3,278,Jamaica Center - Parsons/Archer,E J Z,34056
+Staten Island,1,501,St George,SIR,11069
+Staten Island,2,502,Tompkinsville,SIR,661

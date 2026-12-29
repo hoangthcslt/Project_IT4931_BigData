@@ -1,0 +1,14 @@
+precheck /mta/curated/turnstile: rows=4883723 entries=904488436 exits=676544114
+$ hdfs dfs -ls /mta/curated (before)
+Found 4 items
+drwxr-xr-x   - spark supergroup          0 2026-12-29 16:13 /mta/curated/turnstile
+drwxr-xr-x   - spark supergroup          0 2026-12-29 15:06 /mta/curated/turnstile_job_run1
+drwxr-xr-x   - spark supergroup          0 2026-12-29 15:36 /mta/curated/turnstile_job_run2
+drwxr-xr-x   - spark supergroup          0 2026-12-29 15:59 /mta/curated/turnstile_job_run3
+$ hdfs dfs -rm -r -skipTrash /mta/curated/turnstile_job_run1 _run2 _run3
+Deleted /mta/curated/turnstile_job_run1
+Deleted /mta/curated/turnstile_job_run2
+Deleted /mta/curated/turnstile_job_run3
+$ hdfs dfs -ls /mta/curated (after)
+Found 1 items
+drwxr-xr-x   - spark supergroup          0 2026-12-29 16:13 /mta/curated/turnstile

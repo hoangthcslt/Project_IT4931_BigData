@@ -1,0 +1,127 @@
+
+===== without year_month filter =====
+SELECT count(*) AS intervals, sum(delta_entries) AS entries
+FROM turnstile_day
+WHERE service_date BETWEEN DATE '2016-03-01' AND DATE '2016-03-31'
+
+== Physical Plan ==
+* HashAggregate (7)
++- Exchange (6)
+   +- * HashAggregate (5)
+      +- * Project (4)
+         +- * Filter (3)
+            +- * ColumnarToRow (2)
+               +- Scan parquet spark_catalog.default.turnstile (1)
+
+
+(1) Scan parquet spark_catalog.default.turnstile
+Output [4]: [event_timestamp#107, delta_hours#108, delta_entries#109L, year_month#114]
+Batched: true
+Location: CatalogFileIndex [hdfs://namenode:9000/mta/curated/turnstile]
+PushedFilters: [IsNotNull(delta_hours)]
+ReadSchema: struct<event_timestamp:timestamp,delta_hours:double,delta_entries:bigint>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [4]: [event_timestamp#107, delta_hours#108, delta_entries#109L, year_month#114]
+
+(3) Filter [codegen id : 1]
+Input [4]: [event_timestamp#107, delta_hours#108, delta_entries#109L, year_month#114]
+Condition : ((isnotnull(delta_hours#108) AND (cast(timestamp_seconds((unix_timestamp(event_timestamp#107, yyyy-MM-dd HH:mm:ss, Some(UTC), false) - cast((delta_hours#108 * 1800.0) as bigint))) as date) >= 2016-03-01)) AND (cast(timestamp_seconds((unix_timestamp(event_timestamp#107, yyyy-MM-dd HH:mm:ss, Some(UTC), false) - cast((delta_hours#108 * 1800.0) as bigint))) as date) <= 2016-03-31))
+
+(4) Project [codegen id : 1]
+Output [1]: [delta_entries#109L]
+Input [4]: [event_timestamp#107, delta_hours#108, delta_entries#109L, year_month#114]
+
+(5) HashAggregate [codegen id : 1]
+Input [1]: [delta_entries#109L]
+Keys: []
+Functions [2]: [partial_count(1), partial_sum(delta_entries#109L)]
+Aggregate Attributes [2]: [count#282L, sum#283L]
+Results [2]: [count#284L, sum#285L]
+
+(6) Exchange
+Input [2]: [count#284L, sum#285L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=102]
+
+(7) HashAggregate [codegen id : 2]
+Input [2]: [count#284L, sum#285L]
+Keys: []
+Functions [2]: [count(1), sum(delta_entries#109L)]
+Aggregate Attributes [2]: [count(1)#278L, sum(delta_entries#109L)#279L]
+Results [2]: [count(1)#278L AS intervals#255L, sum(delta_entries#109L)#279L AS entries#256L]
+
+
+
+===== with year_month filter =====
+SELECT count(*) AS intervals, sum(delta_entries) AS entries
+FROM turnstile_day
+WHERE service_date BETWEEN DATE '2016-03-01' AND DATE '2016-03-31' AND year_month IN ('2016-03', '2016-04')
+
+== Physical Plan ==
+* HashAggregate (7)
++- Exchange (6)
+   +- * HashAggregate (5)
+      +- * Project (4)
+         +- * Filter (3)
+            +- * ColumnarToRow (2)
+               +- Scan parquet spark_catalog.default.turnstile (1)
+
+
+(1) Scan parquet spark_catalog.default.turnstile
+Output [4]: [event_timestamp#107, delta_hours#108, delta_entries#109L, year_month#114]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:9000/mta/curated/turnstile/year_month=2016-03, ... 1 entries]
+PartitionFilters: [year_month#114 IN (2016-03,2016-04)]
+PushedFilters: [IsNotNull(delta_hours)]
+ReadSchema: struct<event_timestamp:timestamp,delta_hours:double,delta_entries:bigint>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [4]: [event_timestamp#107, delta_hours#108, delta_entries#109L, year_month#114]
+
+(3) Filter [codegen id : 1]
+Input [4]: [event_timestamp#107, delta_hours#108, delta_entries#109L, year_month#114]
+Condition : ((isnotnull(delta_hours#108) AND (cast(timestamp_seconds((unix_timestamp(event_timestamp#107, yyyy-MM-dd HH:mm:ss, Some(UTC), false) - cast((delta_hours#108 * 1800.0) as bigint))) as date) >= 2016-03-01)) AND (cast(timestamp_seconds((unix_timestamp(event_timestamp#107, yyyy-MM-dd HH:mm:ss, Some(UTC), false) - cast((delta_hours#108 * 1800.0) as bigint))) as date) <= 2016-03-31))
+
+(4) Project [codegen id : 1]
+Output [1]: [delta_entries#109L]
+Input [4]: [event_timestamp#107, delta_hours#108, delta_entries#109L, year_month#114]
+
+(5) HashAggregate [codegen id : 1]
+Input [1]: [delta_entries#109L]
+Keys: []
+Functions [2]: [partial_count(1), partial_sum(delta_entries#109L)]
+Aggregate Attributes [2]: [count#314L, sum#315L]
+Results [2]: [count#316L, sum#317L]
+
+(6) Exchange
+Input [2]: [count#316L, sum#317L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=145]
+
+(7) HashAggregate [codegen id : 2]
+Input [2]: [count#316L, sum#317L]
+Keys: []
+Functions [2]: [count(1), sum(delta_entries#109L)]
+Aggregate Attributes [2]: [count(1)#310L, sum(delta_entries#109L)#311L]
+Results [2]: [count(1)#310L AS intervals#287L, sum(delta_entries#109L)#311L AS entries#288L]
+
+
+SUMMARY [
+  {
+    "case": "without year_month filter",
+    "intervals": 802368,
+    "entries": 155680134,
+    "partitions_read": 8,
+    "files_read": 8,
+    "size_of_files_read": 23044683,
+    "bytes_read_by_tasks": 8455906
+  },
+  {
+    "case": "with year_month filter",
+    "intervals": 802368,
+    "entries": 155680134,
+    "partitions_read": 2,
+    "files_read": 2,
+    "size_of_files_read": 7384233,
+    "bytes_read_by_tasks": 2699224
+  }
+]

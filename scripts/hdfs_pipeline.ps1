@@ -11,6 +11,8 @@ param(
     [switch]$ResetStream,
     # Keeps a cleaning run whose HDFS output already has _SUCCESS.
     [switch]$Resume,
+    # Runs the cleaning job two more times and compares all outputs (adds over an hour).
+    [switch]$CheckDeterminism,
     # Extra events published for each restart test (they stay in Kafka).
     [int]$Events = 60000
 )
@@ -83,8 +85,11 @@ if (Test-Stage 'curated') {
     $job = "/opt/project/src/batch/clean_turnstile.py --engine spark " +
            "--input 'hdfs://namenode:9000/mta/raw/turnstile_*.txt' " +
            "--locations /opt/project/data/archive/MTA_StationLocations.csv"
-    # run3 uses another shuffle partition count to provoke order-dependent behaviour.
-    foreach ($run in @(@('run1', ''), @('run2', ''), @('run3', '--conf spark.sql.shuffle.partitions=37'))) {
+    # One run by default. With -CheckDeterminism two more follow; run3 uses another shuffle
+    # partition count to provoke order-dependent behaviour.
+    $runs = @(, @('run1', ''))
+    if ($CheckDeterminism) { $runs += @(, @('run2', '')); $runs += @(, @('run3', '--conf spark.sql.shuffle.partitions=37')) }
+    foreach ($run in $runs) {
         $name = $run[0]
         docker compose exec -T namenode hdfs dfs -test -e /mta/curated/turnstile_job_$name/_SUCCESS
         if ($Resume -and $LASTEXITCODE -eq 0) {
@@ -97,7 +102,7 @@ if (Test-Stage 'curated') {
         }
         Invoke-Job "stats_$name" "/opt/project/src/storage/curated.py stats --input $curatedRoot/turnstile_job_$name" "stats_$name.json"
     }
-    foreach ($other in @('run2', 'run3')) {
+    foreach ($other in ($runs | Select-Object -Skip 1 | ForEach-Object { $_[0] })) {
         Invoke-Job "diff_$other" "/opt/project/src/storage/curated.py diff --input $curatedRoot/turnstile_job_run1 --other $curatedRoot/turnstile_job_$other" "diff_run1_$other.json"
     }
     Invoke-Job 'compact' "/opt/project/src/storage/curated.py compact --input $curatedRoot/turnstile_job_run1 --output $curatedRoot/turnstile" 'compact.json'

@@ -40,3 +40,9 @@ Ghi nhận khi chạy thật. Các file này **không** bị sửa.
 - Vị trí: `src/batch/clean_turnstile.py:515` bỏ bản ghi không phải REGULAR cách bản ghi trước dưới 0,25 giờ; đường Spark (dòng 343-350) không có luật này.
 - Bằng chứng: Spark nhiều hơn 482 dòng, ít hơn 470 lượt vào (đều trong tháng 1/2016) và 704 lượt ra. Luật này giải thích toàn bộ chênh lệch (`evidence/task2/compare_engines.json`).
 - Đề xuất: thêm cùng điều kiện vào đường Spark.
+
+## B9. Ít nhất ba tên ga bị map sai
+- Vị trí: `src/batch/entity_resolution.py` (hàm `resolve`, dòng 487 trở đi).
+- Bằng chứng: `BEDFORD PK BLVD` tuyến 4 -> station 211 (ga B D); `MORISN AV/SNDVW` -> 361 Buhre Av; `NASSAU ST` tuyến G -> 236 Bergen St.
+- Ảnh hưởng: số liệu theo ga/complex của 211, 361, 236 và các ga đúng. Borough vẫn đúng. Xem `query_results/README.md`.
+- Đề xuất: thêm ánh xạ tường minh cho ba trường hợp và rà lại các tên còn lại.
