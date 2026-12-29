@@ -66,42 +66,40 @@ services:
       - mta-network
 
   spark-master:
-    image: bitnami/spark:3.4.0
+    image: mta-spark:3.4.0
+    build: ./docker/spark
     container_name: mta-spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master", "--host", "spark-master", "--port", "7077", "--webui-port", "8080"]
     ports:
       - "8080:8080"
       - "7077:7077"
     environment:
-      - SPARK_MODE=master
-      - SPARK_RPC_AUTHENTICATION_ENABLED=no
-      - SPARK_RPC_ENCRYPTION_ENABLED=no
-      - SPARK_LOCAL_STORAGE_ENCRYPTION_ENABLED=no
-      - SPARK_SSL_ENABLED=no
+      - HADOOP_USER_NAME=spark
     volumes:
-      - ./src:/opt/bitnami/spark/src
-      - ./data:/opt/bitnami/spark/data
+      - ./src:/opt/project/src:ro
+      - ./data:/opt/project/data:ro
+      - ./scripts:/opt/project/scripts:ro
+      - ./tests:/opt/project/tests:ro
     networks:
       - mta-network
 
   spark-worker:
-    image: bitnami/spark:3.4.0
+    image: mta-spark:3.4.0
+    pull_policy: never
     container_name: mta-spark-worker
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "--memory", "1536m", "--cores", "2", "--webui-port", "8081", "spark://spark-master:7077"]
     depends_on:
       - spark-master
     ports:
       - "8081:8081"
     environment:
-      - SPARK_MODE=worker
-      - SPARK_MASTER_URL=spark://spark-master:7077
-      - SPARK_WORKER_MEMORY=4G
-      - SPARK_WORKER_CORES=2
-      - SPARK_RPC_AUTHENTICATION_ENABLED=no
-      - SPARK_RPC_ENCRYPTION_ENABLED=no
-      - SPARK_LOCAL_STORAGE_ENCRYPTION_ENABLED=no
-      - SPARK_SSL_ENABLED=no
+      - HADOOP_USER_NAME=spark
+      - SPARK_WORKER_DIR=/tmp/spark-work
     volumes:
-      - ./src:/opt/bitnami/spark/src
-      - ./data:/opt/bitnami/spark/data
+      - ./src:/opt/project/src:ro
+      - ./data:/opt/project/data:ro
+      - ./scripts:/opt/project/scripts:ro
+      - ./tests:/opt/project/tests:ro
     networks:
       - mta-network
 

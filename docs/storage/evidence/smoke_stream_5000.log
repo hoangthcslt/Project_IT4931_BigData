@@ -1,0 +1,490 @@
+﻿26/12/29 14:10:08 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/29 14:10:12 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/29 14:10:13 INFO MicroBatchExecution: Starting [id = 8a8767fa-a231-474c-a67d-9790989e4eaf, runId = 6724d19b-bcdd-4ee0-8754-b1babaacdd24]. Use hdfs://namenode:9000/user/spark/data/processed/spark_checkpoint to store the query checkpoint.
+26/12/29 14:10:13 INFO MicroBatchExecution: Reading table [org.apache.spark.sql.kafka010.KafkaSourceProvider$KafkaTable@4e00f3f5] from DataSourceV2 named 'kafka' [org.apache.spark.sql.kafka010.KafkaSourceProvider@74f2e256]
+26/12/29 14:10:13 INFO MicroBatchExecution: Starting new streaming query.
+26/12/29 14:10:13 INFO MicroBatchExecution: Stream started from {}
+26/12/29 14:10:13 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/29 14:10:13 INFO MicroBatchExecution: Committed offsets for batch 0. Metadata OffsetSeqMetadata(0,1798553413513,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:10:14 WARN TaskSetManager: Stage 0 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+26/12/29 14:10:19 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "8a8767fa-a231-474c-a67d-9790989e4eaf",
+  "runId" : "6724d19b-bcdd-4ee0-8754-b1babaacdd24",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:10:13.102Z",
+  "batchId" : 0,
+  "numInputRows" : 0,
+  "inputRowsPerSecond" : 0.0,
+  "processedRowsPerSecond" : 0.0,
+  "durationMs" : {
+    "addBatch" : 5154,
+    "commitOffsets" : 436,
+    "getBatch" : 60,
+    "latestOffset" : 395,
+    "queryPlanning" : 517,
+    "triggerExecution" : 6621,
+    "walCommit" : 30
+  },
+  "eventTime" : {
+    "watermark" : "1970-01-01T00:00:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 0,
+    "numRowsUpdated" : 0,
+    "allUpdatesTimeMs" : 327,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 8,
+    "commitTimeMs" : 2215,
+    "memoryUsedBytes" : 1920,
+    "numRowsDroppedByWatermark" : 0,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 0,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 768
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : null,
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 10000
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 10000
+      }
+    },
+    "numInputRows" : 0,
+    "inputRowsPerSecond" : 0.0,
+    "processedRowsPerSecond" : 0.0,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:10:19 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 6647 milliseconds
+26/12/29 14:10:20 INFO MicroBatchExecution: Committed offsets for batch 1. Metadata OffsetSeqMetadata(0,1798553419755,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:10:20 WARN TaskSetManager: Stage 3 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+[Speed Layer Batch #1] Windows processed: 9375 | Critical Alerts (Z > 3.0): 0 | Latency: 3064.9 ms
+26/12/29 14:10:23 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "8a8767fa-a231-474c-a67d-9790989e4eaf",
+  "runId" : "6724d19b-bcdd-4ee0-8754-b1babaacdd24",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:10:19.750Z",
+  "batchId" : 1,
+  "numInputRows" : 2600,
+  "inputRowsPerSecond" : 391.0950661853189,
+  "processedRowsPerSecond" : 651.9558676028084,
+  "durationMs" : {
+    "addBatch" : 3468,
+    "commitOffsets" : 20,
+    "getBatch" : 0,
+    "latestOffset" : 5,
+    "queryPlanning" : 67,
+    "triggerExecution" : 3988,
+    "walCommit" : 424
+  },
+  "eventTime" : {
+    "avg" : "2015-12-29T03:18:02.307Z",
+    "max" : "2016-01-01T23:00:00.000Z",
+    "min" : "2015-12-26T04:15:00.000Z",
+    "watermark" : "1970-01-01T00:00:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 9375,
+    "numRowsUpdated" : 9375,
+    "allUpdatesTimeMs" : 306,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 7,
+    "commitTimeMs" : 535,
+    "memoryUsedBytes" : 2621272,
+    "numRowsDroppedByWatermark" : 0,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 16,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 2618840
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 10000
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 12600
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 12600
+      }
+    },
+    "numInputRows" : 2600,
+    "inputRowsPerSecond" : 391.0950661853189,
+    "processedRowsPerSecond" : 651.9558676028084,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:10:23 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 3990 milliseconds
+26/12/29 14:10:23 INFO MicroBatchExecution: Committed offsets for batch 2. Metadata OffsetSeqMetadata(1451688600000,1798553423746,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:10:23 WARN TaskSetManager: Stage 6 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+[Speed Layer Batch #2] Windows processed: 9500 | Critical Alerts (Z > 3.0): 0 | Latency: 1698.6 ms
+26/12/29 14:10:25 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "8a8767fa-a231-474c-a67d-9790989e4eaf",
+  "runId" : "6724d19b-bcdd-4ee0-8754-b1babaacdd24",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:10:23.740Z",
+  "batchId" : 2,
+  "numInputRows" : 2400,
+  "inputRowsPerSecond" : 601.5037593984962,
+  "processedRowsPerSecond" : 1100.9174311926604,
+  "durationMs" : {
+    "addBatch" : 2063,
+    "commitOffsets" : 17,
+    "getBatch" : 0,
+    "latestOffset" : 6,
+    "queryPlanning" : 73,
+    "triggerExecution" : 2180,
+    "walCommit" : 19
+  },
+  "eventTime" : {
+    "avg" : "2015-12-30T00:07:16.500Z",
+    "max" : "2016-01-01T23:00:00.000Z",
+    "min" : "2015-12-26T04:25:00.000Z",
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 9500,
+    "allUpdatesTimeMs" : 215,
+    "numRowsRemoved" : 9655,
+    "allRemovalsTimeMs" : 17,
+    "commitTimeMs" : 926,
+    "memoryUsedBytes" : 2752768,
+    "numRowsDroppedByWatermark" : 0,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 32,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 132264
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 12600
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 15000
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 15000
+      }
+    },
+    "numInputRows" : 2400,
+    "inputRowsPerSecond" : 601.5037593984962,
+    "processedRowsPerSecond" : 1100.9174311926604,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:10:25 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2181 milliseconds
+26/12/29 14:10:36 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "8a8767fa-a231-474c-a67d-9790989e4eaf",
+  "runId" : "6724d19b-bcdd-4ee0-8754-b1babaacdd24",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:10:36.000Z",
+  "batchId" : 3,
+  "numInputRows" : 0,
+  "inputRowsPerSecond" : 0.0,
+  "processedRowsPerSecond" : 0.0,
+  "durationMs" : {
+    "latestOffset" : 5,
+    "triggerExecution" : 5
+  },
+  "eventTime" : {
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 0,
+    "allUpdatesTimeMs" : 215,
+    "numRowsRemoved" : 9655,
+    "allRemovalsTimeMs" : 17,
+    "commitTimeMs" : 926,
+    "memoryUsedBytes" : 2752768,
+    "numRowsDroppedByWatermark" : 0,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 32,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 132264
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 15000
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 15000
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 15000
+      }
+    },
+    "numInputRows" : 0,
+    "inputRowsPerSecond" : 0.0,
+    "processedRowsPerSecond" : 0.0,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:10:46 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "8a8767fa-a231-474c-a67d-9790989e4eaf",
+  "runId" : "6724d19b-bcdd-4ee0-8754-b1babaacdd24",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:10:46.000Z",
+  "batchId" : 3,
+  "numInputRows" : 0,
+  "inputRowsPerSecond" : 0.0,
+  "processedRowsPerSecond" : 0.0,
+  "durationMs" : {
+    "latestOffset" : 5,
+    "triggerExecution" : 5
+  },
+  "eventTime" : {
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 0,
+    "allUpdatesTimeMs" : 215,
+    "numRowsRemoved" : 9655,
+    "allRemovalsTimeMs" : 17,
+    "commitTimeMs" : 926,
+    "memoryUsedBytes" : 2752768,
+    "numRowsDroppedByWatermark" : 0,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 32,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 132264
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 15000
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 15000
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 15000
+      }
+    },
+    "numInputRows" : 0,
+    "inputRowsPerSecond" : 0.0,
+    "processedRowsPerSecond" : 0.0,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:10:56 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "8a8767fa-a231-474c-a67d-9790989e4eaf",
+  "runId" : "6724d19b-bcdd-4ee0-8754-b1babaacdd24",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:10:56.000Z",
+  "batchId" : 3,
+  "numInputRows" : 0,
+  "inputRowsPerSecond" : 0.0,
+  "processedRowsPerSecond" : 0.0,
+  "durationMs" : {
+    "latestOffset" : 8,
+    "triggerExecution" : 8
+  },
+  "eventTime" : {
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 0,
+    "allUpdatesTimeMs" : 215,
+    "numRowsRemoved" : 9655,
+    "allRemovalsTimeMs" : 17,
+    "commitTimeMs" : 926,
+    "memoryUsedBytes" : 2752768,
+    "numRowsDroppedByWatermark" : 0,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 32,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 132264
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 15000
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 15000
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 15000
+      }
+    },
+    "numInputRows" : 0,
+    "inputRowsPerSecond" : 0.0,
+    "processedRowsPerSecond" : 0.0,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:11:08 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "8a8767fa-a231-474c-a67d-9790989e4eaf",
+  "runId" : "6724d19b-bcdd-4ee0-8754-b1babaacdd24",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:11:08.001Z",
+  "batchId" : 3,
+  "numInputRows" : 0,
+  "inputRowsPerSecond" : 0.0,
+  "processedRowsPerSecond" : 0.0,
+  "durationMs" : {
+    "latestOffset" : 14,
+    "triggerExecution" : 15
+  },
+  "eventTime" : {
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 0,
+    "allUpdatesTimeMs" : 215,
+    "numRowsRemoved" : 9655,
+    "allRemovalsTimeMs" : 17,
+    "commitTimeMs" : 926,
+    "memoryUsedBytes" : 2752768,
+    "numRowsDroppedByWatermark" : 0,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 32,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 132264
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 15000
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 15000
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 15000
+      }
+    },
+    "numInputRows" : 0,
+    "inputRowsPerSecond" : 0.0,
+    "processedRowsPerSecond" : 0.0,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}

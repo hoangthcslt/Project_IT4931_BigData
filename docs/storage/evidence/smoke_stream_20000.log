@@ -1,0 +1,1943 @@
+﻿26/12/29 14:11:21 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/29 14:11:25 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/29 14:11:25 INFO MicroBatchExecution: Starting [id = cb675106-6b16-4415-8839-d29243cd97be, runId = c71ef639-e786-43e1-ab22-f3441a71c27d]. Use hdfs://namenode:9000/user/spark/data/processed/spark_checkpoint to store the query checkpoint.
+26/12/29 14:11:25 INFO MicroBatchExecution: Reading table [org.apache.spark.sql.kafka010.KafkaSourceProvider$KafkaTable@25cb1788] from DataSourceV2 named 'kafka' [org.apache.spark.sql.kafka010.KafkaSourceProvider@6ec97779]
+26/12/29 14:11:25 INFO MicroBatchExecution: Starting new streaming query.
+26/12/29 14:11:25 INFO MicroBatchExecution: Stream started from {}
+26/12/29 14:11:25 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/29 14:11:26 INFO MicroBatchExecution: Committed offsets for batch 0. Metadata OffsetSeqMetadata(0,1798553486075,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:11:27 WARN TaskSetManager: Stage 0 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+26/12/29 14:11:30 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:11:25.665Z",
+  "batchId" : 0,
+  "numInputRows" : 0,
+  "inputRowsPerSecond" : 0.0,
+  "processedRowsPerSecond" : 0.0,
+  "durationMs" : {
+    "addBatch" : 4102,
+    "commitOffsets" : 21,
+    "getBatch" : 35,
+    "latestOffset" : 388,
+    "queryPlanning" : 515,
+    "triggerExecution" : 5117,
+    "walCommit" : 26
+  },
+  "eventTime" : {
+    "watermark" : "1970-01-01T00:00:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 0,
+    "numRowsUpdated" : 0,
+    "allUpdatesTimeMs" : 300,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 8,
+    "commitTimeMs" : 570,
+    "memoryUsedBytes" : 1920,
+    "numRowsDroppedByWatermark" : 0,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 0,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 768
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : null,
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 15000
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 15000
+      }
+    },
+    "numInputRows" : 0,
+    "inputRowsPerSecond" : 0.0,
+    "processedRowsPerSecond" : 0.0,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:11:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 5142 milliseconds
+26/12/29 14:11:30 INFO MicroBatchExecution: Committed offsets for batch 1. Metadata OffsetSeqMetadata(0,1798553490811,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:11:30 WARN TaskSetManager: Stage 3 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+[Speed Layer Batch #1] Windows processed: 810 | Critical Alerts (Z > 3.0): 0 | Latency: 1599.2 ms
+26/12/29 14:11:32 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:11:30.806Z",
+  "batchId" : 1,
+  "numInputRows" : 150,
+  "inputRowsPerSecond" : 29.17720287881735,
+  "processedRowsPerSecond" : 70.12622720897616,
+  "durationMs" : {
+    "addBatch" : 2025,
+    "commitOffsets" : 18,
+    "getBatch" : 1,
+    "latestOffset" : 5,
+    "queryPlanning" : 69,
+    "triggerExecution" : 2139,
+    "walCommit" : 18
+  },
+  "eventTime" : {
+    "avg" : "2015-12-26T12:30:05.999Z",
+    "max" : "2015-12-26T18:45:00.000Z",
+    "min" : "2015-12-26T04:25:00.000Z",
+    "watermark" : "1970-01-01T00:00:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 810,
+    "numRowsUpdated" : 810,
+    "allUpdatesTimeMs" : 256,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 4,
+    "commitTimeMs" : 524,
+    "memoryUsedBytes" : 250256,
+    "numRowsDroppedByWatermark" : 0,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 16,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 247824
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 15000
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 15150
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 15150
+      }
+    },
+    "numInputRows" : 150,
+    "inputRowsPerSecond" : 29.17720287881735,
+    "processedRowsPerSecond" : 70.12622720897616,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:11:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2142 milliseconds
+26/12/29 14:11:32 INFO MicroBatchExecution: Committed offsets for batch 2. Metadata OffsetSeqMetadata(1451154900000,1798553492952,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:11:33 WARN TaskSetManager: Stage 6 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+[Speed Layer Batch #2] Windows processed: 6195 | Critical Alerts (Z > 3.0): 0 | Latency: 1305.2 ms
+26/12/29 14:11:34 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:11:32.948Z",
+  "batchId" : 2,
+  "numInputRows" : 1100,
+  "inputRowsPerSecond" : 513.5387488328665,
+  "processedRowsPerSecond" : 620.0676437429538,
+  "durationMs" : {
+    "addBatch" : 1682,
+    "commitOffsets" : 16,
+    "getBatch" : 1,
+    "latestOffset" : 4,
+    "queryPlanning" : 53,
+    "triggerExecution" : 1774,
+    "walCommit" : 17
+  },
+  "eventTime" : {
+    "avg" : "2015-12-29T03:15:48.272Z",
+    "max" : "2015-12-31T10:20:00.000Z",
+    "min" : "2015-12-26T18:50:00.000Z",
+    "watermark" : "2015-12-26T18:35:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 6210,
+    "numRowsUpdated" : 6195,
+    "allUpdatesTimeMs" : 196,
+    "numRowsRemoved" : 785,
+    "allRemovalsTimeMs" : 7,
+    "commitTimeMs" : 927,
+    "memoryUsedBytes" : 1994864,
+    "numRowsDroppedByWatermark" : 0,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 32,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 1755408
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 15150
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 16250
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 16250
+      }
+    },
+    "numInputRows" : 1100,
+    "inputRowsPerSecond" : 513.5387488328665,
+    "processedRowsPerSecond" : 620.0676437429538,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:11:34 INFO MicroBatchExecution: Committed offsets for batch 3. Metadata OffsetSeqMetadata(1451556600000,1798553494728,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:11:34 WARN TaskSetManager: Stage 9 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+[Speed Layer Batch #3] Windows processed: 4150 | Critical Alerts (Z > 3.0): 0 | Latency: 1877.0 ms
+26/12/29 14:11:37 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:11:34.723Z",
+  "batchId" : 3,
+  "numInputRows" : 850,
+  "inputRowsPerSecond" : 478.87323943661977,
+  "processedRowsPerSecond" : 371.3411970292704,
+  "durationMs" : {
+    "addBatch" : 2198,
+    "commitOffsets" : 18,
+    "getBatch" : 0,
+    "latestOffset" : 4,
+    "queryPlanning" : 51,
+    "triggerExecution" : 2289,
+    "walCommit" : 15
+  },
+  "eventTime" : {
+    "avg" : "2015-12-29T11:10:42.000Z",
+    "max" : "2016-01-01T23:00:00.000Z",
+    "min" : "2015-12-26T04:15:00.000Z",
+    "watermark" : "2015-12-31T10:10:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 2160,
+    "numRowsUpdated" : 4150,
+    "allUpdatesTimeMs" : 139,
+    "numRowsRemoved" : 6330,
+    "allRemovalsTimeMs" : 5,
+    "commitTimeMs" : 2508,
+    "memoryUsedBytes" : 2274136,
+    "numRowsDroppedByWatermark" : 785,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 48,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 517064
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 16250
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 17100
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 17100
+      }
+    },
+    "numInputRows" : 850,
+    "inputRowsPerSecond" : 478.87323943661977,
+    "processedRowsPerSecond" : 371.3411970292704,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:11:37 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2291 milliseconds
+26/12/29 14:11:37 INFO MicroBatchExecution: Committed offsets for batch 4. Metadata OffsetSeqMetadata(1451688600000,1798553497019,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:11:37 WARN TaskSetManager: Stage 12 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+[Speed Layer Batch #4] Windows processed: 2120 | Critical Alerts (Z > 3.0): 0 | Latency: 861.5 ms
+26/12/29 14:11:38 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:11:37.014Z",
+  "batchId" : 4,
+  "numInputRows" : 1150,
+  "inputRowsPerSecond" : 501.96420776953295,
+  "processedRowsPerSecond" : 924.4372990353697,
+  "durationMs" : {
+    "addBatch" : 1154,
+    "commitOffsets" : 16,
+    "getBatch" : 0,
+    "latestOffset" : 5,
+    "queryPlanning" : 49,
+    "triggerExecution" : 1244,
+    "walCommit" : 18
+  },
+  "eventTime" : {
+    "avg" : "2015-12-30T10:52:54.782Z",
+    "max" : "2016-01-01T23:00:00.000Z",
+    "min" : "2015-12-26T04:45:00.000Z",
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 2120,
+    "allUpdatesTimeMs" : 146,
+    "numRowsRemoved" : 2160,
+    "allRemovalsTimeMs" : 8,
+    "commitTimeMs" : 895,
+    "memoryUsedBytes" : 556360,
+    "numRowsDroppedByWatermark" : 4375,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 64,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 37808
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 17100
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 18250
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 18250
+      }
+    },
+    "numInputRows" : 1150,
+    "inputRowsPerSecond" : 501.96420776953295,
+    "processedRowsPerSecond" : 924.4372990353697,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:11:38 INFO MicroBatchExecution: Committed offsets for batch 5. Metadata OffsetSeqMetadata(1451688600000,1798553498264,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:11:38 WARN TaskSetManager: Stage 15 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+26/12/29 14:11:39 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:11:38.260Z",
+  "batchId" : 5,
+  "numInputRows" : 650,
+  "inputRowsPerSecond" : 521.669341894061,
+  "processedRowsPerSecond" : 459.3639575971731,
+  "durationMs" : {
+    "addBatch" : 1325,
+    "commitOffsets" : 21,
+    "getBatch" : 0,
+    "latestOffset" : 4,
+    "queryPlanning" : 47,
+    "triggerExecution" : 1415,
+    "walCommit" : 16
+  },
+  "eventTime" : {
+    "avg" : "2015-12-27T15:54:46.615Z",
+    "max" : "2015-12-28T21:55:00.000Z",
+    "min" : "2015-12-26T09:35:00.000Z",
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 0,
+    "allUpdatesTimeMs" : 82,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 0,
+    "commitTimeMs" : 1318,
+    "memoryUsedBytes" : 46584,
+    "numRowsDroppedByWatermark" : 3520,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 80,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 18250
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 18900
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 18900
+      }
+    },
+    "numInputRows" : 650,
+    "inputRowsPerSecond" : 521.669341894061,
+    "processedRowsPerSecond" : 459.3639575971731,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:11:40 INFO MicroBatchExecution: Committed offsets for batch 6. Metadata OffsetSeqMetadata(1451688600000,1798553500005,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:11:40 WARN TaskSetManager: Stage 18 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+26/12/29 14:11:41 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:11:40.000Z",
+  "batchId" : 6,
+  "numInputRows" : 850,
+  "inputRowsPerSecond" : 488.5057471264368,
+  "processedRowsPerSecond" : 744.9605609114811,
+  "durationMs" : {
+    "addBatch" : 1058,
+    "commitOffsets" : 15,
+    "getBatch" : 0,
+    "latestOffset" : 5,
+    "queryPlanning" : 42,
+    "triggerExecution" : 1141,
+    "walCommit" : 19
+  },
+  "eventTime" : {
+    "avg" : "2015-12-30T15:02:05.999Z",
+    "max" : "2016-01-01T08:20:00.000Z",
+    "min" : "2015-12-28T22:00:00.000Z",
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 0,
+    "allUpdatesTimeMs" : 99,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 2,
+    "commitTimeMs" : 917,
+    "memoryUsedBytes" : 12456,
+    "numRowsDroppedByWatermark" : 4785,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 96,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 18900
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 19750
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 19750
+      }
+    },
+    "numInputRows" : 850,
+    "inputRowsPerSecond" : 488.5057471264368,
+    "processedRowsPerSecond" : 744.9605609114811,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:11:42 INFO MicroBatchExecution: Committed offsets for batch 7. Metadata OffsetSeqMetadata(1451688600000,1798553502004,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:11:42 WARN TaskSetManager: Stage 21 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+[Speed Layer Batch #7] Windows processed: 25 | Critical Alerts (Z > 3.0): 0 | Latency: 1610.8 ms
+26/12/29 14:11:44 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:11:42.000Z",
+  "batchId" : 7,
+  "numInputRows" : 1000,
+  "inputRowsPerSecond" : 500.0,
+  "processedRowsPerSecond" : 422.2972972972973,
+  "durationMs" : {
+    "addBatch" : 1888,
+    "commitOffsets" : 416,
+    "getBatch" : 0,
+    "latestOffset" : 4,
+    "queryPlanning" : 43,
+    "triggerExecution" : 2368,
+    "walCommit" : 16
+  },
+  "eventTime" : {
+    "avg" : "2015-12-28T14:38:24.600Z",
+    "max" : "2016-01-01T23:00:00.000Z",
+    "min" : "2015-12-26T04:25:00.000Z",
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 25,
+    "allUpdatesTimeMs" : 167,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 1,
+    "commitTimeMs" : 2111,
+    "memoryUsedBytes" : 14656,
+    "numRowsDroppedByWatermark" : 5345,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 112,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 19750
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 20750
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 20750
+      }
+    },
+    "numInputRows" : 1000,
+    "inputRowsPerSecond" : 500.0,
+    "processedRowsPerSecond" : 422.2972972972973,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:11:44 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2369 milliseconds
+26/12/29 14:11:44 INFO MicroBatchExecution: Committed offsets for batch 8. Metadata OffsetSeqMetadata(1451688600000,1798553504373,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:11:44 WARN TaskSetManager: Stage 24 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+[Speed Layer Batch #8] Windows processed: 25 | Critical Alerts (Z > 3.0): 0 | Latency: 1057.7 ms
+26/12/29 14:11:46 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:11:44.369Z",
+  "batchId" : 8,
+  "numInputRows" : 1200,
+  "inputRowsPerSecond" : 506.5428450823132,
+  "processedRowsPerSecond" : 669.6428571428571,
+  "durationMs" : {
+    "addBatch" : 1305,
+    "commitOffsets" : 423,
+    "getBatch" : 1,
+    "latestOffset" : 4,
+    "queryPlanning" : 41,
+    "triggerExecution" : 1792,
+    "walCommit" : 15
+  },
+  "eventTime" : {
+    "avg" : "2015-12-30T07:29:12.749Z",
+    "max" : "2016-01-01T23:00:00.000Z",
+    "min" : "2015-12-26T03:55:00.000Z",
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 25,
+    "allUpdatesTimeMs" : 150,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 0,
+    "commitTimeMs" : 1304,
+    "memoryUsedBytes" : 14656,
+    "numRowsDroppedByWatermark" : 6260,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 128,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 20750
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 21950
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 21950
+      }
+    },
+    "numInputRows" : 1200,
+    "inputRowsPerSecond" : 506.5428450823132,
+    "processedRowsPerSecond" : 669.6428571428571,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:11:46 INFO MicroBatchExecution: Committed offsets for batch 9. Metadata OffsetSeqMetadata(1451688600000,1798553506166,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:11:46 WARN TaskSetManager: Stage 27 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+26/12/29 14:11:48 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:11:46.163Z",
+  "batchId" : 9,
+  "numInputRows" : 850,
+  "inputRowsPerSecond" : 473.8015607580825,
+  "processedRowsPerSecond" : 327.1747498075443,
+  "durationMs" : {
+    "addBatch" : 1694,
+    "commitOffsets" : 415,
+    "getBatch" : 0,
+    "latestOffset" : 3,
+    "queryPlanning" : 59,
+    "triggerExecution" : 2598,
+    "walCommit" : 425
+  },
+  "eventTime" : {
+    "avg" : "2015-12-28T16:28:03.882Z",
+    "max" : "2015-12-30T07:15:00.000Z",
+    "min" : "2015-12-27T00:00:00.000Z",
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 0,
+    "allUpdatesTimeMs" : 63,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 0,
+    "commitTimeMs" : 2115,
+    "memoryUsedBytes" : 12456,
+    "numRowsDroppedByWatermark" : 4610,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 144,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 21950
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 22800
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 22800
+      }
+    },
+    "numInputRows" : 850,
+    "inputRowsPerSecond" : 473.8015607580825,
+    "processedRowsPerSecond" : 327.1747498075443,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:11:48 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2600 milliseconds
+26/12/29 14:11:48 INFO MicroBatchExecution: Committed offsets for batch 10. Metadata OffsetSeqMetadata(1451688600000,1798553508768,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:11:48 WARN TaskSetManager: Stage 30 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+[Speed Layer Batch #10] Windows processed: 25 | Critical Alerts (Z > 3.0): 0 | Latency: 1515.4 ms
+26/12/29 14:11:51 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:11:48.763Z",
+  "batchId" : 10,
+  "numInputRows" : 1300,
+  "inputRowsPerSecond" : 500.0,
+  "processedRowsPerSecond" : 571.9313682358116,
+  "durationMs" : {
+    "addBatch" : 1789,
+    "commitOffsets" : 429,
+    "getBatch" : 1,
+    "latestOffset" : 5,
+    "queryPlanning" : 35,
+    "triggerExecution" : 2273,
+    "walCommit" : 13
+  },
+  "eventTime" : {
+    "avg" : "2015-12-29T17:41:26.769Z",
+    "max" : "2016-01-01T23:00:00.000Z",
+    "min" : "2015-12-26T03:20:00.000Z",
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 25,
+    "allUpdatesTimeMs" : 139,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 0,
+    "commitTimeMs" : 2097,
+    "memoryUsedBytes" : 14656,
+    "numRowsDroppedByWatermark" : 7000,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 160,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 22800
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 24100
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 24100
+      }
+    },
+    "numInputRows" : 1300,
+    "inputRowsPerSecond" : 500.0,
+    "processedRowsPerSecond" : 571.9313682358116,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:11:51 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2275 milliseconds
+26/12/29 14:11:51 INFO MicroBatchExecution: Committed offsets for batch 11. Metadata OffsetSeqMetadata(1451688600000,1798553511044,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:11:51 WARN TaskSetManager: Stage 33 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+26/12/29 14:11:53 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:11:51.039Z",
+  "batchId" : 11,
+  "numInputRows" : 1150,
+  "inputRowsPerSecond" : 505.27240773286474,
+  "processedRowsPerSecond" : 516.8539325842696,
+  "durationMs" : {
+    "addBatch" : 1329,
+    "commitOffsets" : 417,
+    "getBatch" : 0,
+    "latestOffset" : 5,
+    "queryPlanning" : 53,
+    "triggerExecution" : 2225,
+    "walCommit" : 419
+  },
+  "eventTime" : {
+    "avg" : "2015-12-30T15:09:43.304Z",
+    "max" : "2016-01-01T19:40:00.000Z",
+    "min" : "2015-12-28T11:05:00.000Z",
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 0,
+    "allUpdatesTimeMs" : 87,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 0,
+    "commitTimeMs" : 1745,
+    "memoryUsedBytes" : 12456,
+    "numRowsDroppedByWatermark" : 6175,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 176,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 24100
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 25250
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 25250
+      }
+    },
+    "numInputRows" : 1150,
+    "inputRowsPerSecond" : 505.27240773286474,
+    "processedRowsPerSecond" : 516.8539325842696,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:11:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2226 milliseconds
+26/12/29 14:11:53 INFO MicroBatchExecution: Committed offsets for batch 12. Metadata OffsetSeqMetadata(1451688600000,1798553513269,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:11:53 WARN TaskSetManager: Stage 36 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+[Speed Layer Batch #12] Windows processed: 25 | Critical Alerts (Z > 3.0): 0 | Latency: 1134.4 ms
+26/12/29 14:11:55 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:11:53.265Z",
+  "batchId" : 12,
+  "numInputRows" : 1100,
+  "inputRowsPerSecond" : 494.1599281221923,
+  "processedRowsPerSecond" : 483.0917874396135,
+  "durationMs" : {
+    "addBatch" : 1383,
+    "commitOffsets" : 421,
+    "getBatch" : 0,
+    "latestOffset" : 3,
+    "queryPlanning" : 49,
+    "triggerExecution" : 2277,
+    "walCommit" : 419
+  },
+  "eventTime" : {
+    "avg" : "2015-12-28T10:57:48.545Z",
+    "max" : "2016-01-01T23:00:00.000Z",
+    "min" : "2015-12-26T03:35:00.000Z",
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 25,
+    "allUpdatesTimeMs" : 109,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 0,
+    "commitTimeMs" : 1680,
+    "memoryUsedBytes" : 14656,
+    "numRowsDroppedByWatermark" : 6015,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 192,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 25250
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 26350
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 26350
+      }
+    },
+    "numInputRows" : 1100,
+    "inputRowsPerSecond" : 494.1599281221923,
+    "processedRowsPerSecond" : 483.0917874396135,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:11:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2279 milliseconds
+26/12/29 14:11:55 INFO MicroBatchExecution: Committed offsets for batch 13. Metadata OffsetSeqMetadata(1451688600000,1798553515548,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:11:55 WARN TaskSetManager: Stage 39 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+[Speed Layer Batch #13] Windows processed: 25 | Critical Alerts (Z > 3.0): 0 | Latency: 1049.8 ms
+26/12/29 14:11:56 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:11:55.544Z",
+  "batchId" : 13,
+  "numInputRows" : 1150,
+  "inputRowsPerSecond" : 504.60728389644584,
+  "processedRowsPerSecond" : 870.552611657835,
+  "durationMs" : {
+    "addBatch" : 1254,
+    "commitOffsets" : 13,
+    "getBatch" : 0,
+    "latestOffset" : 4,
+    "queryPlanning" : 33,
+    "triggerExecution" : 1321,
+    "walCommit" : 14
+  },
+  "eventTime" : {
+    "avg" : "2015-12-29T18:45:18.521Z",
+    "max" : "2016-01-01T23:00:00.000Z",
+    "min" : "2015-12-26T04:00:00.000Z",
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 25,
+    "allUpdatesTimeMs" : 113,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 1,
+    "commitTimeMs" : 1287,
+    "memoryUsedBytes" : 14656,
+    "numRowsDroppedByWatermark" : 6210,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 208,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 26350
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 27500
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 27500
+      }
+    },
+    "numInputRows" : 1150,
+    "inputRowsPerSecond" : 504.60728389644584,
+    "processedRowsPerSecond" : 870.552611657835,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:11:56 INFO MicroBatchExecution: Committed offsets for batch 14. Metadata OffsetSeqMetadata(1451688600000,1798553516870,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:11:56 WARN TaskSetManager: Stage 42 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+26/12/29 14:11:58 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:11:56.866Z",
+  "batchId" : 14,
+  "numInputRows" : 650,
+  "inputRowsPerSecond" : 491.679273827534,
+  "processedRowsPerSecond" : 477.9411764705882,
+  "durationMs" : {
+    "addBatch" : 1289,
+    "commitOffsets" : 13,
+    "getBatch" : 0,
+    "latestOffset" : 4,
+    "queryPlanning" : 39,
+    "triggerExecution" : 1360,
+    "walCommit" : 13
+  },
+  "eventTime" : {
+    "avg" : "2015-12-29T08:01:40.615Z",
+    "max" : "2015-12-30T13:45:00.000Z",
+    "min" : "2015-12-28T01:00:00.000Z",
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 0,
+    "allUpdatesTimeMs" : 91,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 0,
+    "commitTimeMs" : 1723,
+    "memoryUsedBytes" : 12456,
+    "numRowsDroppedByWatermark" : 3540,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 224,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 27500
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 28150
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 28150
+      }
+    },
+    "numInputRows" : 650,
+    "inputRowsPerSecond" : 491.679273827534,
+    "processedRowsPerSecond" : 477.9411764705882,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:11:58 INFO MicroBatchExecution: Committed offsets for batch 15. Metadata OffsetSeqMetadata(1451688600000,1798553518231,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:11:58 WARN TaskSetManager: Stage 45 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+[Speed Layer Batch #15] Windows processed: 25 | Critical Alerts (Z > 3.0): 0 | Latency: 1629.8 ms
+26/12/29 14:12:00 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:11:58.228Z",
+  "batchId" : 15,
+  "numInputRows" : 700,
+  "inputRowsPerSecond" : 513.950073421439,
+  "processedRowsPerSecond" : 305.54343081623745,
+  "durationMs" : {
+    "addBatch" : 1828,
+    "commitOffsets" : 12,
+    "getBatch" : 0,
+    "latestOffset" : 3,
+    "queryPlanning" : 32,
+    "triggerExecution" : 2291,
+    "walCommit" : 415
+  },
+  "eventTime" : {
+    "avg" : "2015-12-31T06:42:45.000Z",
+    "max" : "2016-01-01T23:00:00.000Z",
+    "min" : "2015-12-26T03:15:00.000Z",
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 25,
+    "allUpdatesTimeMs" : 123,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 0,
+    "commitTimeMs" : 2521,
+    "memoryUsedBytes" : 14656,
+    "numRowsDroppedByWatermark" : 3760,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 240,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 28150
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 28850
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 28850
+      }
+    },
+    "numInputRows" : 700,
+    "inputRowsPerSecond" : 513.950073421439,
+    "processedRowsPerSecond" : 305.54343081623745,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:12:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2292 milliseconds
+26/12/29 14:12:00 INFO MicroBatchExecution: Committed offsets for batch 16. Metadata OffsetSeqMetadata(1451688600000,1798553520524,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:12:00 WARN TaskSetManager: Stage 48 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+26/12/29 14:12:01 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:12:00.521Z",
+  "batchId" : 16,
+  "numInputRows" : 1150,
+  "inputRowsPerSecond" : 501.5263846489315,
+  "processedRowsPerSecond" : 807.5842696629214,
+  "durationMs" : {
+    "addBatch" : 1360,
+    "commitOffsets" : 15,
+    "getBatch" : 0,
+    "latestOffset" : 3,
+    "queryPlanning" : 31,
+    "triggerExecution" : 1424,
+    "walCommit" : 13
+  },
+  "eventTime" : {
+    "avg" : "2015-12-28T22:38:04.434Z",
+    "max" : "2015-12-31T08:30:00.000Z",
+    "min" : "2015-12-26T12:35:00.000Z",
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 0,
+    "allUpdatesTimeMs" : 88,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 0,
+    "commitTimeMs" : 1719,
+    "memoryUsedBytes" : 12456,
+    "numRowsDroppedByWatermark" : 6415,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 256,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 28850
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 30000
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 30000
+      }
+    },
+    "numInputRows" : 1150,
+    "inputRowsPerSecond" : 501.5263846489315,
+    "processedRowsPerSecond" : 807.5842696629214,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:12:02 INFO MicroBatchExecution: Committed offsets for batch 17. Metadata OffsetSeqMetadata(1451688600000,1798553522004,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:12:02 WARN TaskSetManager: Stage 51 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+[Speed Layer Batch #17] Windows processed: 25 | Critical Alerts (Z > 3.0): 0 | Latency: 1967.4 ms
+26/12/29 14:12:04 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:12:02.000Z",
+  "batchId" : 17,
+  "numInputRows" : 700,
+  "inputRowsPerSecond" : 473.29276538201486,
+  "processedRowsPerSecond" : 310.0088573959256,
+  "durationMs" : {
+    "addBatch" : 2167,
+    "commitOffsets" : 26,
+    "getBatch" : 0,
+    "latestOffset" : 4,
+    "queryPlanning" : 42,
+    "triggerExecution" : 2258,
+    "walCommit" : 17
+  },
+  "eventTime" : {
+    "avg" : "2015-12-29T19:01:22.714Z",
+    "max" : "2016-01-01T23:00:00.000Z",
+    "min" : "2015-12-26T03:05:00.000Z",
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 25,
+    "allUpdatesTimeMs" : 145,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 0,
+    "commitTimeMs" : 2918,
+    "memoryUsedBytes" : 14656,
+    "numRowsDroppedByWatermark" : 3990,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 272,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 30000
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 30700
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 30700
+      }
+    },
+    "numInputRows" : 700,
+    "inputRowsPerSecond" : 473.29276538201486,
+    "processedRowsPerSecond" : 310.0088573959256,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:12:04 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2260 milliseconds
+26/12/29 14:12:04 INFO MicroBatchExecution: Committed offsets for batch 18. Metadata OffsetSeqMetadata(1451688600000,1798553524263,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:12:04 WARN TaskSetManager: Stage 54 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+26/12/29 14:12:06 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:12:04.260Z",
+  "batchId" : 18,
+  "numInputRows" : 1150,
+  "inputRowsPerSecond" : 508.8495575221239,
+  "processedRowsPerSecond" : 623.644251626898,
+  "durationMs" : {
+    "addBatch" : 1354,
+    "commitOffsets" : 425,
+    "getBatch" : 0,
+    "latestOffset" : 3,
+    "queryPlanning" : 42,
+    "triggerExecution" : 1844,
+    "walCommit" : 17
+  },
+  "eventTime" : {
+    "avg" : "2015-12-29T21:40:15.391Z",
+    "max" : "2016-01-01T07:05:00.000Z",
+    "min" : "2015-12-27T13:15:00.000Z",
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 0,
+    "allUpdatesTimeMs" : 70,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 0,
+    "commitTimeMs" : 1720,
+    "memoryUsedBytes" : 12456,
+    "numRowsDroppedByWatermark" : 6360,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 288,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 30700
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 31850
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 31850
+      }
+    },
+    "numInputRows" : 1150,
+    "inputRowsPerSecond" : 508.8495575221239,
+    "processedRowsPerSecond" : 623.644251626898,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:12:06 INFO MicroBatchExecution: Committed offsets for batch 19. Metadata OffsetSeqMetadata(1451688600000,1798553526110,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:12:06 WARN TaskSetManager: Stage 57 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+[Speed Layer Batch #19] Windows processed: 25 | Critical Alerts (Z > 3.0): 0 | Latency: 1570.7 ms
+26/12/29 14:12:08 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:12:06.106Z",
+  "batchId" : 19,
+  "numInputRows" : 900,
+  "inputRowsPerSecond" : 487.54062838569877,
+  "processedRowsPerSecond" : 466.5629860031104,
+  "durationMs" : {
+    "addBatch" : 1865,
+    "commitOffsets" : 14,
+    "getBatch" : 0,
+    "latestOffset" : 4,
+    "queryPlanning" : 31,
+    "triggerExecution" : 1929,
+    "walCommit" : 13
+  },
+  "eventTime" : {
+    "avg" : "2015-12-28T13:05:55.333Z",
+    "max" : "2016-01-01T23:00:00.000Z",
+    "min" : "2015-12-26T02:00:00.000Z",
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 25,
+    "allUpdatesTimeMs" : 132,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 1,
+    "commitTimeMs" : 2534,
+    "memoryUsedBytes" : 14656,
+    "numRowsDroppedByWatermark" : 4800,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 304,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 31850
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 32750
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 32750
+      }
+    },
+    "numInputRows" : 900,
+    "inputRowsPerSecond" : 487.54062838569877,
+    "processedRowsPerSecond" : 466.5629860031104,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:12:08 INFO MicroBatchExecution: Committed offsets for batch 20. Metadata OffsetSeqMetadata(1451688600000,1798553528039,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:12:08 WARN TaskSetManager: Stage 60 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+26/12/29 14:12:09 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:12:08.036Z",
+  "batchId" : 20,
+  "numInputRows" : 1000,
+  "inputRowsPerSecond" : 518.1347150259068,
+  "processedRowsPerSecond" : 540.8328826392644,
+  "durationMs" : {
+    "addBatch" : 1784,
+    "commitOffsets" : 13,
+    "getBatch" : 0,
+    "latestOffset" : 3,
+    "queryPlanning" : 36,
+    "triggerExecution" : 1849,
+    "walCommit" : 13
+  },
+  "eventTime" : {
+    "avg" : "2015-12-30T17:41:55.500Z",
+    "max" : "2016-01-01T15:55:00.000Z",
+    "min" : "2015-12-28T20:55:00.000Z",
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 0,
+    "allUpdatesTimeMs" : 91,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 3,
+    "commitTimeMs" : 2526,
+    "memoryUsedBytes" : 12456,
+    "numRowsDroppedByWatermark" : 5310,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 320,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 32750
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 33750
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 33750
+      }
+    },
+    "numInputRows" : 1000,
+    "inputRowsPerSecond" : 518.1347150259068,
+    "processedRowsPerSecond" : 540.8328826392644,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:12:10 INFO MicroBatchExecution: Committed offsets for batch 21. Metadata OffsetSeqMetadata(1451688600000,1798553530005,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:12:10 WARN TaskSetManager: Stage 63 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+26/12/29 14:12:11 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:12:10.000Z",
+  "batchId" : 21,
+  "numInputRows" : 950,
+  "inputRowsPerSecond" : 483.7067209775968,
+  "processedRowsPerSecond" : 562.7962085308058,
+  "durationMs" : {
+    "addBatch" : 1212,
+    "commitOffsets" : 17,
+    "getBatch" : 0,
+    "latestOffset" : 5,
+    "queryPlanning" : 35,
+    "triggerExecution" : 1688,
+    "walCommit" : 418
+  },
+  "eventTime" : {
+    "avg" : "2015-12-28T07:38:07.894Z",
+    "max" : "2016-01-01T21:00:00.000Z",
+    "min" : "2015-12-26T01:10:00.000Z",
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 0,
+    "allUpdatesTimeMs" : 52,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 0,
+    "commitTimeMs" : 1720,
+    "memoryUsedBytes" : 12456,
+    "numRowsDroppedByWatermark" : 5245,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 336,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 33750
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 34700
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 34700
+      }
+    },
+    "numInputRows" : 950,
+    "inputRowsPerSecond" : 483.7067209775968,
+    "processedRowsPerSecond" : 562.7962085308058,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:12:12 INFO MicroBatchExecution: Committed offsets for batch 22. Metadata OffsetSeqMetadata(1451688600000,1798553532005,Map(spark.sql.streaming.stateStore.providerClass -> org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider, spark.sql.streaming.join.stateFormatVersion -> 2, spark.sql.streaming.stateStore.compression.codec -> lz4, spark.sql.streaming.stateStore.rocksdb.formatVersion -> 5, spark.sql.streaming.statefulOperator.useStrictDistribution -> true, spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion -> 2, spark.sql.streaming.multipleWatermarkPolicy -> min, spark.sql.streaming.aggregation.stateFormatVersion -> 2, spark.sql.shuffle.partitions -> 8))
+26/12/29 14:12:12 WARN TaskSetManager: Stage 66 contains a task of very large size (1120 KiB). The maximum recommended task size is 1000 KiB.
+26/12/29 14:12:14 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:12:12.000Z",
+  "batchId" : 22,
+  "numInputRows" : 300,
+  "inputRowsPerSecond" : 150.0,
+  "processedRowsPerSecond" : 138.82461823229985,
+  "durationMs" : {
+    "addBatch" : 2092,
+    "commitOffsets" : 13,
+    "getBatch" : 0,
+    "latestOffset" : 4,
+    "queryPlanning" : 34,
+    "triggerExecution" : 2161,
+    "walCommit" : 16
+  },
+  "eventTime" : {
+    "avg" : "2015-12-30T12:07:42.999Z",
+    "max" : "2015-12-31T01:35:00.000Z",
+    "min" : "2015-12-29T20:15:00.000Z",
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 0,
+    "allUpdatesTimeMs" : 53,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 0,
+    "commitTimeMs" : 2141,
+    "memoryUsedBytes" : 12456,
+    "numRowsDroppedByWatermark" : 1610,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 352,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 34700
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 35000
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 35000
+      }
+    },
+    "numInputRows" : 300,
+    "inputRowsPerSecond" : 150.0,
+    "processedRowsPerSecond" : 138.82461823229985,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:12:14 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 2163 milliseconds
+26/12/29 14:12:26 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:12:26.001Z",
+  "batchId" : 23,
+  "numInputRows" : 0,
+  "inputRowsPerSecond" : 0.0,
+  "processedRowsPerSecond" : 0.0,
+  "durationMs" : {
+    "latestOffset" : 8,
+    "triggerExecution" : 9
+  },
+  "eventTime" : {
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 0,
+    "allUpdatesTimeMs" : 53,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 0,
+    "commitTimeMs" : 2141,
+    "memoryUsedBytes" : 12456,
+    "numRowsDroppedByWatermark" : 0,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 352,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 35000
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 35000
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 35000
+      }
+    },
+    "numInputRows" : 0,
+    "inputRowsPerSecond" : 0.0,
+    "processedRowsPerSecond" : 0.0,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:12:36 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:12:36.000Z",
+  "batchId" : 23,
+  "numInputRows" : 0,
+  "inputRowsPerSecond" : 0.0,
+  "processedRowsPerSecond" : 0.0,
+  "durationMs" : {
+    "latestOffset" : 22,
+    "triggerExecution" : 23
+  },
+  "eventTime" : {
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 0,
+    "allUpdatesTimeMs" : 53,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 0,
+    "commitTimeMs" : 2141,
+    "memoryUsedBytes" : 12456,
+    "numRowsDroppedByWatermark" : 0,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 352,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 35000
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 35000
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 35000
+      }
+    },
+    "numInputRows" : 0,
+    "inputRowsPerSecond" : 0.0,
+    "processedRowsPerSecond" : 0.0,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}
+26/12/29 14:12:48 INFO MicroBatchExecution: Streaming query made progress: {
+  "id" : "cb675106-6b16-4415-8839-d29243cd97be",
+  "runId" : "c71ef639-e786-43e1-ab22-f3441a71c27d",
+  "name" : null,
+  "timestamp" : "2026-12-29T14:12:48.000Z",
+  "batchId" : 23,
+  "numInputRows" : 0,
+  "inputRowsPerSecond" : 0.0,
+  "processedRowsPerSecond" : 0.0,
+  "durationMs" : {
+    "latestOffset" : 5,
+    "triggerExecution" : 5
+  },
+  "eventTime" : {
+    "watermark" : "2016-01-01T22:50:00.000Z"
+  },
+  "stateOperators" : [ {
+    "operatorName" : "stateStoreSave",
+    "numRowsTotal" : 25,
+    "numRowsUpdated" : 0,
+    "allUpdatesTimeMs" : 53,
+    "numRowsRemoved" : 0,
+    "allRemovalsTimeMs" : 0,
+    "commitTimeMs" : 2141,
+    "memoryUsedBytes" : 12456,
+    "numRowsDroppedByWatermark" : 0,
+    "numShufflePartitions" : 8,
+    "numStateStoreInstances" : 8,
+    "customMetrics" : {
+      "loadedMapCacheHitCount" : 352,
+      "loadedMapCacheMissCount" : 0,
+      "stateOnCurrentVersionSizeBytes" : 8696
+    }
+  } ],
+  "sources" : [ {
+    "description" : "KafkaV2[Subscribe[mta-turnstile-stream]]",
+    "startOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 35000
+      }
+    },
+    "endOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 35000
+      }
+    },
+    "latestOffset" : {
+      "mta-turnstile-stream" : {
+        "0" : 35000
+      }
+    },
+    "numInputRows" : 0,
+    "inputRowsPerSecond" : 0.0,
+    "processedRowsPerSecond" : 0.0,
+    "metrics" : {
+      "avgOffsetsBehindLatest" : "0.0",
+      "maxOffsetsBehindLatest" : "0",
+      "minOffsetsBehindLatest" : "0"
+    }
+  } ],
+  "sink" : {
+    "description" : "ForeachBatchSink",
+    "numOutputRows" : -1
+  }
+}

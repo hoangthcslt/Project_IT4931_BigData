@@ -1,0 +1,28 @@
+[Event Simulator] Starting in mode='interpolate', target_rate=500 msg/s, topic='mta-turnstile-stream', broker='kafka:29092', dry_run=False
+[Event Simulator] Published 1,000 events | Throughput: 499.0 events/sec | Latest station: 59 St (2015-12-30 09:45:00)
+[Event Simulator] Published 2,000 events | Throughput: 499.0 events/sec | Latest station: 59 St (2015-12-27 19:05:00)
+[Event Simulator] Published 3,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2016-01-01 01:55:00)
+[Event Simulator] Published 4,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-29 09:00:00)
+[Event Simulator] Published 5,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-26 12:00:00)
+[Event Simulator] Published 6,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-30 07:25:00)
+[Event Simulator] Published 7,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-27 07:10:00)
+[Event Simulator] Published 8,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-30 23:55:00)
+[Event Simulator] Published 9,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-27 23:50:00)
+[Event Simulator] Published 10,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-31 19:50:00)
+[Event Simulator] Published 11,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-28 23:40:00)
+[Event Simulator] Published 12,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2016-01-01 20:50:00)
+[Event Simulator] Published 13,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-29 23:10:00)
+[Event Simulator] Published 14,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-27 01:50:00)
+[Event Simulator] Published 15,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-31 08:30:00)
+[Event Simulator] Published 16,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-28 18:35:00)
+[Event Simulator] Published 17,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2016-01-01 20:15:00)
+[Event Simulator] Published 18,000 events | Throughput: 498.9 events/sec | Latest station: 5 Av/59 St (2015-12-29 19:00:00)
+[Event Simulator] Published 19,000 events | Throughput: 498.9 events/sec | Latest station: 5 Av/59 St (2015-12-26 20:50:00)
+[Event Simulator] Published 20,000 events | Throughput: 498.9 events/sec | Latest station: 5 Av/59 St (2015-12-31 01:35:00)
+[Event Simulator Summary] {
+  "events_published": 20000,
+  "elapsed_seconds": 40.093,
+  "avg_throughput_msg_per_sec": 498.8,
+  "mode": "interpolate",
+  "topic": "mta-turnstile-stream"
+}

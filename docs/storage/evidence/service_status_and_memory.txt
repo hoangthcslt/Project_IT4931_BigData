@@ -1,0 +1,19 @@
+SERVICE         IMAGE                                                  STATUS
+datanode        bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8        Up 5 minutes (healthy)
+elasticsearch   docker.elastic.co/elasticsearch/elasticsearch:7.17.0   Up 4 minutes
+kafka           confluentinc/cp-kafka:7.3.0                            Up 5 minutes
+kibana          docker.elastic.co/kibana/kibana:7.17.0                 Up 4 minutes
+namenode        bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8        Up 5 minutes (healthy)
+spark-master    mta-spark:3.4.0                                        Up 36 seconds
+spark-worker    mta-spark:3.4.0                                        Up 35 seconds
+zookeeper       confluentinc/cp-zookeeper:7.3.0                        Up 5 minutes
+
+Peak MiB per container (memory_samples.csv)
+mta-datanode             268
+mta-elasticsearch       1626
+mta-kafka                437
+mta-kibana               998
+mta-namenode             443
+mta-spark-master        1155
+mta-spark-worker        1060
+mta-zookeeper            112
