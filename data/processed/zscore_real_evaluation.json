@@ -1,94 +1,94 @@
 {
-  "total_real_observations_evaluated": 490620,
+  "total_real_observations_evaluated": 494000,
   "ground_truth_method": "Empirical NYC Rush-Hour Overcrowding Ground Truth (Weekday peak readouts [08,12,16,20] exceeding 1.25x each station's non-rush 95th-percentile capacity)",
   "selected_threshold": 3.0,
   "selected_metrics": {
     "z_threshold": 3.0,
-    "tp": 100170,
-    "fp": 2926,
-    "fn": 26113,
-    "tn": 361411,
-    "precision": 0.9716,
-    "recall": 0.7932,
-    "f1_score": 0.8734
+    "tp": 100868,
+    "fp": 2928,
+    "fn": 26237,
+    "tn": 363967,
+    "precision": 0.9718,
+    "recall": 0.7936,
+    "f1_score": 0.8737
   },
   "threshold_sensitivity_sweep": [
     {
       "z_threshold": 2.0,
-      "tp": 126050,
-      "fp": 39094,
+      "tp": 126872,
+      "fp": 39194,
       "fn": 233,
-      "tn": 325243,
-      "precision": 0.7633,
+      "tn": 327701,
+      "precision": 0.764,
       "recall": 0.9982,
-      "f1_score": 0.8651
+      "f1_score": 0.8655
     },
     {
       "z_threshold": 2.5,
-      "tp": 122160,
-      "fp": 10260,
-      "fn": 4123,
-      "tn": 354077,
-      "precision": 0.9225,
-      "recall": 0.9674,
-      "f1_score": 0.9444
+      "tp": 122935,
+      "fp": 10212,
+      "fn": 4170,
+      "tn": 356683,
+      "precision": 0.9233,
+      "recall": 0.9672,
+      "f1_score": 0.9447
     },
     {
       "z_threshold": 3.0,
-      "tp": 100170,
-      "fp": 2926,
-      "fn": 26113,
-      "tn": 361411,
-      "precision": 0.9716,
-      "recall": 0.7932,
-      "f1_score": 0.8734
+      "tp": 100868,
+      "fp": 2928,
+      "fn": 26237,
+      "tn": 363967,
+      "precision": 0.9718,
+      "recall": 0.7936,
+      "f1_score": 0.8737
     },
     {
       "z_threshold": 3.5,
-      "tp": 75412,
-      "fp": 1836,
-      "fn": 50871,
-      "tn": 362501,
-      "precision": 0.9762,
-      "recall": 0.5972,
-      "f1_score": 0.741
+      "tp": 76112,
+      "fp": 1839,
+      "fn": 50993,
+      "tn": 365056,
+      "precision": 0.9764,
+      "recall": 0.5988,
+      "f1_score": 0.7424
     }
   ],
   "same_slot_tukey_extreme_sweep": [
     {
       "z_threshold": 2.0,
-      "tp": 2857,
-      "fp": 2559,
-      "fn": 318,
-      "precision": 0.5275,
-      "recall": 0.8998,
-      "f1_score": 0.6651
+      "tp": 2870,
+      "fp": 2570,
+      "fn": 321,
+      "precision": 0.5276,
+      "recall": 0.8994,
+      "f1_score": 0.665
     },
     {
       "z_threshold": 2.5,
-      "tp": 2504,
-      "fp": 744,
-      "fn": 671,
-      "precision": 0.7709,
-      "recall": 0.7887,
-      "f1_score": 0.7797
+      "tp": 2513,
+      "fp": 745,
+      "fn": 678,
+      "precision": 0.7713,
+      "recall": 0.7875,
+      "f1_score": 0.7793
     },
     {
       "z_threshold": 3.0,
-      "tp": 2070,
-      "fp": 203,
-      "fn": 1105,
-      "precision": 0.9107,
-      "recall": 0.652,
-      "f1_score": 0.7599
+      "tp": 2079,
+      "fp": 205,
+      "fn": 1112,
+      "precision": 0.9102,
+      "recall": 0.6515,
+      "f1_score": 0.7595
     },
     {
       "z_threshold": 3.5,
-      "tp": 1650,
-      "fp": 41,
-      "fn": 1525,
-      "precision": 0.9758,
-      "recall": 0.5197,
+      "tp": 1660,
+      "fp": 44,
+      "fn": 1531,
+      "precision": 0.9742,
+      "recall": 0.5202,
       "f1_score": 0.6782
     }
   ]

@@ -175,7 +175,8 @@ EXPLICIT_STATION_CROSSWALK: Dict[str, str] = {
     "HUNTS POINT AV": "Hunts Point Av",
     "WHITLOCK AV": "Whitlock Av",
     "ELDER AV": "Elder Av",
-    "MORRISON AV-SND": "Morrison Av- Soundview",
+    "MORRISON AV-SND": "Morrison Av- Sound View",
+    "MORISN AV/SNDVW": "Morrison Av- Sound View",
     "ST LAWRENCE AV": "St Lawrence Av",
     "PARKCHESTER": "Parkchester",
     "CASTLE HILL AV": "Castle Hill Av",
@@ -354,6 +355,7 @@ EXPLICIT_STATION_CROSSWALK: Dict[str, str] = {
     "YORK ST": "York St",
     "GREENPOINT AV": "Greenpoint Av",
     "NASSAU AV": "Nassau Av",
+    "NASSAU ST": "Nassau Av",
     "BROADWAY": "Broadway",
     "FLUSHING AV": "Flushing Av",
     "30 AV": "30 Av",
@@ -376,6 +378,12 @@ EXPLICIT_STATION_CROSSWALK: Dict[str, str] = {
     "169 ST": "169 St",
     "SUTPHIN BLVD": "Sutphin Blvd",
     "34 ST-PENN STA": "34 St - Penn Station",
+}
+
+
+# Context-aware (STATION, DIVISION) overrides for duplicate Turnstile names on different divisions
+EXPLICIT_STATION_DIV_CROSSWALK: Dict[Tuple[str, str], str] = {
+    ("BEDFORD PK BLVD", "IRT"): "Bedford Park Blvd - Lehman College",
 }
 
 
@@ -504,7 +512,9 @@ class StationEntityResolver:
         if cache_key in self._cache:
             return self._cache[cache_key]
 
-        target_name = EXPLICIT_STATION_CROSSWALK.get(st_clean, st_clean)
+        target_name = EXPLICIT_STATION_DIV_CROSSWALK.get(
+            (st_clean, div_clean), EXPLICIT_STATION_CROSSWALK.get(st_clean, st_clean)
+        )
         norm_target = normalize_station_name(target_name)
         norm_raw = normalize_station_name(st_clean)
         target_tokens = set(norm_target.split())

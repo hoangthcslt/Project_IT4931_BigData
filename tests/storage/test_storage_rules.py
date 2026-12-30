@@ -22,10 +22,11 @@ def deltas(rows, variant):
     return [de for _, de, _ in walk(rows, **RULES[variant])]
 
 
-def test_close_audit_reading_splits_the_interval_only_in_spark():
+def test_close_audit_reading_dropped_in_both_local_and_spark():
     rows = [row(0, 100), row(60, 101, regular=False), row(4 * H, 200)]
     assert deltas(rows, "local") == [100]
-    assert deltas(rows, "spark") == [1, 99]
+    assert deltas(rows, "spark") == [100]
+    assert deltas(rows, "keep_close_audit") == [1, 99]
 
 
 def test_out_of_order_rows_are_recovered_by_sorting():

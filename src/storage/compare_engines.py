@@ -30,12 +30,12 @@ FIELDS = 4  # epoch, entries, exits, flags (year*1000 + month*10 + is_regular)
 # name -> (rule switched relative to the previous variant, settings)
 VARIANTS = [
     ("local", "local engine rules", dict(drop_close_audit=True, by_time=False, prefer_regular=False)),
-    ("keep_close_audit", "Spark keeps non-REGULAR readings < 15 min after the previous one",
+    ("keep_close_audit", "legacy Spark (pre-B8) keeps non-REGULAR readings < 15 min after the previous one",
      dict(drop_close_audit=False, by_time=False, prefer_regular=False)),
     ("sort_by_time", "Spark orders by timestamp and de-duplicates, not by file order",
-     dict(drop_close_audit=False, by_time=True, prefer_regular=False)),
-    ("spark", "Spark prefers the REGULAR row among equal timestamps",
-     dict(drop_close_audit=False, by_time=True, prefer_regular=True)),
+     dict(drop_close_audit=True, by_time=True, prefer_regular=False)),
+    ("spark", "Spark (post-B8) prefers REGULAR on equal timestamps and drops non-REGULAR < 15 min",
+     dict(drop_close_audit=True, by_time=True, prefer_regular=True)),
 ]
 
 
@@ -58,16 +58,20 @@ def walk(rows, drop_close_audit, by_time, prefer_regular):
 
     out = []
     prev = None
+    prev_raw_epoch = None
     for epoch, entries, exits, regular, ym in rows:
         if prev is not None:
             hours = (epoch - prev[0]) / 3600.0
-            if hours <= 0 or (drop_close_audit and not regular and hours < 0.25):
+            raw_hours = (epoch - prev_raw_epoch) / 3600.0 if prev_raw_epoch is not None else hours
+            if hours <= 0 or (drop_close_audit and not regular and (hours < 0.25 or raw_hours < 0.25)):
+                prev_raw_epoch = epoch
                 continue  # the previous reading stays the reference
             de, dx = entries - prev[1], exits - prev[2]
             limit = MAX_RATE_PER_HOUR * max(hours, 1.0)
             if 0 <= de <= limit and 0 <= dx <= limit and hours <= 24.0:
                 out.append((ym, de, dx))
         prev = (epoch, entries, exits)
+        prev_raw_epoch = epoch
     return out
 
 

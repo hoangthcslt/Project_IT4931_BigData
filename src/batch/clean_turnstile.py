@@ -315,15 +315,37 @@ def run_pyspark_job(
         F.broadcast(lookup_df), on=["raw_station", "raw_linename", "raw_division"], how="inner"
     )
 
-    # Prefer REGULAR over RECOVR AUD when duplicate timestamps occur
+    # Deterministically prefer REGULAR over RECOVR AUD when duplicate timestamps occur,
+    # then filter out sub-15-min non-REGULAR (RECOVR AUD) audit glitches before computing
+    # counter deltas (matching the local engine for 0-row/0-entry parity - B8).
+    dedup_window = Window.partitionBy("ca", "unit", "scp", "raw_station", "event_timestamp").orderBy(
+        F.when(F.col("desc_type") == "REGULAR", 0).otherwise(1),
+        F.col("entries").asc(),
+        F.col("exits").asc(),
+    )
+    pre_window = Window.partitionBy("ca", "unit", "scp", "raw_station").orderBy("event_timestamp")
     ts_df = (
         enriched_df.withColumn(
             "event_timestamp",
             F.to_timestamp(F.concat_ws(" ", F.col("date_str"), F.col("time_str")), "MM/dd/yyyy HH:mm:ss"),
         )
         .filter(F.col("event_timestamp").isNotNull())
-        .orderBy(F.when(F.col("desc_type") == "REGULAR", 0).otherwise(1))
-        .dropDuplicates(["ca", "unit", "scp", "raw_station", "event_timestamp"])
+        .withColumn("_dedup_rn", F.row_number().over(dedup_window))
+        .filter(F.col("_dedup_rn") == 1)
+        .drop("_dedup_rn")
+        .withColumn("_prev_raw_ts", F.lag("event_timestamp", 1).over(pre_window))
+        .withColumn(
+            "_raw_dh",
+            (F.col("event_timestamp").cast("long") - F.col("_prev_raw_ts").cast("long")) / 3600.0,
+        )
+        .filter(
+            ~(
+                (F.col("desc_type") != "REGULAR")
+                & F.col("_raw_dh").isNotNull()
+                & (F.col("_raw_dh") < 0.25)
+            )
+        )
+        .drop("_prev_raw_ts", "_raw_dh")
     )
 
     turnstile_window = Window.partitionBy("ca", "unit", "scp", "raw_station").orderBy("event_timestamp")
@@ -360,6 +382,7 @@ def run_pyspark_job(
 
     valid_df.cache()
     total_valid = valid_df.count()
+    # Partition by year_month only (fixing B7: avoids 32,691 tiny files under station_id subdirs)
     (
         valid_df.select(
             "year_month", "station_id", "complex_id", "gtfs_stop_id", "stop_name",
@@ -367,8 +390,11 @@ def run_pyspark_job(
             "ca", "unit", "scp", "event_timestamp", "delta_hours",
             "delta_entries", "delta_exits", "total_flow", "day_of_week", "hour_bucket",
         )
+        .repartition("year_month")
+        .sortWithinPartitions("year_month", "station_id", "ca", "unit", "scp", "event_timestamp")
         .write.mode("overwrite")
-        .partitionBy("year_month", "station_id")
+        .option("compression", "snappy")
+        .partitionBy("year_month")
         .parquet(output_parquet)
     )
 
@@ -441,6 +467,7 @@ def run_local_fallback_job(
 
     print(f"[Batch Clean - Local Engine] Processing {len(files)} turnstile files...")
     prev_state: Dict[Tuple[str, str, str, str], Tuple[float, int, int]] = {}
+    prev_raw_epoch: Dict[Tuple[str, str, str, str], float] = {}
     # (st_id, dow, hour_bucket, date_win_key) -> [entries, exits]
     station_window_entries: Dict[Tuple[str, int, int, str], int] = defaultdict(int)
     station_window_exits: Dict[Tuple[str, int, int, str], int] = defaultdict(int)
@@ -508,13 +535,19 @@ def run_local_fallback_job(
                 ts_epoch, dow, hour_bucket, ym = cached_ts
 
                 key = (ca, unit, scp, raw_station)
+                raw_dh = ((ts_epoch - prev_raw_epoch[key]) / 3600.0) if key in prev_raw_epoch else None
                 if key in prev_state:
                     prev_epoch, prev_entries, prev_exits = prev_state[key]
                     delta_hours = (ts_epoch - prev_epoch) / 3600.0
                     # Deduplicate identical timestamps or sub-15-min RECOVR AUD audit glitches
-                    if delta_hours <= 0 or (desc_type != "REGULAR" and delta_hours < 0.25):
+                    # (aligned with Spark pre-filter on raw previous reading for exact B8 parity).
+                    if delta_hours <= 0 or (
+                        desc_type != "REGULAR"
+                        and (delta_hours < 0.25 or (raw_dh is not None and raw_dh < 0.25))
+                    ):
                         if desc_type != "REGULAR":
                             recovr_aud_filtered += 1
+                        prev_raw_epoch[key] = ts_epoch
                         continue
 
                     d_entries = entries - prev_entries
@@ -555,6 +588,7 @@ def run_local_fallback_job(
                             complex_stations[c_id]["routes"].add(rt)
 
                 prev_state[key] = (ts_epoch, entries, exits)
+                prev_raw_epoch[key] = ts_epoch
 
     # 1. Group by (station_id, dow, hour_bucket) for Baseline Mean & Std AND Real-Data F1 Eval
     grouped_flows_15m: Dict[Tuple[str, int, int], List[float]] = defaultdict(list)

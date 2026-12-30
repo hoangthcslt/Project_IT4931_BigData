@@ -150,23 +150,45 @@ class ElasticsearchServingClient:
         print(f"[Serving Layer - Index Init] {json.dumps(status_report, indent=2)}")
         return status_report
 
-    def bulk_index(self, index_name: str, docs: List[Dict[str, object]]) -> int:
-        """Bulk index documents into Elasticsearch using the _bulk NDJSON API."""
-        if not docs or not self.is_reachable():
-            return 0
+    @staticmethod
+    def _build_doc_id(index_name: str, payload: Dict[str, object]) -> Optional[str]:
+        """Return a deterministic document _id to make ES writes idempotent under update mode."""
+        if index_name in ("mta-realtime-flow", "mta-congestion-alerts"):
+            if "station_id" in payload and "window_end" in payload:
+                return f"{payload['station_id']}_{payload['window_end']}"
+        elif index_name == "mta-station-clusters":
+            if "station_id" in payload:
+                return str(payload["station_id"])
+        elif index_name == "mta-turnstile-baseline":
+            if all(k in payload for k in ("station_id", "day_of_week", "hour_bucket")):
+                return f"{payload['station_id']}_{payload['day_of_week']}_{payload['hour_bucket']}"
+        return None
 
+    def _build_bulk_body(self, index_name: str, docs: List[Dict[str, object]]) -> bytes:
+        """Serialize documents into Elasticsearch _bulk NDJSON payload with deterministic _id."""
         lines = []
         for doc in docs:
             payload = dict(doc)
+            explicit_id = payload.pop("_id", None)
             if "location" not in payload and "latitude" in payload and "longitude" in payload:
                 payload["location"] = {
                     "lat": float(payload["latitude"]),
                     "lon": float(payload["longitude"]),
                 }
-            lines.append(json.dumps({"index": {"_index": index_name}}))
+            meta: Dict[str, object] = {"_index": index_name}
+            doc_id = explicit_id if explicit_id is not None else self._build_doc_id(index_name, payload)
+            if doc_id is not None:
+                meta["_id"] = str(doc_id)
+            lines.append(json.dumps({"index": meta}))
             lines.append(json.dumps(payload))
+        return ("\n".join(lines) + "\n").encode("utf-8")
 
-        body = ("\n".join(lines) + "\n").encode("utf-8")
+    def bulk_index(self, index_name: str, docs: List[Dict[str, object]]) -> int:
+        """Bulk index documents into Elasticsearch using the _bulk NDJSON API."""
+        if not docs or not self.is_reachable():
+            return 0
+
+        body = self._build_bulk_body(index_name, docs)
         req = urllib.request.Request(
             f"{self.es_host}/_bulk",
             data=body,

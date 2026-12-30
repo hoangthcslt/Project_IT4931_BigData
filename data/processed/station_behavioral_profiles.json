@@ -8393,38 +8393,38 @@
     "daytime_routes": "B D",
     "latitude": 40.873244,
     "longitude": -73.887138,
-    "weekday_daily_entries": 13419.5,
-    "weekday_daily_exits": 8852.5,
-    "weekday_daily_flow": 22272.0,
-    "weekend_daily_flow": 11896.1,
-    "weekend_to_weekday_ratio": 0.5341,
-    "am_entry_ratio": 0.7561,
-    "pm_entry_ratio": 0.5128,
-    "directional_asymmetry": 0.2433,
-    "midday_share": 0.1851,
+    "weekday_daily_entries": 7440.8,
+    "weekday_daily_exits": 4413.6,
+    "weekday_daily_flow": 11854.4,
+    "weekend_daily_flow": 6462.9,
+    "weekend_to_weekday_ratio": 0.5452,
+    "am_entry_ratio": 0.8372,
+    "pm_entry_ratio": 0.4716,
+    "directional_asymmetry": 0.3656,
+    "midday_share": 0.1734,
     "weekday_bucket_entries": {
-      "0": 655.7,
-      "4": 489.9,
-      "8": 4435.8,
-      "12": 2775.8,
-      "16": 3132.9,
-      "20": 1929.6
+      "0": 320.5,
+      "4": 169.8,
+      "8": 3040.5,
+      "12": 1558.0,
+      "16": 1416.6,
+      "20": 935.3
     },
     "weekday_bucket_exits": {
-      "0": 1106.5,
-      "4": 393.8,
-      "8": 1195.2,
-      "12": 1346.7,
-      "16": 1935.4,
-      "20": 2874.9
+      "0": 657.2,
+      "4": 210.5,
+      "8": 413.7,
+      "12": 497.0,
+      "16": 878.6,
+      "20": 1756.6
     },
     "weekday_bucket_shares": {
-      "0": 0.07912,
-      "4": 0.03968,
-      "8": 0.25282,
-      "12": 0.1851,
-      "16": 0.22756,
-      "20": 0.21572
+      "0": 0.08247,
+      "4": 0.03208,
+      "8": 0.29139,
+      "12": 0.17335,
+      "16": 0.19362,
+      "20": 0.22708
     }
   },
   {
@@ -9425,38 +9425,38 @@
     "daytime_routes": "F G",
     "latitude": 40.686145,
     "longitude": -73.990862,
-    "weekday_daily_entries": 20670.4,
-    "weekday_daily_exits": 11352.0,
-    "weekday_daily_flow": 32022.4,
-    "weekend_daily_flow": 17986.0,
-    "weekend_to_weekday_ratio": 0.5617,
-    "am_entry_ratio": 0.7598,
-    "pm_entry_ratio": 0.5651,
-    "directional_asymmetry": 0.1947,
-    "midday_share": 0.2312,
+    "weekday_daily_entries": 11549.5,
+    "weekday_daily_exits": 6931.5,
+    "weekday_daily_flow": 18481.0,
+    "weekend_daily_flow": 10430.6,
+    "weekend_to_weekday_ratio": 0.5644,
+    "am_entry_ratio": 0.7192,
+    "pm_entry_ratio": 0.5622,
+    "directional_asymmetry": 0.157,
+    "midday_share": 0.2347,
     "weekday_bucket_entries": {
-      "0": 1447.7,
-      "4": 381.6,
-      "8": 4706.1,
-      "12": 5453.9,
-      "16": 4083.9,
-      "20": 4597.1
+      "0": 897.0,
+      "4": 94.6,
+      "8": 2315.5,
+      "12": 3073.6,
+      "16": 2339.1,
+      "20": 2829.8
     },
     "weekday_bucket_exits": {
-      "0": 1114.7,
-      "4": 193.5,
-      "8": 1414.9,
-      "12": 1948.1,
-      "16": 2633.5,
-      "20": 4047.3
+      "0": 703.1,
+      "4": 86.0,
+      "8": 854.9,
+      "12": 1263.1,
+      "16": 1458.6,
+      "20": 2565.8
     },
     "weekday_bucket_shares": {
-      "0": 0.08002,
-      "4": 0.01796,
-      "8": 0.19115,
-      "12": 0.23115,
-      "16": 0.20977,
-      "20": 0.26995
+      "0": 0.08658,
+      "4": 0.00977,
+      "8": 0.17155,
+      "12": 0.23465,
+      "16": 0.20549,
+      "20": 0.29196
     }
   },
   {
@@ -11435,6 +11435,49 @@
       "12": 0.2193,
       "16": 0.22957,
       "20": 0.24428
+    }
+  },
+  {
+    "station_id": "284",
+    "complex_id": "284",
+    "gtfs_stop_id": "G28",
+    "stop_name": "Nassau Av",
+    "borough": "Bk",
+    "daytime_routes": "G",
+    "latitude": 40.724635,
+    "longitude": -73.951277,
+    "weekday_daily_entries": 9120.9,
+    "weekday_daily_exits": 4420.5,
+    "weekday_daily_flow": 13541.4,
+    "weekend_daily_flow": 7577.8,
+    "weekend_to_weekday_ratio": 0.5596,
+    "am_entry_ratio": 0.8004,
+    "pm_entry_ratio": 0.5694,
+    "directional_asymmetry": 0.2311,
+    "midday_share": 0.2264,
+    "weekday_bucket_entries": {
+      "0": 550.8,
+      "4": 287.0,
+      "8": 2390.6,
+      "12": 2380.4,
+      "16": 1744.9,
+      "20": 1767.3
+    },
+    "weekday_bucket_exits": {
+      "0": 411.6,
+      "4": 107.5,
+      "8": 560.0,
+      "12": 685.0,
+      "16": 1174.9,
+      "20": 1481.5
+    },
+    "weekday_bucket_shares": {
+      "0": 0.07107,
+      "4": 0.02913,
+      "8": 0.21789,
+      "12": 0.22637,
+      "16": 0.21562,
+      "20": 0.23992
     }
   },
   {
@@ -14542,38 +14585,38 @@
     "daytime_routes": "6",
     "latitude": 40.84681,
     "longitude": -73.832569,
-    "weekday_daily_entries": 10171.0,
-    "weekday_daily_exits": 8656.0,
-    "weekday_daily_flow": 18827.0,
-    "weekend_daily_flow": 9955.9,
-    "weekend_to_weekday_ratio": 0.5288,
-    "am_entry_ratio": 0.8143,
-    "pm_entry_ratio": 0.332,
-    "directional_asymmetry": 0.4823,
-    "midday_share": 0.1721,
+    "weekday_daily_entries": 3531.3,
+    "weekday_daily_exits": 3300.7,
+    "weekday_daily_flow": 6832.0,
+    "weekend_daily_flow": 2548.2,
+    "weekend_to_weekday_ratio": 0.373,
+    "am_entry_ratio": 0.8474,
+    "pm_entry_ratio": 0.2714,
+    "directional_asymmetry": 0.576,
+    "midday_share": 0.1527,
     "weekday_bucket_entries": {
-      "0": 372.7,
-      "4": 699.2,
-      "8": 4178.5,
-      "12": 2265.8,
-      "16": 1599.2,
-      "20": 1055.7
+      "0": 111.1,
+      "4": 66.4,
+      "8": 1757.8,
+      "12": 746.3,
+      "16": 510.3,
+      "20": 339.3
     },
     "weekday_bucket_exits": {
-      "0": 1227.1,
-      "4": 418.0,
-      "8": 694.6,
-      "12": 973.6,
-      "16": 2062.6,
-      "20": 3280.1
+      "0": 393.9,
+      "4": 110.7,
+      "8": 217.7,
+      "12": 297.3,
+      "16": 721.8,
+      "20": 1559.3
     },
     "weekday_bucket_shares": {
-      "0": 0.08497,
-      "4": 0.05934,
-      "8": 0.25883,
-      "12": 0.17206,
-      "16": 0.1945,
-      "20": 0.23029
+      "0": 0.07392,
+      "4": 0.02592,
+      "8": 0.28917,
+      "12": 0.15275,
+      "16": 0.18034,
+      "20": 0.2779
     }
   },
   {
@@ -14832,6 +14875,49 @@
       "12": 0.181,
       "16": 0.21689,
       "20": 0.20704
+    }
+  },
+  {
+    "station_id": "368",
+    "complex_id": "368",
+    "gtfs_stop_id": "610",
+    "stop_name": "Morrison Av- Sound View",
+    "borough": "Bx",
+    "daytime_routes": "6",
+    "latitude": 40.829521,
+    "longitude": -73.874516,
+    "weekday_daily_entries": 6758.7,
+    "weekday_daily_exits": 5452.8,
+    "weekday_daily_flow": 12211.5,
+    "weekend_daily_flow": 7462.1,
+    "weekend_to_weekday_ratio": 0.6111,
+    "am_entry_ratio": 0.7961,
+    "pm_entry_ratio": 0.3715,
+    "directional_asymmetry": 0.4246,
+    "midday_share": 0.1812,
+    "weekday_bucket_entries": {
+      "0": 265.5,
+      "4": 637.5,
+      "8": 2475.7,
+      "12": 1530.8,
+      "16": 1122.1,
+      "20": 727.2
+    },
+    "weekday_bucket_exits": {
+      "0": 845.7,
+      "4": 309.6,
+      "8": 487.7,
+      "12": 681.4,
+      "16": 1381.8,
+      "20": 1746.6
+    },
+    "weekday_bucket_shares": {
+      "0": 0.09099,
+      "4": 0.07756,
+      "8": 0.24267,
+      "12": 0.18116,
+      "16": 0.20504,
+      "20": 0.20258
     }
   },
   {
@@ -15305,6 +15391,49 @@
       "12": 0.2016,
       "16": 0.24913,
       "20": 0.21564
+    }
+  },
+  {
+    "station_id": "380",
+    "complex_id": "380",
+    "gtfs_stop_id": "405",
+    "stop_name": "Bedford Park Blvd - Lehman College",
+    "borough": "Bx",
+    "daytime_routes": "4",
+    "latitude": 40.873412,
+    "longitude": -73.890064,
+    "weekday_daily_entries": 5989.2,
+    "weekday_daily_exits": 4444.7,
+    "weekday_daily_flow": 10433.8,
+    "weekend_daily_flow": 5447.0,
+    "weekend_to_weekday_ratio": 0.5221,
+    "am_entry_ratio": 0.64,
+    "pm_entry_ratio": 0.5548,
+    "directional_asymmetry": 0.0852,
+    "midday_share": 0.1982,
+    "weekday_bucket_entries": {
+      "0": 335.2,
+      "4": 320.1,
+      "8": 1405.6,
+      "12": 1217.8,
+      "16": 1716.3,
+      "20": 994.2
+    },
+    "weekday_bucket_exits": {
+      "0": 449.4,
+      "4": 183.3,
+      "8": 787.3,
+      "12": 849.7,
+      "16": 1056.8,
+      "20": 1118.3
+    },
+    "weekday_bucket_shares": {
+      "0": 0.07519,
+      "4": 0.04825,
+      "8": 0.21017,
+      "12": 0.19815,
+      "16": 0.26577,
+      "20": 0.20247
     }
   },
   {

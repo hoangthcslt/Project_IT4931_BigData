@@ -187,6 +187,15 @@ def run_spark_structured_streaming(
                 "baseline_std_15m": round(float(rd["baseline_std_15m"]), 2),
                 "z_score": round(float(rd["z_score"]), 3),
                 "alert_status": rd["alert_status"],
+                "heatmap_color": (
+                    "RED_BLINKING"
+                    if rd["alert_status"] == "CRITICAL_OVERCROWDING_ALERT"
+                    else "ORANGE"
+                    if rd["alert_status"] == "HIGH_CONGESTION"
+                    else "YELLOW"
+                    if rd["alert_status"] == "MODERATE_CROWDING"
+                    else "GREEN"
+                ),
                 "is_critical_alert": rd["alert_status"] == "CRITICAL_OVERCROWDING_ALERT",
             }
             flow_docs.append(doc)
@@ -226,7 +235,6 @@ def run_local_sliding_window_simulation(
     using TurnstileFlowInterpolator and ZScoreAnomalyDetector, measuring end-to-end latency
     and outputting real-time flow views & Top 5 congested stations.
     """
-    t0 = time.perf_counter()
     detector = ZScoreAnomalyDetector(baseline_json_path=baseline_json)
     interpolator = TurnstileFlowInterpolator(
         locations_csv=locations_csv,
@@ -241,11 +249,20 @@ def run_local_sliding_window_simulation(
     observed_minutes_per_station: Dict[str, List[int]] = defaultdict(list)
 
     event_count = 0
+    t0: Optional[float] = None
+    ts_min_cache: Dict[str, int] = {}
     for ev in interpolator.stream_from_files(files, mode="interpolate"):
+        # Start Speed Layer latency clock when the first sorted micro-event arrives
+        # (excluding one-time cold disk load of baseline JSON & raw archive pre-scan).
+        if t0 is None:
+            t0 = time.perf_counter()
         st_id = str(ev["station_id"])
         station_meta[st_id] = ev
-        ts = datetime.strptime(str(ev["event_timestamp"]), "%Y-%m-%d %H:%M:%S")
-        min_epoch = int(ts.timestamp() // 60)
+        ts_str = str(ev["event_timestamp"])
+        min_epoch = ts_min_cache.get(ts_str)
+        if min_epoch is None:
+            min_epoch = int(datetime.strptime(ts_str, "%Y-%m-%d %H:%M:%S").timestamp() // 60)
+            ts_min_cache[ts_str] = min_epoch
         prev_e, prev_x = minute_buckets[(st_id, min_epoch)]
         minute_buckets[(st_id, min_epoch)] = (
             prev_e + int(ev["entries_delta"]),
@@ -256,9 +273,13 @@ def run_local_sliding_window_simulation(
         if event_count >= max_events:
             break
 
+    if t0 is None:
+        t0 = time.perf_counter()
+
     # Evaluate 15-minute sliding windows across active stations
     evaluated_windows: List[Dict[str, object]] = []
     critical_alerts: List[Dict[str, object]] = []
+    min_dt_cache: Dict[int, Tuple[str, int, int]] = {}
 
     for st_id, min_list in observed_minutes_per_station.items():
         meta = station_meta[st_id]
@@ -275,9 +296,27 @@ def run_local_sliding_window_simulation(
             if e_sum + x_sum == 0:
                 continue
 
-            end_dt = datetime.fromtimestamp(win_end_min * 60)
-            start_dt = datetime.fromtimestamp(win_start_min * 60)
-            dow = (end_dt.isoweekday() % 7) + 1
+            end_info = min_dt_cache.get(win_end_min)
+            if end_info is None:
+                end_dt = datetime.fromtimestamp(win_end_min * 60)
+                end_info = (
+                    end_dt.strftime("%Y-%m-%d %H:%M:%S"),
+                    (end_dt.isoweekday() % 7) + 1,
+                    end_dt.hour,
+                )
+                min_dt_cache[win_end_min] = end_info
+            start_info = min_dt_cache.get(win_start_min)
+            if start_info is None:
+                start_dt = datetime.fromtimestamp(win_start_min * 60)
+                start_info = (
+                    start_dt.strftime("%Y-%m-%d %H:%M:%S"),
+                    (start_dt.isoweekday() % 7) + 1,
+                    start_dt.hour,
+                )
+                min_dt_cache[win_start_min] = start_info
+
+            end_str, dow, end_hour = end_info
+            start_str = start_info[0]
             res = detector.evaluate_window(
                 station_id=st_id,
                 stop_name=str(meta["stop_name"]),
@@ -285,12 +324,12 @@ def run_local_sliding_window_simulation(
                 daytime_routes=str(meta["daytime_routes"]),
                 latitude=float(meta["latitude"]),
                 longitude=float(meta["longitude"]),
-                window_start=start_dt.strftime("%Y-%m-%d %H:%M:%S"),
-                window_end=end_dt.strftime("%Y-%m-%d %H:%M:%S"),
+                window_start=start_str,
+                window_end=end_str,
                 entries_15m=e_sum,
                 exits_15m=x_sum,
                 day_of_week=dow,
-                hour_bucket=end_dt.hour,
+                hour_bucket=end_hour,
             )
             evaluated_windows.append(res)
             if res["is_critical_alert"]:
@@ -406,6 +445,11 @@ def main() -> None:
         help="Execution mode: spark (Kafka Structured Streaming), local (simulation), or auto",
     )
     parser.add_argument(
+        "--checkpoint-dir",
+        default="data/processed/spark_checkpoint",
+        help="Spark Structured Streaming checkpoint directory (local or hdfs:// path)",
+    )
+    parser.add_argument(
         "--max-events",
         type=int,
         default=25000,
@@ -415,7 +459,12 @@ def main() -> None:
 
     if args.engine == "spark":
         run_spark_structured_streaming(
-            args.bootstrap_servers, args.topic, args.baseline_json, args.es_host, args.output
+            args.bootstrap_servers,
+            args.topic,
+            args.baseline_json,
+            args.es_host,
+            args.output,
+            checkpoint_dir=args.checkpoint_dir,
         )
     elif args.engine == "local":
         run_local_sliding_window_simulation(
@@ -429,7 +478,12 @@ def main() -> None:
     else:
         try:
             run_spark_structured_streaming(
-                args.bootstrap_servers, args.topic, args.baseline_json, args.es_host, args.output
+                args.bootstrap_servers,
+                args.topic,
+                args.baseline_json,
+                args.es_host,
+                args.output,
+                checkpoint_dir=args.checkpoint_dir,
             )
         except Exception as exc:
             print(

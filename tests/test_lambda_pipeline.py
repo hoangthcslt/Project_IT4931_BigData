@@ -237,12 +237,105 @@ def test_9_serving_layer_geo_point_kibana_and_live_dashboard():
     html_out = generate_html_dashboard(
         processed_dir=os.path.join(PROJECT_ROOT, "data/processed"),
         output_html=os.path.join(PROJECT_ROOT, "docs/live_dashboard.html"),
+        default_lang="en",
+    )
+    html_vi_out = generate_html_dashboard(
+        processed_dir=os.path.join(PROJECT_ROOT, "data/processed"),
+        output_html=os.path.join(PROJECT_ROOT, "docs/live_dashboard_vi.html"),
+        default_lang="vi",
     )
     ndjson_out = generate_kibana_saved_objects(
         output_ndjson=os.path.join(PROJECT_ROOT, "docs/kibana_dashboard.ndjson")
     )
     assert os.path.exists(html_out) and os.path.getsize(html_out) > 150_000
+    assert os.path.exists(html_vi_out) and os.path.getsize(html_vi_out) > 150_000
+    vi_src = open(html_vi_out, encoding="utf-8").read()
+    assert "cartocdn.com" not in vi_src, "CARTO tiles require API key and must not be used"
+    assert "World_Dark_Gray_Base" in vi_src and 'let LANG = "vi"' in vi_src
     assert os.path.exists(ndjson_out) and os.path.getsize(ndjson_out) > 1_000
     for fig_idx in range(1, 6):
         fig_files = [f for f in os.listdir(os.path.join(PROJECT_ROOT, "docs/figures")) if f.startswith(f"fig{fig_idx}_")]
         assert len(fig_files) == 1
+
+
+def test_10_blocker_fixes_b1_to_b9_regression():
+    """Verify regression fixes for blockers B1-B9 discovered on real Docker cluster runs."""
+    from src.ingestion.flow_interpolator import TurnstileFlowInterpolator
+    from src.serving.es_indexer import ElasticsearchServingClient
+
+    # B9: Verify all 3 previously mis-mapped stations resolve to their exact Station IDs
+    resolver = StationEntityResolver(
+        os.path.join(PROJECT_ROOT, "data/archive/MTA_StationLocations.csv"),
+        os.path.join(PROJECT_ROOT, "data/archive/NYC_TransitSubway/stops.txt"),
+    )
+    bedford_4 = resolver.resolve("BEDFORD PK BLVD", "4", "IRT")
+    bedford_bd = resolver.resolve("BEDFORD PK BLVD", "BD", "IND")
+    morrison = resolver.resolve("MORISN AV/SNDVW", "6", "IRT")
+    nassau = resolver.resolve("NASSAU ST", "G", "IND")
+    assert bedford_4 is not None and bedford_4["station_id"] == "380"
+    assert bedford_bd is not None and bedford_bd["station_id"] == "211"
+    assert morrison is not None and morrison["station_id"] == "368"
+    assert nassau is not None and nassau["station_id"] == "284"
+
+    # B1 & B4: Verify chronological ordering (0 out-of-order timestamps) & multi-station spread
+    interp = TurnstileFlowInterpolator(
+        locations_csv=os.path.join(PROJECT_ROOT, "data/archive/MTA_StationLocations.csv"),
+        step_minutes=5,
+        seed=42,
+        inject_rush_anomalies=True,
+    )
+    sample_file = os.path.join(PROJECT_ROOT, "data/archive/TurnstileData/turnstile_160102.txt")
+    prev_ts = ""
+    stations_seen = set()
+    for idx, ev in enumerate(interp.stream_from_files([sample_file], mode="interpolate"), 1):
+        ts = str(ev["event_timestamp"])
+        assert ts >= prev_ts, f"Out-of-order event at #{idx}: {ts} < {prev_ts}"
+        prev_ts = ts
+        stations_seen.add(ev["station_id"])
+        if idx >= 5000:
+            break
+    assert len(stations_seen) >= 100, f"Expected multi-station spread, got {len(stations_seen)}"
+
+    # B2: Verify deterministic _id on Elasticsearch _bulk payloads (prevents update-mode duplicates)
+    es = ElasticsearchServingClient()
+    flow_meta = json.loads(
+        es._build_bulk_body(
+            "mta-realtime-flow",
+            [{"station_id": "610", "window_end": "2016-01-01 08:15:00", "flow_rate_15m": 120.0}],
+        )
+        .decode("utf-8")
+        .splitlines()[0]
+    )
+    assert flow_meta["index"]["_id"] == "610_2016-01-01 08:15:00"
+
+    alert_meta = json.loads(
+        es._build_bulk_body(
+            "mta-congestion-alerts",
+            [{"station_id": "610", "window_end": "2016-01-01 08:15:00", "z_score": 4.2}],
+        )
+        .decode("utf-8")
+        .splitlines()[0]
+    )
+    assert alert_meta["index"]["_id"] == "610_2016-01-01 08:15:00"
+
+    # B3: Verify Kibana 7.17 Saved Objects NDJSON visualizations include params, aggs & references
+    ndjson_path = os.path.join(PROJECT_ROOT, "docs/kibana_dashboard.ndjson")
+    with open(ndjson_path, "r", encoding="utf-8") as f:
+        saved_objs = [json.loads(line) for line in f if line.strip()]
+    vis_objs = [o for o in saved_objs if o["type"] == "visualization"]
+    assert len(vis_objs) == 3
+    for vo in vis_objs:
+        vs = json.loads(vo["attributes"]["visState"])
+        assert isinstance(vs.get("aggs"), list) and len(vs["aggs"]) >= 2
+        assert isinstance(vs.get("params"), dict) and len(vs["params"]) >= 1
+        assert isinstance(vo.get("references"), list) and len(vo["references"]) >= 1
+
+    # B5: Verify --checkpoint-dir flag exists in stream_processor.py
+    sp_src = open(os.path.join(PROJECT_ROOT, "src/streaming/stream_processor.py"), encoding="utf-8").read()
+    assert "--checkpoint-dir" in sp_src
+
+    # B7 & B8: Verify Spark clean_turnstile partitions only by year_month and filters < 0.25h audits
+    ct_src = open(os.path.join(PROJECT_ROOT, "src/batch/clean_turnstile.py"), encoding="utf-8").read()
+    assert '.partitionBy("year_month")' in ct_src
+    assert '.partitionBy("year_month", "station_id")' not in ct_src
+    assert '(F.col("desc_type") != "REGULAR")' in ct_src

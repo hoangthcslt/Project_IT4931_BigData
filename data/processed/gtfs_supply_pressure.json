@@ -4,9 +4,9 @@
     "gtfs_trips_parsed": 20622,
     "gtfs_routes_mapped": 29,
     "stations_with_supply_schedule": 491,
-    "stations_joined_demand_supply": 435,
-    "avg_passengers_per_scheduled_train": 40.31,
-    "avg_peak_headway_minutes": 5.4,
+    "stations_joined_demand_supply": 438,
+    "avg_passengers_per_scheduled_train": 40.08,
+    "avg_peak_headway_minutes": 5.41,
     "polylines_exported": 42,
     "total_vertices": 7935
   },
@@ -4113,9 +4113,9 @@
       "weekend_trains_per_day": 231.0,
       "weekday_peak_trains_per_hour": 22.8,
       "scheduled_peak_headway_min": 5.26,
-      "weekday_daily_flow": 22272.0,
-      "passengers_per_scheduled_train": 65.31,
-      "peak_passengers_per_train": 45.03
+      "weekday_daily_flow": 11854.4,
+      "passengers_per_scheduled_train": 34.76,
+      "peak_passengers_per_train": 23.13
     },
     "212": {
       "station_id": "212",
@@ -4563,9 +4563,9 @@
       "weekend_trains_per_day": 463.0,
       "weekday_peak_trains_per_hour": 39.0,
       "scheduled_peak_headway_min": 3.08,
-      "weekday_daily_flow": 32022.4,
-      "passengers_per_scheduled_train": 48.37,
-      "peak_passengers_per_train": 32.96
+      "weekday_daily_flow": 18481.0,
+      "passengers_per_scheduled_train": 27.92,
+      "peak_passengers_per_train": 18.11
     },
     "237": {
       "station_id": "237",
@@ -5427,9 +5427,9 @@
       "weekend_trains_per_day": 232.0,
       "weekday_peak_trains_per_hour": 15.3,
       "scheduled_peak_headway_min": 7.83,
-      "weekday_daily_flow": 0.0,
-      "passengers_per_scheduled_train": 0.0,
-      "peak_passengers_per_train": 0.0
+      "weekday_daily_flow": 13541.4,
+      "passengers_per_scheduled_train": 48.36,
+      "peak_passengers_per_train": 37.76
     },
     "285": {
       "station_id": "285",
@@ -6813,9 +6813,9 @@
       "weekend_trains_per_day": 282.0,
       "weekday_peak_trains_per_hour": 18.0,
       "scheduled_peak_headway_min": 6.67,
-      "weekday_daily_flow": 18827.0,
-      "passengers_per_scheduled_train": 53.33,
-      "peak_passengers_per_train": 46.37
+      "weekday_daily_flow": 6832.0,
+      "passengers_per_scheduled_train": 19.35,
+      "peak_passengers_per_train": 16.31
     },
     "362": {
       "station_id": "362",
@@ -6939,9 +6939,9 @@
       "weekend_trains_per_day": 282.0,
       "weekday_peak_trains_per_hour": 22.2,
       "scheduled_peak_headway_min": 5.41,
-      "weekday_daily_flow": 0.0,
-      "passengers_per_scheduled_train": 0.0,
-      "peak_passengers_per_train": 0.0
+      "weekday_daily_flow": 12211.5,
+      "passengers_per_scheduled_train": 27.82,
+      "peak_passengers_per_train": 24.99
     },
     "369": {
       "station_id": "369",
@@ -7155,9 +7155,9 @@
       "weekend_trains_per_day": 267.0,
       "weekday_peak_trains_per_hour": 20.2,
       "scheduled_peak_headway_min": 5.95,
-      "weekday_daily_flow": 0.0,
-      "passengers_per_scheduled_train": 0.0,
-      "peak_passengers_per_train": 0.0
+      "weekday_daily_flow": 10433.8,
+      "passengers_per_scheduled_train": 29.14,
+      "peak_passengers_per_train": 24.84
     },
     "381": {
       "station_id": "381",

@@ -42,7 +42,7 @@ Write-Host "`n[5/6] Generating 5 High-Resolution Real-Data Figures & Live Dashbo
 python src/serving/generate_report_figures.py
 python src/serving/dashboard_server.py
 
-Write-Host "`n[6/6] Running Automated Unit & Acceptance Test Suite (9 pytest suites)..." -ForegroundColor Yellow
+Write-Host "`n[6/6] Running Automated Unit, Acceptance & Blocker Regression Test Suites (pytest)..." -ForegroundColor Yellow
 python -m pytest tests/ -v
 
 Write-Host "`n[DONE] All Lambda Architecture deliverables verified! Opening docs/live_dashboard.html..." -ForegroundColor Green

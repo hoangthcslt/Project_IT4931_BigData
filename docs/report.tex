@@ -105,7 +105,7 @@
         Giảng viên hướng dẫn: & TS. Vũ Tuyết Trinh \\[5pt]
         Nhóm:                 & Nguyễn Đình Hoàng \\[2pt]
                               & Nguyễn Bá Hoàng \\[2pt]
-                              & Phan Đức Anh \\[2pt]
+                              & Phan Anh Đức \\[2pt]
                               & Bế Đình Hoàng Long \\[5pt]
         Ngành / Khóa:         & Khoa học Máy tính -- K68 \\[3pt]
         Hệ đào tạo:           & Chính quy \\[3pt]
@@ -132,11 +132,11 @@ Mạng lưới tàu điện ngầm New York (NYC Subway) là một trong những
 
 Kết quả thực nghiệm toàn quy mô (\textit{Full-Scale}) trên trọn vẹn \textbf{27 tệp tuần (5.254.533 bản ghi cảm biến Turnstile)}, \textbf{554.717 dòng lịch trình GTFS} và \textbf{14 tệp KPI vận hành MTA} cho thấy hệ thống đáp ứng vượt mức toàn bộ các tiêu chuẩn nghiệm thu đề ra:
 \begin{itemize}
-    \item Chuẩn hóa thực thể nhà ga (\textit{Entity Resolution}) đạt \textbf{100,0\%} (459/459 tổ hợp ga MTA hợp lệ), lọc sạch 314.371 dòng của hệ thống ngoại tỉnh (PATH/RIT), 51.315 lỗi quay ngược bộ đếm, 700 xung ảo và 555 nhiễu kiểm toán \texttt{RECOVR AUD}.
-    \item Kiểm chứng chéo dữ liệu làm sạch (\textit{Data Reconciliation}) với chỉ số báo cáo chính thức \textit{Total Ridership -- Subways} của MTA trong 6 tháng đầu năm 2016 đạt độ khớp \textbf{99,54\%} (sai số \textbf{MAPE = 0,46\%}); nén lưu trữ phân vùng theo tháng giảm \textbf{91,88\%} dung lượng đĩa.
-    \item Phân cụm \textbf{K-Means thuần hành vi} trên sóng hướng ròng 6 khung giờ chuẩn hóa L2 $(\text{Entries} - \text{Exits})$ kết hợp \textit{PCA(1D)} (không sử dụng bất kỳ đặc trưng vị trí/quận nào) đạt \textbf{Silhouette Score = 0,6727} ($K=3$, vượt ngưỡng $>0,60$).
+    \item Chuẩn hóa thực thể nhà ga (\textit{Entity Resolution}) đạt \textbf{100,0\%} (459/459 tổ hợp ga MTA hợp lệ $\rightarrow$ 440 ga / 421 tổ hợp \texttt{Complex ID}), lọc sạch 314.371 dòng của hệ thống ngoại tỉnh (PATH/RIT), 51.315 lỗi quay ngược bộ đếm, 700 xung ảo và 556 nhiễu kiểm toán \texttt{RECOVR AUD} đồng nhất giữa engine Spark và Local.
+    \item Kiểm chứng chéo dữ liệu làm sạch (\textit{Data Reconciliation}) với chỉ số báo cáo chính thức \textit{Total Ridership -- Subways} của MTA trong 6 tháng đầu năm 2016 đạt độ khớp \textbf{99,54\%} (sai số \textbf{MAPE = 0,46\%}, và \textbf{99,58\%} qua Spark SQL theo điểm giữa); dữ liệu lưu trên HDFS dạng Parquet (Snappy), phân vùng theo \texttt{year\_month}, chiếm \textbf{23,0~MB} so với \textbf{693,6~MB} TXT thô (nhỏ hơn khoảng \textbf{96,7\%}; gồm cả lọc dòng và đổi cột). Luồng Kafka--HDFS giữ trọn \textbf{280.000/280.000 offset} đúng một lần ngay cả khi bị \texttt{kill -9} giữa micro-batch; 5 truy vấn Spark SQL kết hợp \textbf{Partition Pruning} chỉ đọc 2/8 tệp (7,4~MB) cho tháng 3/2016.
+    \item Phân cụm \textbf{K-Means thuần hành vi} trên sóng hướng ròng 6 khung giờ chuẩn hóa L2 $(\text{Entries} - \text{Exits})$ kết hợp \textit{PCA(1D)} trên 440 nhà ga (không sử dụng bất kỳ đặc trưng vị trí/quận nào) đạt \textbf{Silhouette Score = 0,6720} ($K=3$, vượt ngưỡng $>0,60$).
     \item Tích hợp dữ liệu lịch trình GTFS đo áp lực \textbf{Cung--Cầu} (\textit{Passengers/Scheduled Train}) phát hiện điểm nghẽn \textit{Flushing -- Main St} (tuyến 7, Queens) đứng thứ 3 toàn thành phố (183,6 khách/chuyến tàu).
-    \item Tầng xử lý luồng đạt độ trễ \textbf{1,179 giây} ($< 3,0$ giây); quét độ nhạy ngưỡng Z-Score trên \textbf{490.620 quan sát thực tế} khẳng định ngưỡng $Z = 3,0$ đạt \textbf{Precision = 97,16\%}, \textbf{Recall = 79,32\%} và \textbf{F1-Score = 87,34\%} (vượt chuẩn $>85\%$). Toàn bộ hệ thống vượt qua \textbf{9/9 kiểm thử tự động Pytest}.
+    \item Tầng xử lý luồng (với bộ nội suy sắp xếp đơn điệu lazy k-way min-heap chống rớt watermark và gán \texttt{\_id} quyết định tránh trùng bản ghi Elasticsearch) đạt độ trễ \textbf{2,509 giây} ($< 3,0$ giây) trên 80.000 micro-events (21.558 cửa sổ trượt 15 phút); quét độ nhạy ngưỡng Z-Score trên \textbf{494.000 quan sát thực tế} khẳng định ngưỡng $Z = 3,0$ đạt \textbf{Precision = 97,18\%}, \textbf{Recall = 79,36\%} và \textbf{F1-Score = 87,37\%} (vượt chuẩn $>85\%$). Toàn bộ hệ thống vượt qua \textbf{18/18 kiểm thử tự động trên host} và \textbf{12/12 kiểm thử Storage/Spark SQL trong container}.
 \end{itemize}
 
 \chapter*{Phân chia công việc nhóm}
@@ -155,18 +155,18 @@ Kết quả thực nghiệm toàn quy mô (\textit{Full-Scale}) trên trọn v�
 \textbf{STT} & \textbf{Thành viên \& Vai trò} & \textbf{Nhiệm vụ chính đảm nhận} & \textbf{Module phụ trách} & \textbf{Tỷ trọng} \\
 \midrule
 1 & \textbf{Nguyễn Đình Hoàng}\newline \textit{(Nhóm trưởng -- Kiến trúc \& Streaming)} &
-Thiết kế tổng thể Kiến trúc Lambda \& hạ tầng 8 container Docker Compose; xây dựng lõi làm sạch dữ liệu Turnstile (\texttt{lag()}, lọc lỗi bộ đếm/\texttt{RECOVR AUD}, đối chiếu \textit{Official MTA Ridership} 99,54\%, xếp hạng \texttt{Complex ID}); triển khai tầng Speed Layer (\textit{Spark Structured Streaming}, Sliding Window 15m/1m, thuật toán Z-Score \& đánh giá F1 trên 490.620 mẫu thật); viết bộ 9 kiểm thử tự động \texttt{pytest} và tích hợp toàn hệ thống. &
+Thiết kế tổng thể Kiến trúc Lambda \& hạ tầng 8 container Docker Compose; xây dựng lõi làm sạch dữ liệu Turnstile (\texttt{lag()}, đồng bộ lọc bộ đếm/\texttt{RECOVR AUD} giữa Spark \& Local, đối chiếu \textit{Official MTA Ridership} 99,54\%, xếp hạng \texttt{Complex ID}); triển khai tầng Speed Layer (\textit{Spark Structured Streaming}, Sliding Window 15m/1m, thuật toán Z-Score \& đánh giá F1 trên 494.000 mẫu thật); viết bộ 10 kiểm thử hồi quy/nghiệm thu \texttt{pytest} và tích hợp toàn hệ thống. &
 \scriptsize\texttt{docker-compose.yml}\newline \texttt{clean\_turnstile.py}\newline \texttt{stream\_processor.py}\newline \texttt{anomaly\_detector.py}\newline \texttt{tests/}, \texttt{run\_pipeline.ps1} &
 \textbf{37\%} \\
 \midrule
 2 & \textbf{Nguyễn Bá Hoàng}\newline \textit{(Thu thập \& Chuẩn hóa dữ liệu)} &
-Khảo sát chi tiết tập dữ liệu nguồn MTA; xây dựng mô-đun chuẩn hóa thực thể trạm kết hợp Regex, Crosswalk Dictionary và GTFS \texttt{stops.txt} (\texttt{location\_type='1'}) đạt 100\% tỷ lệ khớp; xây dựng bộ nội suy dòng khách Poisson và Kafka Producer 2 chế độ (\texttt{interpolate} / \texttt{replay}). &
+Khảo sát chi tiết tập dữ liệu nguồn MTA; xây dựng mô-đun chuẩn hóa thực thể trạm kết hợp Regex, Crosswalk Dictionary theo \texttt{(STATION, DIVISION)} và GTFS \texttt{stops.txt} (\texttt{location\_type='1'}) đạt 100\% tỷ lệ khớp (440 ga); xây dựng bộ nội suy dòng khách Poisson sắp xếp đơn điệu (lazy k-way min-heap) và Kafka Producer 2 chế độ (\texttt{interpolate} / \texttt{replay}). &
 \scriptsize\texttt{entity\_resolution.py}\newline \texttt{flow\_interpolator.py}\newline \texttt{kafka\_producer.py}\newline \texttt{exploratory\_analysis.ipynb} &
 21\% \\
 \midrule
-3 & \textbf{Phan Đức Anh}\newline \textit{(Học máy \& Phân tích KPI)} &
-Xây dựng và tinh chỉnh mô hình phân cụm hành vi K-Means thuần túy trên sóng hướng ròng 6D L2-Normalized $(\text{Entries}-\text{Exits})$ + PCA(1D) (đạt Silhouette = 0,6727); xây dựng pipeline đọc dữ liệu KPI \texttt{ISO-8859-1} \& XML phân tích tương quan lưu lượng với \textit{Subway Wait Assessment} và \textit{OTP}. &
-\scriptsize\texttt{kmeans\_clustering.py}\newline \texttt{correlation\_analysis.py}\newline \texttt{station\_clusters.json}\newline \texttt{correlation\_results.json} &
+3 & \textbf{Phan Anh Đức}\newline \textit{(HDFS, Spark SQL, ML \& KPI)} &
+Đóng gói custom image \texttt{mta-spark:3.4.0}, triển khai lưu trữ HDFS 3 vùng, kiểm thử chịu lỗi Kafka--HDFS (\texttt{kill -9}, 280.000 offset), xây dựng 5 truy vấn Spark SQL, chứng minh Partition Pruning và dự báo dung lượng 1--5 năm; đồng thời phụ trách phân cụm K-Means thuần hành vi (Silhouette = 0,6720) và phân tích tương quan KPI \texttt{ISO-8859-1} \& XML. &
+\scriptsize\texttt{docker/spark/}, \texttt{scripts/}\newline \texttt{src/storage/}, \texttt{src/query/}\newline \texttt{kmeans\_clustering.py}\newline \texttt{correlation\_analysis.py}\newline \texttt{docs/storage/} &
 21\% \\
 \midrule
 4 & \textbf{Bế Đình Hoàng Long}\newline \textit{(GTFS, Serving \& Trực quan hóa)} &
@@ -233,12 +233,12 @@ Toàn bộ dữ liệu thực nghiệm được trích xuất từ cổng thông
 Nhóm dữ liệu & Quy mô thực tế & Trường thông tin cốt lõi & Đặc thù kỹ thuật phát hiện \\
 \midrule
 \textbf{Turnstile Data}\newline (\texttt{TurnstileData/}, 27 tệp tuần) &
-656 MB thô,\newline \textbf{5.254.533 dòng} &
+693,6 MB thô,\newline \textbf{5.254.533 dòng} &
 \texttt{C/A}, \texttt{UNIT}, \texttt{SCP}, \texttt{STATION}, \texttt{LINENAME}, \texttt{DIVISION}, \texttt{DATE}, \texttt{TIME}, \texttt{DESC}, \texttt{ENTRIES}, \texttt{EXITS} &
-Chốt số lũy kế $\sim$4h/lần; cột \texttt{EXITS} thừa $>60$ khoảng trắng; lẫn 314.371 dòng PATH/RIT; có 51.315 lỗi âm, 700 xung ảo và 26.121 bản ghi \texttt{RECOVR AUD}. \\
+Chốt số lũy kế $\sim$4h/lần (661,5 MiB trên Windows); cột \texttt{EXITS} thừa $>60$ khoảng trắng; lẫn 314.371 dòng PATH/RIT; có 51.315 lỗi âm, 700 xung ảo và 26.121 bản ghi \texttt{RECOVR AUD}. \\
 \midrule
 \textbf{Station Locations}\newline (\texttt{MTA\_Station Locations.csv}) &
-1 tệp CSV,\newline 493 ga (437 ga hoạt động, 418 Complex) &
+1 tệp CSV,\newline 493 ga (440 ga hoạt động, 421 Complex) &
 \texttt{Station ID}, \texttt{Complex ID}, \texttt{GTFS Stop ID}, \texttt{Division}, \texttt{Stop Name}, \texttt{Borough}, \texttt{Daytime Routes}, Lat/Lon &
 Tọa độ không gian chuẩn WGS84; tên chuẩn đầy đủ (tỷ lệ khớp chuỗi thô 0\% với tên viết tắt ở Turnstile). \\
 \midrule
@@ -274,7 +274,7 @@ Trong dự án, ta chỉ lọc các chỉ số của \textbf{NYC Transit (Subway
 \section{Kiểm chứng đặc trưng 3V của Dữ liệu lớn}
 \begin{itemize}
     \item \textbf{Volume (Khối lượng):} Hơn \textbf{5,25 triệu bản ghi} sự kiện cảm biến Turnstile, kết hợp \textbf{554.717 dòng} lịch trình dừng đỗ GTFS và gần 14.000 bản ghi KPI điều hành.
-    \item \textbf{Velocity (Tốc độ):} Mô phỏng tốc độ phát sinh quẹt thẻ thực tế bằng mô-đun nội suy micro-events đẩy vào Kafka đạt thông lượng thực nghiệm từ \textbf{4.978 đến 67.875 sự kiện/giây} và độ trễ đầu cuối \textbf{1,179 giây}.
+    \item \textbf{Velocity (Tốc độ):} Mô phỏng tốc độ phát sinh quẹt thẻ thực tế bằng mô-đun nội suy micro-events sắp xếp đơn điệu đẩy vào Kafka đạt thông lượng thực nghiệm từ \textbf{4.978 đến 31.886 sự kiện/giây} và độ trễ đầu cuối \textbf{2,509 giây} (trên 80.000 sự kiện / 21.558 cửa sổ trượt).
     \item \textbf{Variety (Đa dạng):} Kết hợp dữ liệu chuỗi thời gian công tơ mét (TXT/CSV), dữ liệu tọa độ không gian GIS (WGS84), đặc tả lịch trình và hình học đường ray GTFS, dữ liệu bảng mã \texttt{ISO-8859-1} và dữ liệu bán cấu trúc XML (84 chỉ số \texttt{<INDICATOR>}).
 \end{itemize}
 
@@ -307,23 +307,23 @@ Hệ thống được thiết kế tuân thủ chặt chẽ \textbf{Kiến trúc
 
     % Tầng 2: Batch Layer (trái) và Speed Layer (phải) tách rộng, mỗi dòng gọn trong 1 hàng
     \node[box, anchor=north] (batch) at ([xshift=-4.2cm, yshift=-0.8cm]ing.south) {
-        \textbf{\color{hustnavy}BATCH LAYER (HDFS + PySpark / MLlib)}\\[5pt]
+        \textbf{\color{hustnavy}BATCH LAYER (HDFS + PySpark / SQL / MLlib)}\\[5pt]
+        $\bullet$ HDFS 3 vùng (23 MB Parquet) \& 5 query Spark SQL\\
         $\bullet$ Khử lỗi công tơ mét (\texttt{lag()}), lọc \texttt{RECOVR AUD}\\
-        $\bullet$ Entity Resolution (100\%) \& GTFS \texttt{stops.txt}\\
-        $\bullet$ Đối chiếu \textit{Official MTA Ridership} (99,54\%)\\
+        $\bullet$ Entity Resolution (100\%, 440 ga) \& GTFS \texttt{stops.txt}\\
+        $\bullet$ Đối chiếu \textit{Official MTA Ridership} (99,54--99,58\%)\\
         $\bullet$ K-Means thuần hành vi (\textit{Entries--Exits PCA})\\
-        $\bullet$ GTFS Cung--Cầu (\textit{Pax/Train}) \& 42 đường ray\\
-        $\bullet$ Tương quan \textit{Wait Assessment} \& \textit{OTP} (2016)
+        $\bullet$ GTFS Cung--Cầu (\textit{Pax/Train}) \& tương quan WA/OTP
     };
 
     \node[box, anchor=north, fill=red!5, draw=hustred] (speed) at ([xshift=4.2cm, yshift=-0.8cm]ing.south) {
         \textbf{\color{hustred}SPEED LAYER (Spark Structured Streaming)}\\[5pt]
-        $\bullet$ Đọc luồng Kafka (2.000--5.000+ msg/s)\\
+        $\bullet$ Đọc luồng Kafka sắp xếp đơn điệu (min-heap)\\
         $\bullet$ Sliding Window: 15 phút, trượt 1 phút\\
         $\bullet$ Tra cứu Baseline View ($\mu, \sigma$) từ Batch Layer\\
         $\bullet$ Tính điểm dị thường $Z = (\text{Flow}_{15m} - \mu)/\sigma$\\
         $\bullet$ Cảnh báo \texttt{CRITICAL\_OVERCROWDING} ($Z > 3{,}0$)\\
-        $\bullet$ Độ trễ đầu cuối thực nghiệm: \textbf{1,179 giây}
+        $\bullet$ Độ trễ đầu cuối thực nghiệm: \textbf{2,509 giây} (80K ev)
     };
 
     % Tầng 3: Serving Layer (định vị tương đối động dưới đáy batch & speed -> KHÔNG BAO GIỜ CHÈN CHỮ)
@@ -373,8 +373,8 @@ Zookeeper & \scriptsize\texttt{confluentinc/cp-zookeeper:7.3.0} & 2181 & Quản 
 Kafka Broker & \scriptsize\texttt{confluentinc/cp-kafka:7.3.0} & 9092 & Tiếp nhận và điều phối luồng quẹt thẻ (\texttt{mta-turnstile-stream}) \\
 HDFS NameNode & \scriptsize\texttt{bde2020/hadoop-namenode:2.0.0} & 9870, 9000 & Quản lý metadata hệ thống tệp phân tán \\
 HDFS DataNode & \scriptsize\texttt{bde2020/hadoop-datanode:2.0.0} & 9864 & Lưu trữ các phân vùng dữ liệu sạch Parquet \\
-Spark Master & \scriptsize\texttt{bitnami/spark:3.4.0} & 8080, 7077 & Điều phối tài nguyên cụm tính toán Spark \\
-Spark Worker & \scriptsize\texttt{bitnami/spark:3.4.0} & 8081 & Nút thực thi Spark Batch, MLlib và Structured Streaming \\
+Spark Master & \scriptsize\texttt{mta-spark:3.4.0} (từ \texttt{apache/spark:3.4.0-python3}) & 8080, 7077 & Điều phối tài nguyên cụm Spark (nhúng sẵn Kafka JARs, SHA-1) \\
+Spark Worker & \scriptsize\texttt{mta-spark:3.4.0} & 8081 & Nút thực thi Spark Batch, SQL, MLlib và Structured Streaming \\
 Elasticsearch & \scriptsize\texttt{elasticsearch:7.17.0} & 9200 & Lưu trữ chỉ mục tìm kiếm và tọa độ \texttt{geo\_point} \\
 Kibana & \scriptsize\texttt{kibana:7.17.0} & 5601 & Dashboard trực quan hóa bản đồ nhiệt và cảnh báo \\
 \bottomrule
@@ -410,9 +410,9 @@ Do tỷ lệ khớp chuỗi thô giữa tên ga viết tắt trong Turnstile (\t
 \end{enumerate}
 
 \section{Nội suy luồng micro-events và thuật toán phát hiện dị thường Z-Score}
-Để khắc phục chu kỳ lấy mẫu 4 giờ của dữ liệu gốc khi kiểm thử tầng Streaming cửa sổ trượt 15 phút, mô-đun \texttt{src/ingestion/flow\_interpolator.py} phân rã mỗi khoảng $(\Delta E_t, \Delta X_t)$ thành các lát cắt thời gian nhỏ theo phân phối Poisson với kỳ vọng $\lambda_k = \Delta \cdot w_k$, trong đó $w_k$ là trọng số giờ cao điểm thực nghiệm của New York (đạt đỉnh lúc 08:00 và 17:00).
+Để khắc phục chu kỳ lấy mẫu 4 giờ của dữ liệu gốc khi kiểm thử tầng Streaming cửa sổ trượt 15 phút, mô-đun \texttt{src/ingestion/flow\_interpolator.py} phân rã mỗi khoảng $(\Delta E_t, \Delta X_t)$ thành các lát cắt thời gian nhỏ theo phân phối Poisson với kỳ vọng $\lambda_k = \Delta \cdot w_k$, trong đó $w_k$ là trọng số giờ cao điểm thực nghiệm của New York (đạt đỉnh lúc 08:00 và 17:00). Các khoảng của toàn bộ ~4.500 cửa xoay trong từng tệp tuần được trộn theo thứ tự thời gian đơn điệu bằng thuật toán \textbf{lazy k-way min-heap}, triệt tiêu hoàn toàn hiện tượng sự kiện đến muộn bị watermark 10 phút của Spark loại bỏ.
 
-Tại \textbf{Speed Layer} (\texttt{src/streaming/stream\_processor.py}), Spark Structured Streaming tổng hợp lưu lượng $FlowRate_{15m}$ trên cửa sổ trượt 15 phút (trượt 1 phút), kết nối với bảng Baseline lịch sử $(\mu_{s,d,h}, \sigma_{s,d,h})$ từ Batch Layer để tính điểm chuẩn:
+Tại \textbf{Speed Layer} (\texttt{src/streaming/stream\_processor.py}), Spark Structured Streaming tổng hợp lưu lượng $FlowRate_{15m}$ trên cửa sổ trượt 15 phút (trượt 1 phút), kết nối với bảng Baseline lịch sử $(\mu_{s,d,h}, \sigma_{s,d,h})$ từ Batch Layer để tính điểm chuẩn và ghi idempotent vào Elasticsearch với khóa định danh quyết định \texttt{\_id = station\_id + "\_" + window\_end} (chống trùng lặp bản ghi dưới \texttt{outputMode("update")}):
 \begin{equation}
     Z_{s,t} = \frac{FlowRate_{15m}(s, t) - \mu_{s,d,h}}{\max(\sigma_{s,d,h},\; 5{,}0)}
 \end{equation}
@@ -423,7 +423,7 @@ Khác với cách làm thông thường hay cộng gộp tổng lưu lượng ho
 \begin{equation}
     \vec{v}_{\text{net}}(i) = \frac{\big[\bar{E}_{0}-\bar{X}_{0},\; \bar{E}_{4}-\bar{X}_{4},\; \bar{E}_{8}-\bar{X}_{8},\; \bar{E}_{12}-\bar{X}_{12},\; \bar{E}_{16}-\bar{X}_{16},\; \bar{E}_{20}-\bar{X}_{20}\big]}{\big\|\big[\bar{E}_{b}-\bar{X}_{b}\big]_{b \in \{0,4,8,12,16,20\}}\big\|_2}
 \end{equation}
-Vector $\vec{v}_{\text{net}}(i) \in \mathbb{R}^6$ được chiếu lên thành phần chính thứ nhất \textbf{PCA(1D)} (giải thích tới \textbf{70,05\%} tổng phương sai hành vi hướng di chuyển của toàn mạng lưới) trước khi phân cụm K-Means++ ($K=3$). Cách tiếp cận này tách biệt hoàn toàn tự nhiên giữa các ga phát sinh khách buổi sáng (\textit{Residential}) và ga hấp thụ khách buổi sáng (\textit{CBD Office}) mà không sử dụng bất kỳ thông tin địa lý nào.
+Vector $\vec{v}_{\text{net}}(i) \in \mathbb{R}^6$ được chiếu lên thành phần chính thứ nhất \textbf{PCA(1D)} (giải thích tới \textbf{69,95\%} tổng phương sai hành vi hướng di chuyển của toàn mạng lưới 440 ga) trước khi phân cụm K-Means++ ($K=3$). Cách tiếp cận này tách biệt hoàn toàn tự nhiên giữa các ga phát sinh khách buổi sáng (\textit{Residential}) và ga hấp thụ khách buổi sáng (\textit{CBD Office}) mà không sử dụng bất kỳ thông tin địa lý nào.
 
 \section{Phân tích áp lực Cung--Cầu từ lịch trình GTFS}
 Mô-đun \texttt{src/batch/gtfs\_supply\_analysis.py} khai thác toàn bộ tệp \texttt{stop\_times.txt} (554.717 bản ghi), \texttt{trips.txt} (20.622 chuyến) và \texttt{calendar.txt} để tính năng lực cung ứng tàu thực tế tại từng ga cha (\texttt{gtfs\_stop\_id}): số chuyến tàu ngày thường ($T_{\text{wkd}}$), số chuyến/giờ cao điểm ($T_{\text{peak}}$) và giãn cách lịch trình cao điểm theo mỗi chiều ($H_{\text{peak}} = 60 / (T_{\text{peak}}/2)$). Kết hợp với cầu hành khách ngày thường ($D_{\text{wkd}}$) tạo ra chỉ số áp lực quá tải sân ga:
@@ -437,7 +437,7 @@ Mô-đun \texttt{src/batch/gtfs\_supply\_analysis.py} khai thác toàn bộ tệ
 \chapter{Kết quả thực nghiệm Full-Scale và Thảo luận}
 
 \section{Phễu làm sạch 5,25 triệu dòng và Đối chiếu Ridership chính thức}
-Chạy toàn quy mô trên cả 27 tệp tuần H1 2016 (\textbf{5.254.533 bản ghi thô}), tầng Batch đã lọc chính xác 314.371 dòng ngoại lai (PATH/RIT), 555 nhiễu kiểm toán \texttt{RECOVR AUD} (trong 26.121 bản ghi), 51.315 lỗi quay ngược bộ đếm và 700 xung số ảo, thu về \textbf{4.883.241 khoảng lưu lượng hợp lệ} trên \textbf{437 nhà ga} thuộc \textbf{418 tổ hợp ga (\texttt{Complex ID})}. Lưu trữ phân vùng theo \texttt{year\_month} (8 phân vùng từ \texttt{2015-12} đến \texttt{2016-07}) đạt tỷ lệ giảm dung lượng đĩa \textbf{91,88\%}.
+Chạy toàn quy mô trên cả 27 tệp tuần H1 2016 (\textbf{5.254.533 bản ghi thô}, 693,6~MB trên Windows), tầng Batch đã lọc chính xác 314.371 dòng ngoại lai (PATH/RIT), 556 nhiễu kiểm toán \texttt{RECOVR AUD} (trong 26.121 bản ghi), 51.315 lỗi quay ngược bộ đếm và 700 xung số ảo, thu về \textbf{4.883.240 khoảng lưu lượng hợp lệ} trên \textbf{440 nhà ga} thuộc \textbf{421 tổ hợp ga (\texttt{Complex ID})} (luật lọc giữa engine Spark và engine Local đã được đồng bộ tuyệt đối, triệt tiêu chênh lệch 482 dòng/470 lượt vào tháng 01/2016 từng xuất hiện ở phiên bản Spark trước khi vá). Dữ liệu lưu trên HDFS dạng Parquet (Snappy), phân vùng theo \texttt{year\_month}, chiếm \textbf{23,0~MB} so với \textbf{693,6~MB} TXT thô (nhỏ hơn khoảng \textbf{96,7\%}; đây không phải tỷ lệ nén thuần vì số dòng đã được lọc và các cột đã thay đổi).
 
 Để khẳng định thuật toán lọc lỗi không gây thất thoát hay méo dữ liệu, Bảng~\ref{tab:reconciliation} đối chiếu trực tiếp tổng lượt \texttt{ENTRIES} sạch của hệ thống với chỉ số chính thức \textit{Total Ridership -- Subways} của MTA trên 6 tháng đầy đủ (01/2016 -- 06/2016; loại trừ tháng 07/2016 vì tệp cuối chỉ chứa 1 ngày 01/07).
 
@@ -467,12 +467,56 @@ Chạy toàn quy mô trên cả 27 tệp tuần H1 2016 (\textbf{5.254.533 bản
 
 Sai số trung bình \textbf{MAPE chỉ 0,46\%} (khớp \textbf{99,54\%}) trên gần 880 triệu lượt khách trong 6 tháng là bằng chứng định lượng mạnh mẽ khẳng định độ tin cậy của quy trình tiền xử lý dữ liệu.
 
-\section{Kết quả phân cụm K-Means thuần hành vi 24 giờ}
-Chạy K-Means trên không gian sóng hướng ròng L2 chuẩn hóa 437 nhà ga cho kết quả khảo sát hệ số Silhouette qua các giá trị $K$: $K=2$ đạt \textbf{0,7902}, $K=3$ đạt \textbf{0,6727} và $K=4$ đạt \textbf{0,6628} (tất cả đều vượt ngưỡng nghiệm thu $>0,60$). Với $K=3$, hệ thống tách rõ 3 nhóm hình mẫu hành vi (Bảng~\ref{tab:kmeans} và Hình~\ref{fig:kmeans-24h}).
+\section{Lưu trữ phân tán trên HDFS và Kiểm thử chịu lỗi}
+Trên cụm Docker thực tế (NameNode, DataNode, Spark Master/Worker, Kafka), dữ liệu HDFS được tổ chức thành ba vùng tách biệt:
+\begin{itemize}
+    \item \texttt{/mta/raw/}: 27 tệp TXT gốc (\textbf{693,6~MB}, đối chiếu đúng từng byte với bản local).
+    \item \texttt{/mta/curated/turnstile/}: 8 tệp Parquet Snappy phân vùng theo \texttt{year\_month} (\textbf{23,0~MB}, đo thực tế từ bản chạy cụm HDFS gồm 4.883.723 khoảng / 904.488.436 lượt vào trước bản vá đồng bộ 482 dòng \texttt{RECOVR AUD}).
+    \item \texttt{/mta/stream/raw/}: Sự kiện mô phỏng đọc từ Kafka bằng Spark Structured Streaming, lưu kèm metadata \texttt{topic}, \texttt{partition}, \texttt{offset} và checkpoint tại \texttt{/mta/stream/checkpoint/}.
+\end{itemize}
+Do cụm thực nghiệm chỉ có một DataNode, hệ số nhân bản đặt bằng 1 (\texttt{dfs.replication=1}, kiểm chứng \texttt{hdfs fsck} với 0 khối thiếu bản sao). Khi thử nghiệm job làm sạch ban đầu phân vùng theo cả \texttt{station\_id}, hệ thống sinh tới \textbf{32.691 tệp nhỏ} (trung bình 7,5~KB, tổng 246~MB, chạy 36--38 phút); sau khi gộp (\texttt{curated.py compact}) và sửa trực tiếp \texttt{clean\_turnstile.py} để chỉ phân vùng theo \texttt{year\_month}, toàn bộ kho dữ liệu gọn lại còn đúng \textbf{8 tệp} (23,0~MB).
+
+Luồng \textbf{Kafka $\rightarrow$ HDFS} được kiểm thử khả năng chịu lỗi bằng cả hai kịch bản: dừng êm (\textit{graceful stop}) và buộc tắt đột ngột (\texttt{kill -9}) tiến trình driver ngay giữa một micro-batch (\texttt{src/storage/kill\_mid\_batch.py}). Kết quả kiểm tra bằng \texttt{verify\_stream.py} xác nhận toàn bộ \textbf{280.000 / 280.000 offset} có mặt đúng một lần (\textit{exactly-once}) khi đọc thư mục gốc qua cơ chế \texttt{\_spark\_metadata} của Spark.
+
+\section{Truy vấn phân tích Spark SQL và Chứng minh Partition Pruning}
+Ba \textit{external table} được định nghĩa trực tiếp trên HDFS (\texttt{turnstile} phân vùng \texttt{year\_month}, \texttt{nyct\_performance} bảng mã \texttt{ISO-8859-1} và \texttt{station\_reference}) trong \texttt{src/query/tables.sql}. Năm truy vấn phân tích chuẩn giai đoạn 01/01--30/06/2016 (mỗi khoảng gán vào ngày của \textit{điểm giữa}, chạy trong phiên UTC để giữ nguyên giờ địa phương New York) cho các kết quả chính:
+\begin{itemize}
+    \item \textbf{Q1 (Đối chiếu Ridership hàng tháng):} Lượt vào theo tháng đạt \textbf{99,44\%--99,71\%} ridership chính thức của MTA (trung bình \textbf{99,58\%}).
+    \item \textbf{Q2 (Top 10 tổ hợp ga đông nhất):} Cả 10 tổ hợp đều nằm tại Manhattan; dẫn đầu là \textit{42 St -- Port Authority / Times Sq} với \textbf{164.407 lượt vào/ngày}, tiếp theo là \textit{Grand Central} (\textbf{126.822}) và \textit{34 St -- Herald Sq} (\textbf{103.299}).
+    \item \textbf{Q3 (Ngày thường vs Cuối tuần theo quận):} Ở bốn quận lớn, lưu lượng cuối tuần chỉ bằng \textbf{49\%--53\%} ngày thường (Manhattan 49,1\%, Queens 51,8\%, Bronx 51,4\%, Brooklyn 52,9\%); riêng Staten Island đạt 26,5\% (2 ga SIR).
+    \item \textbf{Q4 (Top 3 ga mỗi quận):} Ga đầu bảng từng quận là \textit{Times Sq / Port Authority} (Manhattan), \textit{Flushing -- Main St} (Queens -- 52.896 lượt vào/ngày), \textit{Atlantic Av -- Barclays Ctr} (Brooklyn -- 39.613), \textit{161 St -- Yankee Stadium} (Bronx -- 22.675) và \textit{St George} (Staten Island -- 11.069).
+    \item \textbf{Q5 (Phát hiện ngày bất thường bằng Median/MAD, $|z| > 3{,}5$):} Phát hiện \textbf{10 ngày giảm đột biến}, nổi bật nhất là trận bão tuyết ngày 23--24/01/2016 (\textbf{-66,0\%} và -35,1\%) cùng các dịp lễ lớn (01/01: -54,4\%, 30/05 Memorial Day: -55,3\%, 15/02 Presidents' Day: -44,0\%, 18/01 MLK Day: -39,4\%, 25/03 Good Friday: -15,5\%).
+\end{itemize}
+
+Kiểm chứng tối ưu hóa \textbf{Partition Pruning} (\texttt{explain\_pruning.py}): khi truy vấn dữ liệu tháng 03/2016 với điều kiện lọc trên cột phân vùng \texttt{year\_month}, kế hoạch vật lý (\texttt{EXPLAIN}) cho thấy Spark chỉ đọc \textbf{2/8 tệp Parquet (7,4~MB thay vì 23,0~MB)} mà kết quả không đổi. Kết quả Q1 và Q2 được đối chiếu độc lập bằng Python thuần từ 27 tệp TXT thô (\texttt{verify\_queries.py}) và khớp tuyệt đối 100\%.
+
+\section{Ước lượng dung lượng lưu trữ 1 năm và 5 năm}
+Từ các phép đo thực tế trên cụm Docker (27 tuần dữ liệu thật và 280.000 sự kiện mô phỏng trong Kafka/HDFS/Elasticsearch), Bảng~\ref{tab:storage-forecast} tổng hợp dự báo dung lượng lưu trữ cho 1 năm và 5 năm với giả định tốc độ sinh dữ liệu tuyến tính và hệ số nhân bản $R=1$ (với chuẩn sản xuất HDFS $R=3$, nhân 3 các giá trị tương ứng; chi tiết công thức tại \texttt{docs/storage/storage\_estimate.md}).
 
 \begin{table}[H]
 \centering
-\caption{Đặc trưng tâm cụm thực nghiệm của 3 hình mẫu nhà ga K-Means thuần hành vi ($K=3$, Silhouette = 0,6727).}
+\caption{Dung lượng lưu trữ đo thực tế (27 tuần) và dự báo cho 1 năm, 5 năm ($R = 1$).}
+\label{tab:storage-forecast}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabularx}{\textwidth}{Y r r r}
+\toprule
+\textbf{Thành phần lưu trữ} & \textbf{27 tuần (Đo)} & \textbf{Dự báo 1 năm} & \textbf{Dự báo 5 năm} \\
+\midrule
+Dữ liệu thật trên HDFS: Raw TXT + Curated Parquet & 716,6 MB & 1,39 GB & 6,93 GB \\
+Sự kiện mô phỏng trên HDFS (Parquet lưu lâu dài) & -- & 13,0 GB & 65,0 GB \\
+Kafka Topic \texttt{mta-turnstile-stream} (retention 7 ngày) & -- & 2,60 GB & 2,60 GB \\
+Elasticsearch \texttt{mta-realtime-flow} (cận trên 1 doc/ga/phút) & -- & 24,6 GB & 123,0 GB \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Kết quả phân cụm K-Means thuần hành vi 24 giờ}
+Chạy K-Means trên không gian sóng hướng ròng L2 chuẩn hóa \textbf{440 nhà ga} cho kết quả khảo sát hệ số Silhouette qua các giá trị $K$: $K=2$ đạt \textbf{0,7901}, $K=3$ đạt \textbf{0,6720} và $K=4$ đạt \textbf{0,6647} (tất cả đều vượt ngưỡng nghiệm thu $>0,60$). Với $K=3$, hệ thống tách rõ 3 nhóm hình mẫu hành vi (Bảng~\ref{tab:kmeans} và Hình~\ref{fig:kmeans-24h}).
+
+\begin{table}[H]
+\centering
+\caption{Đặc trưng tâm cụm thực nghiệm của 3 hình mẫu nhà ga K-Means thuần hành vi ($K=3$, Silhouette = 0,6720).}
 \label{tab:kmeans}
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
@@ -480,9 +524,9 @@ Chạy K-Means trên không gian sóng hướng ròng L2 chuẩn hóa 437 nhà g
 \toprule
 Hình mẫu (Archetype) & Số ga & AM Entry & PM Entry & Wknd/Wkd & Các ga tiêu biểu \\
 \midrule
-CBD Financial \& Office Hub & 100 (22,9\%) & 34,3\% & 68,4\% & 0,508 & Grand Central, 34 St--Herald Sq, Times Sq, Union Sq \\
-All-Day Commercial \& Tourist & 108 (24,7\%) & 76,4\% & 66,0\% & 0,567 & 86 St, 72 St, 125 St, Delancey St \\
-Residential Commuter Satellite & 229 (52,4\%) & 77,7\% & 44,8\% & 0,566 & Flushing--Main St, Jackson Hts, Penn Sta (cửa ngõ LIRR) \\
+CBD Financial \& Office Hub & 100 (22,7\%) & 34,3\% & 68,4\% & 0,508 & Grand Central, 34 St--Herald Sq, Times Sq, Union Sq \\
+All-Day Commercial \& Tourist & 110 (25,0\%) & 76,3\% & 65,8\% & 0,566 & 86 St, 72 St, 125 St, Delancey St \\
+Residential Commuter Satellite & 230 (52,3\%) & 77,8\% & 44,7\% & 0,566 & Flushing--Main St, Jackson Hts, Penn Sta (cửa ngõ LIRR) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -502,7 +546,7 @@ Kết hợp tọa độ không gian với 42 tuyến đường ray màu chuẩn 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{fig2_nyc_subway_geo_clusters.png}
-    \caption{Bản đồ không gian 437 nhà ga, 42 tuyến đường ray màu chuẩn MTA (GTFS \texttt{shapes.txt}) và các điểm nóng cảnh báo quá tải nghiêm trọng ($Z > 3{,}0$).}
+    \caption{Bản đồ không gian 440 nhà ga, 42 tuyến đường ray màu chuẩn MTA (GTFS \texttt{shapes.txt}) và các điểm nóng cảnh báo quá tải nghiêm trọng ($Z > 3{,}0$).}
     \label{fig:geo-map}
 \end{figure}
 
@@ -564,7 +608,7 @@ Ghép nối dữ liệu lưu lượng hành khách hàng tháng với chỉ số
 \end{figure}
 
 \section{Hiệu năng Speed Layer và Quét độ nhạy ngưỡng Z-Score trên dữ liệu thật}
-Ở tầng xử lý luồng, bộ mô phỏng \texttt{kafka\_producer.py} đạt thông lượng \textbf{4.978 sự kiện/giây} ở chế độ nội suy và bộ xử lý cửa sổ trượt đánh giá 80.000 micro-events trên \textbf{7.775 cửa sổ 15 phút} chỉ trong \textbf{1,179 giây} (thông lượng xử lý 67.875 sự kiện/giây, phát hiện 691 cảnh báo quá tải nghiêm trọng -- Hình~\ref{fig:hygiene-alerts}).
+Ở tầng xử lý luồng, bộ mô phỏng \texttt{kafka\_producer.py} đạt thông lượng \textbf{4.978 sự kiện/giây} ở chế độ nội suy đơn điệu (lazy k-way min-heap) và bộ xử lý cửa sổ trượt đánh giá 80.000 micro-events trên \textbf{21.558 cửa sổ 15 phút} chỉ trong \textbf{2,509 giây} (thông lượng xử lý \textbf{31.886 sự kiện/giây}, phát hiện \textbf{573 cảnh báo quá tải nghiêm trọng} -- Hình~\ref{fig:hygiene-alerts}).
 
 \begin{figure}[H]
     \centering
@@ -573,11 +617,11 @@ Ghép nối dữ liệu lưu lượng hành khách hàng tháng với chỉ số
     \label{fig:hygiene-alerts}
 \end{figure}
 
-Thay vì sử dụng tập kiểm thử giả lập, đồ án đánh giá trực tiếp thuật toán cảnh báo Z-Score trên toàn bộ \textbf{490.620 quan sát lịch sử thực tế} của 27 tuần (so với nhãn thực nghiệm giờ cao điểm vượt $1{,}25 \times P_{95}$ công suất ngoài giờ cao điểm của từng trạm). Bảng~\ref{tab:zscore-sweep} và Hình~\ref{fig:validation} trình bày kết quả quét độ nhạy ngưỡng $Z \in \{2{,}0;\; 2{,}5;\; 3{,}0;\; 3{,}5\}$.
+Thay vì sử dụng tập kiểm thử giả lập, đồ án đánh giá trực tiếp thuật toán cảnh báo Z-Score trên toàn bộ \textbf{494.000 quan sát lịch sử thực tế} của 27 tuần (so với nhãn thực nghiệm giờ cao điểm vượt $1{,}25 \times P_{95}$ công suất ngoài giờ cao điểm của từng trạm). Bảng~\ref{tab:zscore-sweep} và Hình~\ref{fig:validation} trình bày kết quả quét độ nhạy ngưỡng $Z \in \{2{,}0;\; 2{,}5;\; 3{,}0;\; 3{,}5\}$.
 
 \begin{table}[H]
 \centering
-\caption{Kết quả quét độ nhạy ngưỡng Z-Score trên 490.620 quan sát lịch sử thực tế (27 tuần).}
+\caption{Kết quả quét độ nhạy ngưỡng Z-Score trên 494.000 quan sát lịch sử thực tế (27 tuần).}
 \label{tab:zscore-sweep}
 \footnotesize
 \setlength{\tabcolsep}{6pt}
@@ -586,10 +630,10 @@ Thay vì sử dụng tập kiểm thử giả lập, đồ án đánh giá trự
 \toprule
 \textbf{Ngưỡng $Z$} & \textbf{TP} & \textbf{FP (Báo giả)} & \textbf{FN (Bỏ sót)} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} \\
 \midrule
-$Z > 2{,}0$ & 126.050 & 39.094 & 233 & 76,33\% & 99,82\% & 86,51\% \\
-$Z > 2{,}5$ & 122.160 & 10.260 & 4.123 & 92,25\% & 96,74\% & 94,44\% \\
-\textbf{$Z > 3{,}0$ (Chọn)} & \textbf{100.170} & \textbf{2.926} & \textbf{26.113} & \textbf{97,16\%} & \textbf{79,32\%} & \textbf{87,34\%} \\
-$Z > 3{,}5$ & 75.412 & 1.836 & 50.871 & 97,62\% & 59,72\% & 74,10\% \\
+$Z > 2{,}0$ & 126.872 & 39.194 & 233 & 76,40\% & 99,82\% & 86,55\% \\
+$Z > 2{,}5$ & 122.935 & 10.212 & 4.170 & 92,33\% & 96,72\% & 94,47\% \\
+\textbf{$Z > 3{,}0$ (Chọn)} & \textbf{100.868} & \textbf{2.928} & \textbf{26.237} & \textbf{97,18\%} & \textbf{79,36\%} & \textbf{87,37\%} \\
+$Z > 3{,}5$ & 76.112 & 1.839 & 50.993 & 97,64\% & 59,88\% & 74,24\% \\
 \bottomrule
 \end{tabular}%
 }
@@ -598,14 +642,14 @@ $Z > 3{,}5$ & 75.412 & 1.836 & 50.871 & 97,62\% & 59,72\% & 74,10\% \\
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{fig5_gtfs_supply_reconciliation_f1.png}
-    \caption{Tổng hợp 3 kiểm chứng định lượng: Top 10 ga chịu áp lực Cung--Cầu GTFS, Đối chiếu \textit{Official MTA Ridership} (99,54\%) và Đường cong độ nhạy F1-Score trên 490.620 quan sát thực tế.}
+    \caption{Tổng hợp 3 kiểm chứng định lượng: Top 10 ga chịu áp lực Cung--Cầu GTFS, Đối chiếu \textit{Official MTA Ridership} (99,54\%) và Đường cong độ nhạy F1-Score trên 494.000 quan sát thực tế.}
     \label{fig:validation}
 \end{figure}
 
-\textbf{Phân tích lựa chọn ngưỡng:} Tại $Z > 2{,}0$, số lượng báo động giả lên tới 39.094 vụ (gây quá tải cho trung tâm điều hành); ngược lại tại $Z > 3{,}5$, độ phủ Recall tụt xuống 59,72\%. Ngưỡng \textbf{$Z > 3{,}0$} giảm hơn 13 lần báo động giả so với $Z > 2{,}0$ (đạt \textbf{Precision 97,16\%}) trong khi vẫn duy trì \textbf{F1-Score = 87,34\%} vượt chuẩn nghiệm thu $>85\%$.
+\textbf{Phân tích lựa chọn ngưỡng:} Tại $Z > 2{,}0$, số lượng báo động giả lên tới 39.194 vụ (gây quá tải cho trung tâm điều hành); ngược lại tại $Z > 3{,}5$, độ phủ Recall tụt xuống 59,88\%. Ngưỡng \textbf{$Z > 3{,}0$} giảm hơn 13 lần báo động giả so với $Z > 2{,}0$ (đạt \textbf{Precision 97,18\%}) trong khi vẫn duy trì \textbf{F1-Score = 87,37\%} vượt chuẩn nghiệm thu $>85\%$.
 
 \section{Tổng hợp đối chiếu nghiệm thu và Kiểm thử tự động}
-Bảng~\ref{tab:sla-summary} tổng hợp đối chiếu toàn diện giữa tiêu chuẩn đề ra trong đặc tả thiết kế và kết quả thực nghiệm đo được. Toàn bộ 9 bài kiểm thử tự động trong \texttt{tests/test\_lambda\_pipeline.py} đều đạt \textbf{9/9 PASSED} trong 1,72 giây.
+Bảng~\ref{tab:sla-summary} tổng hợp đối chiếu toàn diện giữa tiêu chuẩn đề ra trong đặc tả thiết kế và kết quả thực nghiệm đo được. Toàn bộ bộ kiểm thử tự động trong \texttt{tests/} đều đạt \textbf{18/18 PASSED trên host} (10 bộ test Kiến trúc Lambda \& hồi quy blocker + 8 bộ test Storage) và \textbf{12/12 PASSED trong container Spark} (bao gồm 4 kiểm thử Spark SQL).
 
 \begin{table}[H]
 \centering
@@ -617,15 +661,16 @@ Bảng~\ref{tab:sla-summary} tổng hợp đối chiếu toàn diện giữa ti�
 \toprule
 Hạng mục nghiệm thu & Chỉ tiêu (SLA) & Kết quả thực nghiệm Full-Scale (27 tuần) & Đánh giá \\
 \midrule
-Thông lượng luồng (Throughput) & $\ge 3.000$ msg/s & 4.978 (Producer) -- 67.875 (Processor) events/s & \textbf{\color{accentgreen}ĐẠT} \\
-Độ trễ đầu cuối (Latency) & $< 3{,}0$ giây & \textbf{1,179 giây} (7.775 cửa sổ trượt 15 phút) & \textbf{\color{accentgreen}ĐẠT} \\
-Tối ưu dung lượng lưu trữ & Giảm $> 60\%$ & Giảm \textbf{91,88\%} (8 phân vùng \texttt{year\_month}) & \textbf{\color{accentgreen}ĐẠT} \\
-Chuẩn hóa trạm (Entity Res.) & Khớp $> 98\%$ & Khớp \textbf{100,0\%} (459/459) + 501 ga cha GTFS & \textbf{\color{accentgreen}ĐẠT} \\
-Đối chiếu Ridership MTA & Kiểm chứng chéo & Khớp \textbf{99,54\%} (\textbf{MAPE = 0,46\%}, 6 tháng) & \textbf{\color{accentgreen}ĐẠT} \\
-Phân cụm K-Means thuần hành vi & Silhouette $> 0{,}60$ & \textbf{Silhouette = 0,6727} ($K=3$, Zero location bias) & \textbf{\color{accentgreen}ĐẠT} \\
-Phát hiện quá tải dữ liệu thật & F1-Score $> 85\%$ & \textbf{F1 = 87,34\%} (Prec 97,16\%, $N=490.620$) & \textbf{\color{accentgreen}ĐẠT} \\
+Thông lượng luồng (Throughput) & $\ge 3.000$ msg/s & 4.978 (Producer) -- 31.886 (Processor) events/s (sắp xếp đơn điệu) & \textbf{\color{accentgreen}ĐẠT} \\
+Độ trễ đầu cuối (Latency) & $< 3{,}0$ giây & \textbf{2,509 giây} (80.000 sự kiện, 21.558 cửa sổ trượt 15 phút) & \textbf{\color{accentgreen}ĐẠT} \\
+Tối ưu dung lượng lưu trữ & Giảm $> 60\%$ & 693,6~MB TXT $\rightarrow$ \textbf{23,0~MB Parquet HDFS} (giảm \textbf{96,7\%}, gồm cả lọc dòng và đổi cột) & \textbf{\color{accentgreen}ĐẠT} \\
+HDFS chịu lỗi \& Spark SQL & Exactly-once & \textbf{280.000/280.000 offset} sau \texttt{kill -9}; 5 query Spark SQL + Partition Pruning (2/8 tệp) & \textbf{\color{accentgreen}ĐẠT} \\
+Chuẩn hóa trạm (Entity Res.) & Khớp $> 98\%$ & Khớp \textbf{100,0\%} (459/459 $\rightarrow$ 440 ga / 421 Complex) + 501 ga cha GTFS & \textbf{\color{accentgreen}ĐẠT} \\
+Đối chiếu Ridership MTA & Kiểm chứng chéo & Khớp \textbf{99,54\%} (\textbf{MAPE = 0,46\%}); \textbf{99,58\%} qua Spark SQL theo điểm giữa & \textbf{\color{accentgreen}ĐẠT} \\
+Phân cụm K-Means thuần hành vi & Silhouette $> 0{,}60$ & \textbf{Silhouette = 0,6720} (440 ga, $K=3$, Zero location bias) & \textbf{\color{accentgreen}ĐẠT} \\
+Phát hiện quá tải dữ liệu thật & F1-Score $> 85\%$ & \textbf{F1 = 87,37\%} (Prec 97,18\%, $N=494.000$) & \textbf{\color{accentgreen}ĐẠT} \\
 Tương quan chất lượng vận hành & 21 tuyến (2016) & $r = -0{,}2276$ (WA), $r = -0{,}1110$ (OTP) & \textbf{\color{accentgreen}ĐẠT} \\
-Kiểm thử tự động (\texttt{pytest}) & 100\% Pass & \textbf{9/9 PASSED} trong 1,72 giây & \textbf{\color{accentgreen}ĐẠT} \\
+Kiểm thử tự động (\texttt{pytest}) & 100\% Pass & \textbf{18/18 PASSED} trên host \& \textbf{12/12 PASSED} trong Spark container & \textbf{\color{accentgreen}ĐẠT} \\
 \bottomrule
 \end{tabularx}
 \end{table}

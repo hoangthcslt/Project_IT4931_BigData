@@ -108,17 +108,26 @@ def load_dashboard_payload(processed_dir: str = "data/processed") -> Dict[str, A
 def generate_html_dashboard(
     processed_dir: str = "data/processed",
     output_html: str = "docs/live_dashboard.html",
+    default_lang: str = "en",
 ) -> str:
-    """Generate standalone interactive HTML dashboard (`docs/live_dashboard.html`)."""
+    """
+    Generate standalone interactive HTML dashboard with:
+      - Zero-API-key Esri World Dark Gray Canvas & OpenStreetMap basemap switcher (no CARTO watermark)
+      - Full live English / Vietnamese language toggle (`default_lang` = 'en' or 'vi')
+      - 6 KPI cards including HDFS Storage & Spark SQL metrics
+      - Deduplicated Emergency Dispatch Panel (distinct stations)
+      - Built-in Presenter Guide modal mapping every widget to the 4 Lambda layers
+    """
     payload = load_dashboard_payload(processed_dir)
     embedded_json = json.dumps(payload)
+    init_lang = "vi" if str(default_lang).lower().startswith("vi") else "en"
 
     html_content = f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{init_lang}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NYC Subway Real-Time Passenger Flow & Overcrowding Analytics (Lambda Architecture)</title>
+  <title>NYC Subway Real-Time Passenger Flow & Overcrowding Analytics (IT4931 - HUST)</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -136,6 +145,7 @@ def generate_html_dashboard(
       --accent-orange: #f97316;
       --accent-red: #ef4444;
       --accent-purple: #a855f7;
+      --accent-cyan: #06b6d4;
     }}
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
     body {{
@@ -154,16 +164,16 @@ def generate_html_dashboard(
       flex-wrap: wrap;
       gap: 12px;
     }}
-    .brand h1 {{ font-size: 1.3rem; font-weight: 700; letter-spacing: 0.3px; color: #fff; }}
-    .brand p {{ font-size: 0.83rem; color: var(--accent-blue); }}
-    .header-controls {{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }}
+    .brand h1 {{ font-size: 1.28rem; font-weight: 700; letter-spacing: 0.2px; color: #fff; }}
+    .brand p {{ font-size: 0.82rem; color: var(--accent-blue); margin-top: 2px; }}
+    .header-controls {{ display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }}
     .badge-live {{
       background: rgba(239, 68, 68, 0.18);
       border: 1px solid var(--accent-red);
       color: #fca5a5;
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
       display: flex;
       align-items: center;
@@ -183,18 +193,22 @@ def generate_html_dashboard(
       background: #1e293b;
       color: var(--text-main);
       border: 1px solid var(--border);
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       cursor: pointer;
       transition: all 0.15s;
     }}
     button:hover, select:hover {{ border-color: var(--accent-blue); background: #263554; }}
     button.active {{ background: #0284c7; border-color: var(--accent-blue); }}
-    .container {{ padding: 20px 28px; max-width: 1820px; margin: 0 auto; }}
+    button.lang-btn {{ background: rgba(16, 185, 129, 0.16); border-color: var(--accent-green); color: #a7f3d0; font-weight: 600; }}
+    button.lang-btn:hover {{ background: rgba(16, 185, 129, 0.3); }}
+    button.guide-btn {{ background: rgba(168, 85, 247, 0.16); border-color: var(--accent-purple); color: #e9d5ff; font-weight: 600; }}
+    button.guide-btn:hover {{ background: rgba(168, 85, 247, 0.3); }}
+    .container {{ padding: 20px 28px; max-width: 1840px; margin: 0 auto; }}
     .kpi-grid {{
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
       margin-bottom: 20px;
     }}
@@ -202,16 +216,17 @@ def generate_html_dashboard(
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px 18px;
+      padding: 14px 16px;
       border-left: 4px solid var(--accent-blue);
     }}
+    .kpi-card.cyan {{ border-left-color: var(--accent-cyan); }}
     .kpi-card.red {{ border-left-color: var(--accent-red); }}
     .kpi-card.green {{ border-left-color: var(--accent-green); }}
     .kpi-card.yellow {{ border-left-color: var(--accent-yellow); }}
     .kpi-card.purple {{ border-left-color: var(--accent-purple); }}
-    .kpi-label {{ font-size: 0.74rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }}
-    .kpi-val {{ font-size: 1.55rem; font-weight: 700; margin: 3px 0; color: #fff; }}
-    .kpi-sub {{ font-size: 0.76rem; color: var(--text-muted); }}
+    .kpi-label {{ font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; letter-spacing: 0.3px; }}
+    .kpi-val {{ font-size: 1.5rem; font-weight: 700; margin: 3px 0; color: #fff; }}
+    .kpi-sub {{ font-size: 0.75rem; color: var(--text-muted); }}
     .main-grid {{
       display: grid;
       grid-template-columns: 1.55fr 1fr;
@@ -235,10 +250,18 @@ def generate_html_dashboard(
       flex-wrap: wrap;
       gap: 8px;
     }}
-    .card-title {{ font-size: 1.02rem; font-weight: 700; color: #fff; }}
-    #map {{ width: 100%; height: 560px; border-radius: 10px; border: 1px solid var(--border); background: #090d16; }}
+    .card-title {{ font-size: 1.0rem; font-weight: 700; color: #fff; }}
+    #map {{ width: 100%; height: 560px; border-radius: 10px; border: 1px solid var(--border); background: #141a24; }}
+    .osm-dark-tiles {{ filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%) saturate(75%); }}
+    .leaflet-control-layers {{
+      background: #131c31 !important;
+      color: #f1f5f9 !important;
+      border: 1px solid #263554 !important;
+      border-radius: 8px !important;
+      font-size: 0.78rem !important;
+    }}
     .legend-bar {{
-      display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 0.78rem; color: var(--text-muted);
+      display: flex; gap: 15px; flex-wrap: wrap; margin-top: 12px; font-size: 0.78rem; color: var(--text-muted);
     }}
     .legend-item {{ display: flex; align-items: center; gap: 6px; }}
     .dot {{ width: 11px; height: 11px; border-radius: 50%; display: inline-block; }}
@@ -254,7 +277,7 @@ def generate_html_dashboard(
     }}
     .alert-item:hover {{ background: var(--bg-card-hover); }}
     .alert-top {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }}
-    .alert-station {{ font-weight: 700; font-size: 0.92rem; color: #fff; }}
+    .alert-station {{ font-weight: 700; font-size: 0.91rem; color: #fff; }}
     .z-pill {{
       background: rgba(239, 68, 68, 0.2);
       color: #fca5a5;
@@ -262,9 +285,9 @@ def generate_html_dashboard(
       padding: 2px 8px;
       border-radius: 6px;
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
     }}
-    .alert-meta {{ font-size: 0.78rem; color: var(--text-muted); }}
+    .alert-meta {{ font-size: 0.77rem; color: var(--text-muted); }}
     .bottom-grid {{
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -277,86 +300,110 @@ def generate_html_dashboard(
     th {{ text-align: left; color: var(--text-muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--border); }}
     td {{ padding: 8px 10px; border-bottom: 1px solid rgba(38, 53, 84, 0.5); color: var(--text-main); }}
     tr:hover td {{ background: rgba(56, 189, 248, 0.08); }}
-    .pill {{ padding: 2px 7px; border-radius: 5px; font-weight: 700; font-size: 0.75rem; background: #1e293b; color: var(--accent-blue); }}
+    .pill {{ padding: 2px 7px; border-radius: 5px; font-weight: 700; font-size: 0.74rem; background: #1e293b; color: var(--accent-blue); }}
     .pill.purple {{ background: rgba(168, 85, 247, 0.2); color: #d8b4fe; border: 1px solid #a855f7; }}
+
+    /* Presenter Guide Modal */
+    .modal-backdrop {{
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }}
+    .modal-backdrop.open {{ display: flex; }}
+    .modal-box {{
+      background: #131c31;
+      border: 1px solid #38bdf8;
+      border-radius: 14px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }}
+    .modal-box h2 {{ font-size: 1.15rem; color: #38bdf8; margin-bottom: 12px; }}
+    .guide-step {{
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }}
+    .guide-step b {{ color: #fff; }}
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
-      <h1>🚇 NYC Transit Real-Time Passenger Flow & Overcrowding Analytics</h1>
-      <p>Lambda Architecture Serving Layer (IT4931 - SoICT, HUST) | 5.25M Turnstile Logs + 554K GTFS Schedules + Official MTA KPIs</p>
+      <h1 id="hdrTitle"></h1>
+      <p id="hdrSubtitle"></p>
     </div>
     <div class="header-controls">
-      <div class="badge-live"><span class="pulse-dot"></span> SPEED LAYER LIVE (15m / 1m Slide)</div>
-      <select id="boroughFilter">
-        <option value="ALL">All Boroughs (437 Stations)</option>
-        <option value="M">Manhattan (M)</option>
-        <option value="Bk">Brooklyn (Bk)</option>
-        <option value="Q">Queens (Q)</option>
-        <option value="Bx">Bronx (Bx)</option>
-        <option value="SI">Staten Island (SI)</option>
-      </select>
-      <select id="clusterFilter">
-        <option value="ALL">All Pure Behavioral Archetypes</option>
-        <option value="CBD Financial & Office Hub">CBD Financial & Office Hub (100)</option>
-        <option value="All-Day Commercial & Tourist Hub">All-Day Commercial & Tourist Hub (108)</option>
-        <option value="Residential Commuter Satellite">Residential Commuter Satellite (229)</option>
-      </select>
-      <button id="railBtn" class="active" onclick="toggleRails()">🚆 MTA Rail Lines: ON</button>
-      <button id="simBtn" class="active" onclick="toggleSimulation()">⏸ Pause Stream</button>
+      <div class="badge-live"><span class="pulse-dot"></span> <span id="liveBadgeText"></span></div>
+      <select id="boroughFilter"></select>
+      <select id="clusterFilter"></select>
+      <button id="railBtn" class="active" onclick="toggleRails()"></button>
+      <button id="simBtn" class="active" onclick="toggleSimulation()"></button>
+      <button id="guideBtn" class="guide-btn" onclick="toggleGuide(true)"></button>
+      <button id="langBtn" class="lang-btn" onclick="toggleLang()"></button>
     </div>
   </header>
 
   <div class="container">
     <div class="kpi-grid">
       <div class="kpi-card">
-        <div class="kpi-label">Batch Hygiene & Ridership Match</div>
+        <div class="kpi-label" id="kpiLbl1"></div>
         <div class="kpi-val" id="kpiReconcil">99.54%</div>
-        <div class="kpi-sub" id="kpiCleanedSub">4.88M valid intervals (MAPE 0.46% vs Official MTA)</div>
+        <div class="kpi-sub" id="kpiCleanedSub"></div>
+      </div>
+      <div class="kpi-card cyan">
+        <div class="kpi-label" id="kpiLblHdfs"></div>
+        <div class="kpi-val" id="kpiHdfsVal">23.0 MB (-96.7%)</div>
+        <div class="kpi-sub" id="kpiHdfsSub"></div>
       </div>
       <div class="kpi-card green">
-        <div class="kpi-label">GTFS Supply & Headway Join</div>
-        <div class="kpi-val" id="kpiHeadway">5.40 min</div>
-        <div class="kpi-sub" id="kpiGtfsSub">554,717 stop-times | Avg 40.3 pax/train</div>
+        <div class="kpi-label" id="kpiLbl2"></div>
+        <div class="kpi-val" id="kpiHeadway">5.41 min</div>
+        <div class="kpi-sub" id="kpiGtfsSub"></div>
       </div>
       <div class="kpi-card yellow">
-        <div class="kpi-label">Pure Behavioral K-Means (K=3)</div>
-        <div class="kpi-val" id="kpiSilhouette">0.6727</div>
-        <div class="kpi-sub">Entries-Exits PCA(1D) [ZERO Location Bias]</div>
+        <div class="kpi-label" id="kpiLbl3"></div>
+        <div class="kpi-val" id="kpiSilhouette">0.6720</div>
+        <div class="kpi-sub" id="kpiKmeansSub"></div>
       </div>
       <div class="kpi-card red">
-        <div class="kpi-label">Real-Data Overcrowding F1@Z3</div>
-        <div class="kpi-val" id="kpiF1">87.34%</div>
-        <div class="kpi-sub" id="kpiLatency">Prec: 97.2% | Rec: 79.3% (490,620 real obs)</div>
+        <div class="kpi-label" id="kpiLbl4"></div>
+        <div class="kpi-val" id="kpiF1">87.37%</div>
+        <div class="kpi-sub" id="kpiLatency"></div>
       </div>
       <div class="kpi-card purple">
-        <div class="kpi-label">Wait Assessment Correlation</div>
+        <div class="kpi-label" id="kpiLbl5"></div>
         <div class="kpi-val" id="kpiCorr">r = -0.2276</div>
-        <div class="kpi-sub">147 Line-Months across 21 Subway Lines</div>
+        <div class="kpi-sub" id="kpiCorrSub"></div>
       </div>
     </div>
 
     <div class="main-grid">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">🗽 Live Geo-Point Subway Heatmap & Authentic MTA Rail Lines (Click station to inspect wave)</div>
-          <div style="font-size:0.8rem;color:var(--accent-blue);" id="selectedStationLabel">Selected: Cluster Averages (100% Real Observed Data)</div>
+          <div class="card-title" id="mapTitle"></div>
+          <div style="font-size:0.8rem;color:var(--accent-blue);" id="selectedStationLabel"></div>
         </div>
         <div id="map"></div>
-        <div class="legend-bar">
-          <div class="legend-item"><span class="dot" style="background:#ef4444;box-shadow:0 0 8px #ef4444;"></span> CRITICAL ALERT (Z &gt; 3.0)</div>
-          <div class="legend-item"><span class="dot" style="background:#f97316;"></span> HIGH CONGESTION (2.0 &lt; Z &le; 3.0)</div>
-          <div class="legend-item"><span class="dot" style="background:#facc15;"></span> MODERATE CROWDING (1.0 &lt; Z &le; 2.0)</div>
-          <div class="legend-item"><span class="dot" style="background:#10b981;"></span> NORMAL FLOW (Z &le; 1.0)</div>
-          <div class="legend-item"><span style="display:inline-block;width:18px;height:3px;background:#EE352E;"></span> 42 Official MTA Rail Polylines (GTFS shapes.txt)</div>
-        </div>
+        <div class="legend-bar" id="legendBar"></div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title">🚨 Emergency Dispatch Panel: Top Overcrowded Stations (Z-Score &gt; 3.0)</div>
-          <span style="font-size:0.76rem;color:var(--text-muted);">Click card to zoom</span>
+          <div class="card-title" id="alertPanelTitle"></div>
+          <span style="font-size:0.76rem;color:var(--text-muted);" id="alertPanelHint"></span>
         </div>
         <div class="alert-list" id="alertList"></div>
       </div>
@@ -365,7 +412,7 @@ def generate_html_dashboard(
     <div class="bottom-grid">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📊 Pure Behavioral K-Means: Real 24h Net Directional Wave (Entries &minus; Exits % Daily Flow)</div>
+          <div class="card-title" id="kmeansTitle"></div>
         </div>
         <div class="chart-box">
           <canvas id="kmeansChart"></canvas>
@@ -374,7 +421,7 @@ def generate_html_dashboard(
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📉 Monthly Passenger Volume vs. MTA Subway Wait Assessment (%) across 21 Lines</div>
+          <div class="card-title" id="corrTitle"></div>
         </div>
         <div class="chart-box">
           <canvas id="corrChart"></canvas>
@@ -385,11 +432,11 @@ def generate_html_dashboard(
     <div class="bottom-grid">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">⚡ Top 10 GTFS Demand-to-Supply Congestion Pressure Stations (Passengers / Scheduled Train)</div>
+          <div class="card-title" id="pressureTitle"></div>
         </div>
         <table>
           <thead>
-            <tr><th>#</th><th>Station (Routes)</th><th>Trains/Day</th><th>Peak Headway</th><th>Pax / Train</th></tr>
+            <tr id="pressureHeaderRow"></tr>
           </thead>
           <tbody id="pressureTableBody"></tbody>
         </table>
@@ -397,11 +444,11 @@ def generate_html_dashboard(
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title">🏛️ Top 10 Busiest Station Complexes (MTA Complex ID Aggregation - H1 2016)</div>
+          <div class="card-title" id="complexTitle"></div>
         </div>
         <table>
           <thead>
-            <tr><th>#</th><th>Complex Name</th><th>Stations</th><th>Routes</th><th>Avg Daily Flow</th></tr>
+            <tr id="complexHeaderRow"></tr>
           </thead>
           <tbody id="complexTableBody"></tbody>
         </table>
@@ -409,34 +456,228 @@ def generate_html_dashboard(
     </div>
   </div>
 
+  <!-- Presenter Guide Modal -->
+  <div class="modal-backdrop" id="guideModal" onclick="if(event.target===this) toggleGuide(false)">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 id="guideHeading" style="margin:0;"></h2>
+        <button onclick="toggleGuide(false)">✕</button>
+      </div>
+      <div id="guideBody"></div>
+    </div>
+  </div>
+
   <script>
     const DATA = {embedded_json};
+    let LANG = "{init_lang}";
+    let selectedStation = null;
 
-    // Populate KPIs dynamically from real full-scale JSON
-    if (DATA.reconciliation_summary && DATA.reconciliation_summary.avg_turnstile_coverage_pct) {{
-      document.getElementById('kpiReconcil').textContent = DATA.reconciliation_summary.avg_turnstile_coverage_pct.toFixed(2) + '%';
-      document.getElementById('kpiCleanedSub').textContent =
-        `${{DATA.clean_summary.valid_interval_rows.toLocaleString()}} clean rows | MAPE ${{DATA.reconciliation_summary.mean_absolute_percentage_error_pct}}% vs Official MTA`;
-    }}
-    if (DATA.gtfs_summary && DATA.gtfs_summary.avg_peak_headway_minutes) {{
-      document.getElementById('kpiHeadway').textContent = DATA.gtfs_summary.avg_peak_headway_minutes.toFixed(2) + ' min';
-      document.getElementById('kpiGtfsSub').textContent =
-        `${{DATA.gtfs_summary.gtfs_stop_times_parsed.toLocaleString()}} stop-times | Avg ${{DATA.gtfs_summary.avg_passengers_per_scheduled_train}} pax/train`;
-    }}
-    document.getElementById('kpiSilhouette').textContent = Number(DATA.silhouette_score).toFixed(4);
-    if (DATA.zscore_real_eval && DATA.zscore_real_eval.f1_score) {{
-      document.getElementById('kpiF1').textContent = (DATA.zscore_real_eval.f1_score * 100).toFixed(2) + '%';
-      document.getElementById('kpiLatency').textContent =
-        `Prec: ${{(DATA.zscore_real_eval.precision*100).toFixed(1)}}% | Rec: ${{(DATA.zscore_real_eval.recall*100).toFixed(1)}}% | Latency: ${{DATA.streaming_metrics.end_to_end_latency_seconds}}s`;
-    }}
+    const I18N = {{
+      en: {{
+        pageTitle: "NYC Transit Real-Time Passenger Flow & Overcrowding Analytics (IT4931 - HUST)",
+        hdrTitle: "🚇 NYC Transit Real-Time Passenger Flow & Overcrowding Analytics",
+        hdrSubtitle: "Lambda Architecture Serving Layer (IT4931 - SoICT, HUST) | 5.25M Turnstile Logs + 554K GTFS Schedules + HDFS / Spark SQL + Official MTA KPIs",
+        liveBadge: "SPEED LAYER LIVE (15m / 1m Slide)",
+        allBoroughs: n => `All Boroughs (${{n}} Stations)`,
+        allClusters: "All Pure Behavioral Archetypes",
+        railOn: "🚆 MTA Rail Lines: ON",
+        railOff: "🚆 MTA Rail Lines: OFF",
+        pauseStream: "⏸ Pause Stream",
+        resumeStream: "▶ Resume Stream",
+        guideBtn: "📖 Demo Guide",
+        langBtn: "🇻🇳 Tiếng Việt",
+        kpiLbl1: "Batch Hygiene & Ridership Match",
+        kpiCleanedSub: (rows, mape) => `${{rows}} clean rows | MAPE ${{mape}}% vs Official MTA`,
+        kpiLblHdfs: "HDFS Parquet & Spark SQL",
+        kpiHdfsVal: "23.0 MB (-96.7%)",
+        kpiHdfsSub: "693.6 MB TXT → 8 Parquet files | 280K offset kill -9 | Pruning 2/8",
+        kpiLbl2: "GTFS Supply & Headway Join",
+        kpiHeadwayUnit: "min",
+        kpiGtfsSub: (st, ppt) => `${{st}} stop-times | Avg ${{ppt}} pax/train`,
+        kpiLbl3: "Pure Behavioral K-Means (K=3)",
+        kpiKmeansSub: n => `Entries-Exits PCA(1D) on ${{n}} stations [ZERO Location Bias]`,
+        kpiLbl4: "Real-Data Overcrowding F1@Z3",
+        kpiLatency: (p, r, l) => `Prec: ${{p}}% | Rec: ${{r}}% | Latency: ${{l}}s`,
+        kpiLbl5: "Wait Assessment Correlation",
+        kpiCorrSub: "147 Line-Months across 21 Subway Lines (2016)",
+        mapTitle: "🗽 Live Geo-Point Subway Heatmap & Authentic MTA Rail Lines (Click station to inspect wave)",
+        defaultSelected: "Selected: Cluster Averages (100% Real Observed Data)",
+        selectedFmt: (name, arch, ppt) => `Selected: ${{name}} (${{arch}} | ${{ppt}} pax/train)`,
+        legendCritical: "CRITICAL ALERT (Z > 3.0)",
+        legendHigh: "HIGH CONGESTION (2.0 < Z ≤ 3.0)",
+        legendModerate: "MODERATE CROWDING (1.0 < Z ≤ 2.0)",
+        legendNormal: "NORMAL FLOW (Z ≤ 1.0)",
+        legendRail: "42 Official MTA Rail Polylines (GTFS shapes.txt)",
+        alertPanelTitle: "🚨 Emergency Dispatch Panel: Top Overcrowded Stations (Z-Score > 3.0)",
+        alertPanelHint: "Distinct stations · Click card to zoom",
+        alertRoutes: "Routes",
+        alertWindow: "Window",
+        alertFlow: "15m Flow",
+        alertVsBase: "vs Baseline Mean",
+        paxUnit: "pax",
+        kmeansTitle: "📊 Pure Behavioral K-Means: Real 24h Net Directional Wave (Entries − Exits % Daily Flow)",
+        kmeansYAxis: "Net Flow: (Entries - Exits) % Daily Flow",
+        kmeansSelected: "Selected",
+        corrTitle: "📉 Monthly Passenger Volume vs. MTA Subway Wait Assessment (%) across 21 Lines",
+        corrVolLabel: "Avg Monthly Volume (Millions)",
+        corrWaLabel: "Subway Wait Assessment (%)",
+        corrYLeft: "Monthly Passengers (M)",
+        corrYRight: "Wait Assessment (%)",
+        linePrefix: "Line ",
+        pressureTitle: "⚡ Top 10 GTFS Demand-to-Supply Congestion Pressure Stations (Passengers / Scheduled Train)",
+        pressureHeaders: ["#", "Station (Routes)", "Trains/Day", "Peak Headway", "Pax / Train"],
+        minUnit: "min",
+        pptUnit: "pax/train",
+        complexTitle: "🏛️ Top 10 Busiest Station Complexes (MTA Complex ID Aggregation - H1 2016)",
+        complexHeaders: ["#", "Complex Name", "Stations", "Routes", "Avg Daily Flow"],
+        paxDayUnit: "pax/day",
+        tipBorough: "Borough",
+        tipRoutes: "Routes",
+        tipArchetype: "Archetype",
+        tipAmPm: (am, pm, wk) => `AM Entries: ${{am}}% | PM Entries: ${{pm}}% | Wknd Ratio: ${{wk}}`,
+        tipDaily: "Weekday Daily Flow",
+        tipSupply: (tr, hw) => `GTFS Supply: <b>${{tr}} trains/day</b> (Peak Headway: ${{hw}}m)`,
+        tipPressure: "Demand/Supply Pressure",
+        tipZ: "Real-Time Z-Score",
+        archNames: {{
+          "CBD Financial & Office Hub": "CBD Financial & Office Hub",
+          "All-Day Commercial & Tourist Hub": "All-Day Commercial & Tourist Hub",
+          "Residential Commuter Satellite": "Residential Commuter Satellite"
+        }},
+        archChartLabels: {{
+          "CBD Financial & Office Hub": "CBD Financial & Office Hub (AM Exits / PM Entries)",
+          "All-Day Commercial & Tourist Hub": "All-Day Commercial & Tourist Hub (Balanced)",
+          "Residential Commuter Satellite": "Residential Commuter Satellite (AM Entries / PM Exits)"
+        }},
+        guideHeading: "📖 3-Minute Live Dashboard Walkthrough (Lambda Architecture)",
+        guideSteps: [
+          "<b>1. Top 6 KPI Cards (Batch + HDFS + Speed Summary):</b> Start left-to-right — Batch cleaned 5.25M raw logs matching Official MTA Ridership at <b>99.54%</b>; HDFS Parquet shrunk 693.6 MB TXT to <b>23.0 MB (-96.7%)</b> with 280K-offset <code>kill -9</code> fault tolerance & Partition Pruning (2/8 files); GTFS joined 554K stop-times; K-Means Silhouette = <b>0.6720</b>; Real-data Z-Score F1 = <b>87.37%</b>; Wait Assessment r = <b>-0.2276</b>.",
+          "<b>2. Interactive Map & 42 MTA Rail Lines (Serving Layer):</b> Toggle <b>MTA Rail Lines</b> and filter by Borough or Behavioral Archetype. Every dot is a real geo-located station colored live by its Speed Layer Z-Score (Green → Yellow → Orange → Red > 3.0).",
+          "<b>3. Emergency Dispatch Panel (Speed Layer):</b> Click any red alert card (deduplicated by station) to zoom straight to the station and inspect its 15-minute flow vs. historical baseline mean &plusmn; std. Use <b>Pause/Resume Stream</b> to demonstrate live 2.5s tick updates.",
+          "<b>4. K-Means 24h Net Wave Chart (Batch MLlib):</b> Click a downtown hub (e.g., Grand Central) vs. an outer-borough hub (e.g., Flushing - Main St) on the map — the dashed yellow curve overlays immediately to show the mirror-image AM/PM commute pattern with ZERO location features.",
+          "<b>5. Wait Assessment Chart & Bottom Tables (Business Impact):</b> Show Line 6 (highest volume, lowest Wait Assessment ~67%) and point out <b>#3 Flushing - Main St (183.6 pax/train)</b> in the GTFS Pressure table — a bottleneck invisible from raw volume alone."
+        ]
+      }},
+      vi: {{
+        pageTitle: "Hệ thống Phân tích Lưu lượng & Cảnh báo Quá tải NYC Subway (IT4931 - ĐHBK Hà Nội)",
+        hdrTitle: "🚇 Hệ thống Phân tích Lưu lượng Hành khách & Cảnh báo Quá tải NYC Subway",
+        hdrSubtitle: "Tầng Phục vụ Kiến trúc Lambda (IT4931 - SoICT, ĐHBK Hà Nội) | 5,25 triệu dòng Turnstile + 554K lịch trình GTFS + HDFS / Spark SQL + KPI MTA",
+        liveBadge: "SPEED LAYER TRỰC TIẾP (Cửa sổ 15p / trượt 1p)",
+        allBoroughs: n => `Tất cả 5 quận (${{n}} nhà ga)`,
+        allClusters: "Tất cả 3 cụm hành vi thuần túy",
+        railOn: "🚆 Đường ray MTA: BẬT",
+        railOff: "🚆 Đường ray MTA: TẮT",
+        pauseStream: "⏸ Tạm dừng luồng",
+        resumeStream: "▶ Tiếp tục luồng",
+        guideBtn: "📖 Hướng dẫn thuyết trình",
+        langBtn: "🇬🇧 English",
+        kpiLbl1: "Làm sạch Batch & Khớp Ridership",
+        kpiCleanedSub: (rows, mape) => `${{rows}} khoảng sạch | Sai lệch MAPE ${{mape}}% so với MTA`,
+        kpiLblHdfs: "Lưu trữ HDFS & Spark SQL",
+        kpiHdfsVal: "23,0 MB (-96,7%)",
+        kpiHdfsSub: "693,6 MB TXT → 8 tệp Parquet | 280K offset kill -9 | Pruning 2/8",
+        kpiLbl2: "Ghép lịch trình GTFS & Giãn cách",
+        kpiHeadwayUnit: "phút",
+        kpiGtfsSub: (st, ppt) => `${{st}} điểm dừng | TB ${{ppt}} khách/tàu`,
+        kpiLbl3: "Phân cụm K-Means thuần hành vi",
+        kpiKmeansSub: n => `Sóng Entries−Exits PCA(1D) trên ${{n}} ga [Không dùng vị trí]`,
+        kpiLbl4: "Độ chính xác Cảnh báo thật (F1@Z3)",
+        kpiLatency: (p, r, l) => `Prec: ${{p}}% | Rec: ${{r}}% | Độ trễ: ${{l}}s`,
+        kpiLbl5: "Tương quan Trễ tàu (Wait Assessment)",
+        kpiCorrSub: "147 cặp Tuyến–Tháng trên 21 tuyến Subway (2016)",
+        mapTitle: "🗽 Bản đồ nhiệt Geo-Point trực tiếp & 42 Tuyến đường ray MTA (Bấm vào ga để xem sóng 24h)",
+        defaultSelected: "Đang hiển thị: Trung bình 3 cụm hành vi (100% Dữ liệu thực tế)",
+        selectedFmt: (name, arch, ppt) => `Đang chọn: ${{name}} (${{arch}} | ${{ppt}} khách/tàu)`,
+        legendCritical: "BÁO ĐỘNG ĐỎ (Z > 3,0)",
+        legendHigh: "ÙN TẮC CAO (2,0 < Z ≤ 3,0)",
+        legendModerate: "ĐÔNG VỪA (1,0 < Z ≤ 2,0)",
+        legendNormal: "BÌNH THƯỜNG (Z ≤ 1,0)",
+        legendRail: "42 Tuyến đường ray màu chuẩn MTA (GTFS shapes.txt)",
+        alertPanelTitle: "🚨 Bảng Điều phối Khẩn cấp: Các nhà ga quá tải nghiêm trọng (Z-Score > 3,0)",
+        alertPanelHint: "Mỗi ga 1 thẻ · Bấm để phóng tới ga",
+        alertRoutes: "Tuyến",
+        alertWindow: "Khung 15p",
+        alertFlow: "Lưu lượng 15p",
+        alertVsBase: "so với TB lịch sử",
+        paxUnit: "khách",
+        kmeansTitle: "📊 K-Means thuần hành vi: Sóng hướng ròng 24 giờ (Lượt vào − Lượt ra % lưu lượng ngày)",
+        kmeansYAxis: "Lưu lượng ròng: (Vào − Ra) % lưu lượng ngày",
+        kmeansSelected: "Ga đang chọn",
+        corrTitle: "📉 Lưu lượng hành khách tháng vs. Chỉ số Đều giãn cách (Subway Wait Assessment %) 21 tuyến",
+        corrVolLabel: "Lưu lượng TB tháng (Triệu lượt)",
+        corrWaLabel: "Subway Wait Assessment (%)",
+        corrYLeft: "Hành khách / tháng (Triệu)",
+        corrYRight: "Wait Assessment (%)",
+        linePrefix: "Tuyến ",
+        pressureTitle: "⚡ Top 10 Nhà ga chịu Áp lực Cung–Cầu GTFS cao nhất (Hành khách / Chuyến tàu theo lịch)",
+        pressureHeaders: ["#", "Nhà ga (Tuyến)", "Tàu/ngày", "Giãn cách CĐ", "Khách / Tàu"],
+        minUnit: "phút",
+        pptUnit: "khách/tàu",
+        complexTitle: "🏛️ Top 10 Tổ hợp nhà ga bận rộn nhất (Gộp theo MTA Complex ID - H1 2016)",
+        complexHeaders: ["#", "Tên Tổ hợp ga", "Số ga con", "Tuyến phục vụ", "Lưu lượng TB/ngày"],
+        paxDayUnit: "khách/ngày",
+        tipBorough: "Quận",
+        tipRoutes: "Tuyến",
+        tipArchetype: "Cụm hành vi",
+        tipAmPm: (am, pm, wk) => `Vào sáng: ${{am}}% | Vào tối: ${{pm}}% | Tỷ lệ cuối tuần: ${{wk}}`,
+        tipDaily: "Lưu lượng ngày thường",
+        tipSupply: (tr, hw) => `Cung tàu GTFS: <b>${{tr}} chuyến/ngày</b> (Giãn cách CĐ: ${{hw}} phút)`,
+        tipPressure: "Áp lực Cung–Cầu",
+        tipZ: "Z-Score tức thời",
+        archNames: {{
+          "CBD Financial & Office Hub": "Trung tâm Tài chính & Văn phòng (CBD)",
+          "All-Day Commercial & Tourist Hub": "Thương mại & Du lịch cả ngày",
+          "Residential Commuter Satellite": "Khu dân cư vệ tinh (Đi làm sáng)"
+        }},
+        archChartLabels: {{
+          "CBD Financial & Office Hub": "Trung tâm CBD & Văn phòng (Sáng ra / Tối vào)",
+          "All-Day Commercial & Tourist Hub": "Thương mại & Du lịch cả ngày (Cân bằng)",
+          "Residential Commuter Satellite": "Khu dân cư vệ tinh (Sáng vào / Tối ra)"
+        }},
+        guideHeading: "📖 Kịch bản 5 bước thuyết trình Live Dashboard (3 phút cho GVHD)",
+        guideSteps: [
+          "<b>Bước 1 — 6 Thẻ KPI trên cùng (Tổng quan toàn Kiến trúc Lambda):</b> Đọc từ trái qua phải: Batch làm sạch 5,25 triệu dòng khớp báo cáo MTA tới <b>99,54%</b>; HDFS Parquet nén 693,6 MB TXT còn <b>23,0 MB (-96,7%)</b>, chịu lỗi <code>kill -9</code> 280K offset & Partition Pruning 2/8 tệp; GTFS ghép 554K điểm dừng; K-Means Silhouette <b>0,6720</b>; Cảnh báo thật F1 <b>87,37%</b>; Tương quan trễ tàu r = <b>-0,2276</b>.",
+          "<b>Bước 2 — Bản đồ Geo-Point & 42 Đường ray MTA (Serving Layer):</b> Thao tác bật/tắt <b>Đường ray MTA</b>, lọc theo <b>Quận</b> (ví dụ Queens/Manhattan) hoặc theo <b>Cụm hành vi</b>. Giải thích mỗi chấm là 1 nhà ga thật, đổi màu theo Z-Score từ Speed Layer (Xanh → Vàng → Cam → Đỏ > 3,0).",
+          "<b>Bước 3 — Bảng Điều phối Khẩn cấp bên phải (Speed Layer):</b> Bấm vào 1 thẻ báo động đỏ (đã khử trùng lặp mỗi ga 1 thẻ) để bản đồ tự phóng tới ga đó, đối chiếu <b>Lưu lượng 15 phút</b> so với <b>Trung bình lịch sử &plusmn; độ lệch chuẩn</b>. Bấm <b>Tạm dừng / Tiếp tục luồng</b> để minh họa luồng cập nhật mỗi 2,5 giây.",
+          "<b>Bước 4 — Biểu đồ Sóng hướng ròng 24h (Batch MLlib K-Means):</b> Bấm thử 1 ga văn phòng (Grand Central) rồi 1 ga khu dân cư (Flushing - Main St) trên bản đồ — đường nét đứt màu vàng hiện lên ngay, chứng minh 2 cụm ngược pha tự nhiên mà <b>không dùng tọa độ hay tên quận</b>.",
+          "<b>Bước 5 — Biểu đồ Wait Assessment & 2 Bảng đáy (Giá trị nghiệp vụ):</b> Chỉ vào <b>Tuyến 6</b> (đông nhất nhưng Wait Assessment tụt ~67%) và chỉ ra phát hiện đắt giá ở bảng Cung–Cầu: <b>Flushing - Main St đứng #3 toàn NYC (183,6 khách/tàu)</b> dù chỉ có 1 tuyến 7 — điểm nghẽn không thể thấy nếu chỉ nhìn tổng lưu lượng."
+        ]
+      }}
+    }};
 
-    // Initialize Leaflet Map centered on NYC
+    function t(key) {{ return I18N[LANG][key]; }}
+
+    // Dynamic counts from DATA.stations
+    const archCounts = {{}};
+    DATA.stations.forEach(s => {{ archCounts[s.archetype] = (archCounts[s.archetype] || 0) + 1; }});
+
+    // Initialize Leaflet Map with ZERO-API-KEY Esri World Dark Gray + OpenStreetMap fallback switcher
     const map = L.map('map').setView([40.738, -73.955], 11);
-    L.tileLayer('https://{{s}}.basemaps.cartocdn.com/dark_all/{{z}}/{{x}}/{{y}}{{r}}.png', {{
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      subdomains: 'abcd',
-      maxZoom: 19
-    }}).addTo(map);
+
+    const esriDarkBase = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{{z}}/{{y}}/{{x}}',
+      {{ attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, OpenStreetMap', maxZoom: 16 }}
+    );
+    const esriDarkLabels = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{{z}}/{{y}}/{{x}}',
+      {{ attribution: '', maxZoom: 16, pane: 'overlayPane', opacity: 0.85 }}
+    );
+    const esriDarkGroup = L.layerGroup([esriDarkBase, esriDarkLabels]).addTo(map);
+
+    const osmDark = L.tileLayer(
+      'https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png',
+      {{ attribution: '&copy; OpenStreetMap contributors', maxZoom: 19, className: 'osm-dark-tiles' }}
+    );
+    const osmLight = L.tileLayer(
+      'https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png',
+      {{ attribution: '&copy; OpenStreetMap contributors', maxZoom: 19 }}
+    );
+
+    L.control.layers({{
+      'Dark Gray GIS (Esri - Free)': esriDarkGroup,
+      'OpenStreetMap (Dark)': osmDark,
+      'OpenStreetMap (Light)': osmLight
+    }}, null, {{ position: 'topright' }}).addTo(map);
 
     // Layer 1: Authentic MTA Subway Rail Polylines (GTFS shapes.txt + routes.txt)
     const railLayer = L.layerGroup().addTo(map);
@@ -444,9 +685,9 @@ def generate_html_dashboard(
       if (poly.coords && poly.coords.length >= 2) {{
         L.polyline(poly.coords, {{
           color: poly.color || '#38bdf8',
-          weight: 2.5,
-          opacity: 0.65
-        }}).bindTooltip(`<b>Line ${{poly.short_name}}</b>: ${{poly.long_name}}`).addTo(railLayer);
+          weight: 2.6,
+          opacity: 0.72
+        }}).bindTooltip(`<b>${{poly.short_name}}</b>: ${{poly.long_name}}`).addTo(railLayer);
       }}
     }});
 
@@ -456,14 +697,13 @@ def generate_html_dashboard(
       if (railsVisible) {{
         map.removeLayer(railLayer);
         railsVisible = false;
-        btn.textContent = '🚆 MTA Rail Lines: OFF';
         btn.classList.remove('active');
       }} else {{
         railLayer.addTo(map);
         railsVisible = true;
-        btn.textContent = '🚆 MTA Rail Lines: ON';
         btn.classList.add('active');
       }}
+      btn.textContent = railsVisible ? t('railOn') : t('railOff');
     }}
 
     // Layer 2: Station Markers
@@ -479,8 +719,8 @@ def generate_html_dashboard(
 
     function renderStations() {{
       markersLayer.clearLayers();
-      const bFilter = document.getElementById('boroughFilter').value;
-      const cFilter = document.getElementById('clusterFilter').value;
+      const bFilter = document.getElementById('boroughFilter').value || 'ALL';
+      const cFilter = document.getElementById('clusterFilter').value || 'ALL';
 
       DATA.stations.forEach(st => {{
         if (bFilter !== 'ALL' && st.borough !== bFilter) return;
@@ -497,18 +737,19 @@ def generate_html_dashboard(
           fillOpacity: 0.92
         }});
 
+        const archDisp = t('archNames')[st.archetype] || st.archetype;
         const supplyLine = st.trains_per_day > 0
-          ? `<br/>GTFS Supply: <b>${{st.trains_per_day}} trains/day</b> (Peak Headway: ${{st.peak_headway}}m)<br/>Demand/Supply Pressure: <b style="color:#d8b4fe">${{st.pax_per_train}} pax/train</b>`
+          ? `<br/>${{t('tipSupply')(st.trains_per_day, st.peak_headway)}}<br/>${{t('tipPressure')}}: <b style="color:#d8b4fe">${{st.pax_per_train}} ${{t('pptUnit')}}</b>`
           : '';
 
         marker.bindTooltip(
           `<b>${{st.stop_name}}</b> (ID: ${{st.station_id}} | Complex: ${{st.complex_id}})<br/>` +
-          `Borough: ${{st.borough}} | Routes: <b>${{st.routes}}</b><br/>` +
-          `Archetype: <b>${{st.archetype}}</b><br/>` +
-          `AM Entries: ${{st.am_entry_ratio}}% | PM Entries: ${{st.pm_entry_ratio}}% | Wknd Ratio: ${{st.weekend_ratio}}<br/>` +
-          `Weekday Daily Flow: <b>${{st.daily_flow.toLocaleString()}}</b> pax/day` +
+          `${{t('tipBorough')}}: ${{st.borough}} | ${{t('tipRoutes')}}: <b>${{st.routes}}</b><br/>` +
+          `${{t('tipArchetype')}}: <b>${{archDisp}}</b><br/>` +
+          `${{t('tipAmPm')(st.am_entry_ratio, st.pm_entry_ratio, st.weekend_ratio)}}<br/>` +
+          `${{t('tipDaily')}}: <b>${{st.daily_flow.toLocaleString()}}</b> ${{t('paxDayUnit')}}` +
           supplyLine +
-          `<br/>Real-Time Z-Score: <b style="color:${{col}}">Z = ${{st.z_score.toFixed(2)}} (${{st.status}})</b>`
+          `<br/>${{t('tipZ')}}: <b style="color:${{col}}">Z = ${{st.z_score.toFixed(2)}} (${{st.status}})</b>`
         );
 
         marker.on('click', () => inspectStationProfile(st));
@@ -520,11 +761,21 @@ def generate_html_dashboard(
     document.getElementById('boroughFilter').addEventListener('change', renderStations);
     document.getElementById('clusterFilter').addEventListener('change', renderStations);
 
+    // Deduplicate Emergency Dispatch Panel by station_id (show top 12 distinct stations)
     function renderAlertPanel() {{
       const container = document.getElementById('alertList');
       container.innerHTML = '';
-      const alerts = (DATA.top_5_emergency || []).concat(DATA.critical_alerts || []).slice(0, 12);
-      alerts.forEach((al, idx) => {{
+      const merged = (DATA.top_5_emergency || []).concat(DATA.critical_alerts || []);
+      const seen = new Set();
+      const distinctAlerts = [];
+      merged.forEach(al => {{
+        const sid = String(al.station_id);
+        if (!seen.has(sid)) {{
+          seen.add(sid);
+          distinctAlerts.push(al);
+        }}
+      }});
+      distinctAlerts.slice(0, 12).forEach((al, idx) => {{
         const div = document.createElement('div');
         div.className = 'alert-item';
         div.innerHTML = `
@@ -533,13 +784,15 @@ def generate_html_dashboard(
             <span class="z-pill">Z = +${{Number(al.z_score).toFixed(2)}}</span>
           </div>
           <div class="alert-meta">
-            Routes: <b>${{al.daytime_routes}}</b> | Window: ${{al.window_end}}<br/>
-            15m Flow: <b>${{al.flow_rate_15m}} pax</b> vs Baseline Mean: ${{al.baseline_mean_15m}} &plusmn; ${{al.baseline_std_15m}}
+            ${{t('alertRoutes')}}: <b>${{al.daytime_routes}}</b> | ${{t('alertWindow')}}: ${{al.window_end}}<br/>
+            ${{t('alertFlow')}}: <b>${{al.flow_rate_15m}} ${{t('paxUnit')}}</b> ${{t('alertVsBase')}}: ${{al.baseline_mean_15m}} &plusmn; ${{al.baseline_std_15m}}
           </div>
         `;
         div.onclick = () => {{
           map.setView([al.latitude, al.longitude], 14);
           if (stationMarkers[al.station_id]) stationMarkers[al.station_id].openTooltip();
+          const stObj = DATA.stations.find(s => String(s.station_id) === String(al.station_id));
+          if (stObj) inspectStationProfile(stObj);
         }};
         container.appendChild(div);
       }});
@@ -563,7 +816,7 @@ def generate_html_dashboard(
         labels: hoursLabels,
         datasets: [
           {{
-            label: 'CBD Financial & Office Hub (AM Exits / PM Entries)',
+            label: '',
             data: computeArchetypeWave('CBD Financial & Office Hub'),
             borderColor: '#ef4444',
             backgroundColor: 'rgba(239,68,68,0.1)',
@@ -571,7 +824,7 @@ def generate_html_dashboard(
             tension: 0.3
           }},
           {{
-            label: 'All-Day Commercial & Tourist Hub (Balanced)',
+            label: '',
             data: computeArchetypeWave('All-Day Commercial & Tourist Hub'),
             borderColor: '#38bdf8',
             backgroundColor: 'rgba(56,189,248,0.1)',
@@ -579,7 +832,7 @@ def generate_html_dashboard(
             tension: 0.3
           }},
           {{
-            label: 'Residential Commuter Satellite (AM Entries / PM Exits)',
+            label: '',
             data: computeArchetypeWave('Residential Commuter Satellite'),
             borderColor: '#10b981',
             backgroundColor: 'rgba(16,185,129,0.1)',
@@ -595,7 +848,7 @@ def generate_html_dashboard(
         scales: {{
           x: {{ ticks: {{ color: '#94a3b8' }}, grid: {{ color: '#1e293b' }} }},
           y: {{
-            title: {{ display: true, text: 'Net Flow: (Entries - Exits) % Daily Flow', color: '#94a3b8' }},
+            title: {{ display: true, text: '', color: '#94a3b8' }},
             ticks: {{ color: '#94a3b8' }},
             grid: {{ color: ctx => ctx.tick.value === 0 ? '#64748b' : '#1e293b' }}
           }}
@@ -604,12 +857,14 @@ def generate_html_dashboard(
     }});
 
     function inspectStationProfile(st) {{
+      selectedStation = st;
+      const archDisp = t('archNames')[st.archetype] || st.archetype;
       document.getElementById('selectedStationLabel').textContent =
-        `Selected: ${{st.stop_name}} (${{st.archetype}} | ${{st.pax_per_train}} pax/train)`;
+        t('selectedFmt')(st.stop_name, archDisp, st.pax_per_train);
       const wavePct = st.net_wave_24h.map(v => +(v * 100).toFixed(3));
       if (kmeansChart.data.datasets.length > 3) kmeansChart.data.datasets.pop();
       kmeansChart.data.datasets.push({{
-        label: `Selected: ${{st.stop_name}}`,
+        label: `${{t('kmeansSelected')}}: ${{st.stop_name}}`,
         data: wavePct,
         borderColor: '#facc15',
         borderDash: [5, 3],
@@ -622,23 +877,23 @@ def generate_html_dashboard(
     // Chart 2: Subway Line Volume vs Wait Assessment (%)
     const corrCtx = document.getElementById('corrChart').getContext('2d');
     const linesSorted = (DATA.line_summaries || []).slice().sort((a, b) => b.avg_monthly_passenger_flow - a.avg_monthly_passenger_flow);
-    new Chart(corrCtx, {{
+    const corrChart = new Chart(corrCtx, {{
       type: 'bar',
       data: {{
-        labels: linesSorted.map(d => 'Line ' + d.line),
+        labels: [],
         datasets: [
           {{
             type: 'bar',
-            label: 'Avg Monthly Volume (Millions)',
+            label: '',
             data: linesSorted.map(d => +(d.avg_monthly_passenger_flow / 1e6).toFixed(2)),
-            backgroundColor: 'rgba(56, 189, 248, 0.7)',
+            backgroundColor: 'rgba(56, 189, 248, 0.72)',
             borderColor: '#38bdf8',
             borderWidth: 1,
             yAxisID: 'y'
           }},
           {{
             type: 'line',
-            label: 'Subway Wait Assessment (%)',
+            label: '',
             data: linesSorted.map(d => d.avg_wait_assessment_pct),
             borderColor: '#ef4444',
             backgroundColor: '#ef4444',
@@ -655,52 +910,191 @@ def generate_html_dashboard(
           x: {{ ticks: {{ color: '#94a3b8' }}, grid: {{ color: '#1e293b' }} }},
           y: {{
             type: 'linear', position: 'left',
-            title: {{ display: true, text: 'Monthly Passengers (M)', color: '#38bdf8' }},
+            title: {{ display: true, text: '', color: '#38bdf8' }},
             ticks: {{ color: '#38bdf8' }}, grid: {{ color: '#1e293b' }}
           }},
           y1: {{
             type: 'linear', position: 'right',
-            title: {{ display: true, text: 'Wait Assessment (%)', color: '#ef4444' }},
+            title: {{ display: true, text: '', color: '#ef4444' }},
             ticks: {{ color: '#ef4444' }}, grid: {{ drawOnChartArea: false }}
           }}
         }}
       }}
     }});
 
-    // Render GTFS Demand-to-Supply Congestion Pressure Table
-    const pBody = document.getElementById('pressureTableBody');
-    (DATA.top_pressure_stations || []).forEach((r, i) => {{
-      const tr = document.createElement('tr');
-      tr.style.cursor = 'pointer';
-      tr.onclick = () => {{ map.setView([r.latitude, r.longitude], 14); if (stationMarkers[r.station_id]) stationMarkers[r.station_id].openTooltip(); }};
-      tr.innerHTML = `
-        <td><b>#${{i + 1}}</b></td>
-        <td><b>${{r.stop_name}}</b> <span class="pill">${{r.daytime_routes}}</span></td>
-        <td>${{r.weekday_trains_per_day.toLocaleString()}}</td>
-        <td>${{r.scheduled_peak_headway_min}} min</td>
-        <td><span class="pill purple">${{r.passengers_per_scheduled_train}} pax/train</span></td>
-      `;
-      pBody.appendChild(tr);
-    }});
+    function renderTables() {{
+      document.getElementById('pressureHeaderRow').innerHTML = t('pressureHeaders').map(h => `<th>${{h}}</th>`).join('');
+      const pBody = document.getElementById('pressureTableBody');
+      pBody.innerHTML = '';
+      (DATA.top_pressure_stations || []).forEach((r, i) => {{
+        const tr = document.createElement('tr');
+        tr.style.cursor = 'pointer';
+        tr.onclick = () => {{ map.setView([r.latitude, r.longitude], 14); if (stationMarkers[r.station_id]) stationMarkers[r.station_id].openTooltip(); }};
+        tr.innerHTML = `
+          <td><b>#${{i + 1}}</b></td>
+          <td><b>${{r.stop_name}}</b> <span class="pill">${{r.daytime_routes}}</span></td>
+          <td>${{r.weekday_trains_per_day.toLocaleString()}}</td>
+          <td>${{r.scheduled_peak_headway_min}} ${{t('minUnit')}}</td>
+          <td><span class="pill purple">${{r.passengers_per_scheduled_train}} ${{t('pptUnit')}}</span></td>
+        `;
+        pBody.appendChild(tr);
+      }});
 
-    // Render Complex-ID Top 10 Table
-    const cBody = document.getElementById('complexTableBody');
-    (DATA.top_complexes || []).forEach((r, i) => {{
-      const tr = document.createElement('tr');
-      tr.style.cursor = 'pointer';
-      tr.onclick = () => map.setView([r.latitude, r.longitude], 14);
-      tr.innerHTML = `
-        <td><b>#${{i + 1}}</b></td>
-        <td><b>${{r.complex_name}}</b> (ID: ${{r.complex_id}})</td>
-        <td>${{r.station_count_in_complex}}</td>
-        <td><span class="pill">${{r.daytime_routes}}</span></td>
-        <td><b>${{Math.round(r.avg_daily_flow).toLocaleString()}}</b> pax/day</td>
-      `;
-      cBody.appendChild(tr);
-    }});
+      document.getElementById('complexHeaderRow').innerHTML = t('complexHeaders').map(h => `<th>${{h}}</th>`).join('');
+      const cBody = document.getElementById('complexTableBody');
+      cBody.innerHTML = '';
+      (DATA.top_complexes || []).forEach((r, i) => {{
+        const tr = document.createElement('tr');
+        tr.style.cursor = 'pointer';
+        tr.onclick = () => map.setView([r.latitude, r.longitude], 14);
+        tr.innerHTML = `
+          <td><b>#${{i + 1}}</b></td>
+          <td><b>${{r.complex_name}}</b> (ID: ${{r.complex_id}})</td>
+          <td>${{r.station_count_in_complex}}</td>
+          <td><span class="pill">${{r.daytime_routes}}</span></td>
+          <td><b>${{Math.round(r.avg_daily_flow).toLocaleString()}}</b> ${{t('paxDayUnit')}}</td>
+        `;
+        cBody.appendChild(tr);
+      }});
+    }}
 
-    // Live Stream Tick Simulator
+    function populateSelects() {{
+      const bSel = document.getElementById('boroughFilter');
+      const prevB = bSel.value || 'ALL';
+      bSel.innerHTML = `
+        <option value="ALL">${{t('allBoroughs')(DATA.stations.length)}}</option>
+        <option value="M">Manhattan (M)</option>
+        <option value="Bk">Brooklyn (Bk)</option>
+        <option value="Q">Queens (Q)</option>
+        <option value="Bx">Bronx (Bx)</option>
+        <option value="SI">Staten Island (SI)</option>
+      `;
+      bSel.value = prevB;
+
+      const cSel = document.getElementById('clusterFilter');
+      const prevC = cSel.value || 'ALL';
+      const an = t('archNames');
+      cSel.innerHTML = `
+        <option value="ALL">${{t('allClusters')}}</option>
+        <option value="CBD Financial & Office Hub">${{an['CBD Financial & Office Hub']}} (${{archCounts['CBD Financial & Office Hub'] || 0}})</option>
+        <option value="All-Day Commercial & Tourist Hub">${{an['All-Day Commercial & Tourist Hub']}} (${{archCounts['All-Day Commercial & Tourist Hub'] || 0}})</option>
+        <option value="Residential Commuter Satellite">${{an['Residential Commuter Satellite']}} (${{archCounts['Residential Commuter Satellite'] || 0}})</option>
+      `;
+      cSel.value = prevC;
+    }}
+
     let simTimer = null;
+    function applyLanguage() {{
+      document.documentElement.lang = LANG;
+      document.title = t('pageTitle');
+      document.getElementById('hdrTitle').textContent = t('hdrTitle');
+      document.getElementById('hdrSubtitle').textContent = t('hdrSubtitle');
+      document.getElementById('liveBadgeText').textContent = t('liveBadge');
+      document.getElementById('railBtn').textContent = railsVisible ? t('railOn') : t('railOff');
+      document.getElementById('simBtn').textContent = simTimer ? t('pauseStream') : t('resumeStream');
+      document.getElementById('guideBtn').textContent = t('guideBtn');
+      document.getElementById('langBtn').textContent = t('langBtn');
+
+      populateSelects();
+
+      // KPIs
+      document.getElementById('kpiLbl1').textContent = t('kpiLbl1');
+      if (DATA.reconciliation_summary && DATA.reconciliation_summary.avg_turnstile_coverage_pct) {{
+        document.getElementById('kpiReconcil').textContent = DATA.reconciliation_summary.avg_turnstile_coverage_pct.toFixed(2) + '%';
+        document.getElementById('kpiCleanedSub').textContent = t('kpiCleanedSub')(
+          DATA.clean_summary.valid_interval_rows.toLocaleString(),
+          DATA.reconciliation_summary.mean_absolute_percentage_error_pct
+        );
+      }}
+      document.getElementById('kpiLblHdfs').textContent = t('kpiLblHdfs');
+      document.getElementById('kpiHdfsVal').textContent = t('kpiHdfsVal');
+      document.getElementById('kpiHdfsSub').textContent = t('kpiHdfsSub');
+
+      document.getElementById('kpiLbl2').textContent = t('kpiLbl2');
+      if (DATA.gtfs_summary && DATA.gtfs_summary.avg_peak_headway_minutes) {{
+        document.getElementById('kpiHeadway').textContent =
+          DATA.gtfs_summary.avg_peak_headway_minutes.toFixed(2) + ' ' + t('kpiHeadwayUnit');
+        document.getElementById('kpiGtfsSub').textContent = t('kpiGtfsSub')(
+          DATA.gtfs_summary.gtfs_stop_times_parsed.toLocaleString(),
+          DATA.gtfs_summary.avg_passengers_per_scheduled_train
+        );
+      }}
+      document.getElementById('kpiLbl3').textContent = t('kpiLbl3');
+      document.getElementById('kpiSilhouette').textContent = Number(DATA.silhouette_score).toFixed(4);
+      document.getElementById('kpiKmeansSub').textContent = t('kpiKmeansSub')(DATA.stations.length);
+
+      document.getElementById('kpiLbl4').textContent = t('kpiLbl4');
+      if (DATA.zscore_real_eval && DATA.zscore_real_eval.f1_score) {{
+        document.getElementById('kpiF1').textContent = (DATA.zscore_real_eval.f1_score * 100).toFixed(2) + '%';
+        document.getElementById('kpiLatency').textContent = t('kpiLatency')(
+          (DATA.zscore_real_eval.precision * 100).toFixed(1),
+          (DATA.zscore_real_eval.recall * 100).toFixed(1),
+          DATA.streaming_metrics.end_to_end_latency_seconds
+        );
+      }}
+      document.getElementById('kpiLbl5').textContent = t('kpiLbl5');
+      document.getElementById('kpiCorrSub').textContent = t('kpiCorrSub');
+
+      // Map & Legend & Alerts
+      document.getElementById('mapTitle').textContent = t('mapTitle');
+      if (selectedStation) {{
+        const archDisp = t('archNames')[selectedStation.archetype] || selectedStation.archetype;
+        document.getElementById('selectedStationLabel').textContent =
+          t('selectedFmt')(selectedStation.stop_name, archDisp, selectedStation.pax_per_train);
+      }} else {{
+        document.getElementById('selectedStationLabel').textContent = t('defaultSelected');
+      }}
+      document.getElementById('legendBar').innerHTML = `
+        <div class="legend-item"><span class="dot" style="background:#ef4444;box-shadow:0 0 8px #ef4444;"></span> ${{t('legendCritical')}}</div>
+        <div class="legend-item"><span class="dot" style="background:#f97316;"></span> ${{t('legendHigh')}}</div>
+        <div class="legend-item"><span class="dot" style="background:#facc15;"></span> ${{t('legendModerate')}}</div>
+        <div class="legend-item"><span class="dot" style="background:#10b981;"></span> ${{t('legendNormal')}}</div>
+        <div class="legend-item"><span style="display:inline-block;width:18px;height:3px;background:#EE352E;"></span> ${{t('legendRail')}}</div>
+      `;
+      document.getElementById('alertPanelTitle').textContent = t('alertPanelTitle');
+      document.getElementById('alertPanelHint').textContent = t('alertPanelHint');
+
+      // Charts
+      document.getElementById('kmeansTitle').textContent = t('kmeansTitle');
+      const acl = t('archChartLabels');
+      kmeansChart.data.datasets[0].label = acl['CBD Financial & Office Hub'];
+      kmeansChart.data.datasets[1].label = acl['All-Day Commercial & Tourist Hub'];
+      kmeansChart.data.datasets[2].label = acl['Residential Commuter Satellite'];
+      if (kmeansChart.data.datasets.length > 3 && selectedStation) {{
+        kmeansChart.data.datasets[3].label = `${{t('kmeansSelected')}}: ${{selectedStation.stop_name}}`;
+      }}
+      kmeansChart.options.scales.y.title.text = t('kmeansYAxis');
+      kmeansChart.update();
+
+      document.getElementById('corrTitle').textContent = t('corrTitle');
+      corrChart.data.labels = linesSorted.map(d => t('linePrefix') + d.line);
+      corrChart.data.datasets[0].label = t('corrVolLabel');
+      corrChart.data.datasets[1].label = t('corrWaLabel');
+      corrChart.options.scales.y.title.text = t('corrYLeft');
+      corrChart.options.scales.y1.title.text = t('corrYRight');
+      corrChart.update();
+
+      // Tables & Guide
+      document.getElementById('pressureTitle').textContent = t('pressureTitle');
+      document.getElementById('complexTitle').textContent = t('complexTitle');
+      renderTables();
+      renderStations();
+      renderAlertPanel();
+
+      document.getElementById('guideHeading').textContent = t('guideHeading');
+      document.getElementById('guideBody').innerHTML = t('guideSteps')
+        .map(s => `<div class="guide-step">${{s}}</div>`).join('');
+    }}
+
+    function toggleLang() {{
+      LANG = (LANG === 'vi') ? 'en' : 'vi';
+      applyLanguage();
+    }}
+
+    function toggleGuide(open) {{
+      document.getElementById('guideModal').classList.toggle('open', open);
+    }}
+
     function simulateStreamTick() {{
       DATA.stations.forEach(st => {{
         const delta = (Math.random() - 0.49) * 0.35;
@@ -717,18 +1111,16 @@ def generate_html_dashboard(
       if (simTimer) {{
         clearInterval(simTimer);
         simTimer = null;
-        btn.textContent = '▶ Resume Stream';
         btn.classList.remove('active');
       }} else {{
         simTimer = setInterval(simulateStreamTick, 2500);
-        btn.textContent = '⏸ Pause Stream';
         btn.classList.add('active');
       }}
+      btn.textContent = simTimer ? t('pauseStream') : t('resumeStream');
     }}
 
-    renderStations();
-    renderAlertPanel();
     simTimer = setInterval(simulateStreamTick, 2500);
+    applyLanguage();
   </script>
 </body>
 </html>
@@ -736,34 +1128,223 @@ def generate_html_dashboard(
     os.makedirs(os.path.dirname(os.path.abspath(output_html)), exist_ok=True)
     with open(output_html, "w", encoding="utf-8") as f:
         f.write(html_content)
-    print(f"[Presentation Layer] Generated upgraded interactive dashboard with MTA rail lines: {output_html}")
+    print(f"[Presentation Layer] Generated interactive dashboard (lang={init_lang}): {output_html}")
     return output_html
 
 
 def generate_kibana_saved_objects(output_ndjson: str = "docs/kibana_dashboard.ndjson") -> str:
-    """Export Kibana 7.17 Saved Objects NDJSON (index patterns, 4 visualizations & dashboard)."""
+    """Export schema-complete Kibana 7.17 Saved Objects NDJSON (index patterns, 4 panels & dashboard)."""
     panels = [
-        {"version": "7.17.0", "gridData": {"x": 0, "y": 0, "w": 28, "h": 18, "i": "1"}, "panelIndex": "1", "embeddableConfig": {}, "panelRefName": "panel_1"},
-        {"version": "7.17.0", "gridData": {"x": 28, "y": 0, "w": 20, "h": 18, "i": "2"}, "panelIndex": "2", "embeddableConfig": {}, "panelRefName": "panel_2"},
-        {"version": "7.17.0", "gridData": {"x": 0, "y": 18, "w": 24, "h": 14, "i": "3"}, "panelIndex": "3", "embeddableConfig": {}, "panelRefName": "panel_3"},
-        {"version": "7.17.0", "gridData": {"x": 24, "y": 18, "w": 24, "h": 14, "i": "4"}, "panelIndex": "4", "embeddableConfig": {}, "panelRefName": "panel_4"},
+        {"version": "7.17.0", "type": "map", "gridData": {"x": 0, "y": 0, "w": 28, "h": 18, "i": "1"}, "panelIndex": "1", "embeddableConfig": {}, "panelRefName": "panel_1"},
+        {"version": "7.17.0", "type": "visualization", "gridData": {"x": 28, "y": 0, "w": 20, "h": 18, "i": "2"}, "panelIndex": "2", "embeddableConfig": {}, "panelRefName": "panel_2"},
+        {"version": "7.17.0", "type": "visualization", "gridData": {"x": 0, "y": 18, "w": 24, "h": 14, "i": "3"}, "panelIndex": "3", "embeddableConfig": {}, "panelRefName": "panel_3"},
+        {"version": "7.17.0", "type": "visualization", "gridData": {"x": 24, "y": 18, "w": 24, "h": 14, "i": "4"}, "panelIndex": "4", "embeddableConfig": {}, "panelRefName": "panel_4"},
     ]
+
+    table_vis_state = {
+        "title": "Top 5 Emergency Overcrowded Stations (Z-Score > 3.0)",
+        "type": "table",
+        "params": {
+            "perPage": 5,
+            "showPartialRows": False,
+            "showMetricsAtAllLevels": False,
+            "showTotal": False,
+            "totalFunc": "sum",
+            "percentageCol": "",
+        },
+        "aggs": [
+            {"id": "1", "enabled": True, "type": "max", "schema": "metric", "params": {"field": "z_score", "customLabel": "Max Z-Score"}},
+            {"id": "2", "enabled": True, "type": "max", "schema": "metric", "params": {"field": "flow_rate_15m", "customLabel": "Flow Rate (15m)"}},
+            {
+                "id": "3",
+                "enabled": True,
+                "type": "terms",
+                "schema": "bucket",
+                "params": {
+                    "field": "stop_name.keyword",
+                    "size": 5,
+                    "order": "desc",
+                    "orderBy": "1",
+                    "otherBucket": False,
+                    "missingBucket": False,
+                    "customLabel": "Station",
+                },
+            },
+        ],
+    }
+
+    pie_vis_state = {
+        "title": "Pure Behavioral K-Means Station Archetype Distribution",
+        "type": "pie",
+        "params": {
+            "type": "pie",
+            "addTooltip": True,
+            "addLegend": True,
+            "legendPosition": "right",
+            "isDonut": True,
+            "labels": {"show": False, "values": True, "last_level": True, "truncate": 100},
+        },
+        "aggs": [
+            {"id": "1", "enabled": True, "type": "count", "schema": "metric", "params": {"customLabel": "Stations"}},
+            {
+                "id": "2",
+                "enabled": True,
+                "type": "terms",
+                "schema": "segment",
+                "params": {
+                    "field": "archetype",
+                    "size": 5,
+                    "order": "desc",
+                    "orderBy": "1",
+                    "otherBucket": False,
+                    "missingBucket": False,
+                    "customLabel": "Archetype",
+                },
+            },
+        ],
+    }
+
+    line_vis_state = {
+        "title": "15-Minute Sliding Window Passenger Flow vs Baseline Threshold",
+        "type": "line",
+        "params": {
+            "type": "line",
+            "grid": {"categoryLines": False},
+            "categoryAxes": [{"id": "CategoryAxis-1", "type": "category", "position": "bottom", "show": True, "scale": {"type": "linear"}, "labels": {"show": True, "filter": True, "truncate": 100}, "title": {}}],
+            "valueAxes": [{"id": "ValueAxis-1", "name": "LeftAxis-1", "type": "value", "position": "left", "show": True, "scale": {"type": "linear", "mode": "normal"}, "labels": {"show": True}, "title": {"text": "Flow Rate (15m)"}}],
+            "seriesParams": [{"show": True, "type": "line", "mode": "normal", "data": {"label": "Avg 15m Flow", "id": "1"}, "valueAxis": "ValueAxis-1", "drawLinesBetweenPoints": True, "lineWidth": 2, "showCircles": True}],
+            "addTooltip": True,
+            "addLegend": True,
+            "legendPosition": "right",
+            "times": [],
+            "addTimeMarker": False,
+        },
+        "aggs": [
+            {"id": "1", "enabled": True, "type": "avg", "schema": "metric", "params": {"field": "flow_rate_15m", "customLabel": "Avg 15m Flow"}},
+            {"id": "2", "enabled": True, "type": "avg", "schema": "metric", "params": {"field": "baseline_mean_15m", "customLabel": "Baseline Mean (15m)"}},
+            {"id": "3", "enabled": True, "type": "date_histogram", "schema": "segment", "params": {"field": "window_end", "interval": "auto", "min_doc_count": 1}},
+        ],
+    }
+
+    def _search_source(ref_name: str) -> str:
+        return json.dumps({
+            "query": {"query": "", "language": "kuery"},
+            "filter": [],
+            "indexRefName": ref_name,
+        })
+
     objects = [
-        {"id": "mta-station-clusters-pattern", "type": "index-pattern", "attributes": {"title": "mta-station-clusters*", "timeFieldName": ""}},
-        {"id": "mta-realtime-flow-pattern", "type": "index-pattern", "attributes": {"title": "mta-realtime-flow*", "timeFieldName": "window_end"}},
-        {"id": "mta-congestion-alerts-pattern", "type": "index-pattern", "attributes": {"title": "mta-congestion-alerts*", "timeFieldName": "window_end"}},
+        {
+            "id": "mta-station-clusters-pattern",
+            "type": "index-pattern",
+            "attributes": {"title": "mta-station-clusters*", "fields": "[]"},
+            "references": [],
+            "migrationVersion": {"index-pattern": "7.11.0"},
+        },
+        {
+            "id": "mta-realtime-flow-pattern",
+            "type": "index-pattern",
+            "attributes": {"title": "mta-realtime-flow*", "timeFieldName": "window_end", "fields": "[]"},
+            "references": [],
+            "migrationVersion": {"index-pattern": "7.11.0"},
+        },
+        {
+            "id": "mta-congestion-alerts-pattern",
+            "type": "index-pattern",
+            "attributes": {"title": "mta-congestion-alerts*", "timeFieldName": "window_end", "fields": "[]"},
+            "references": [],
+            "migrationVersion": {"index-pattern": "7.11.0"},
+        },
         {
             "id": "mta-live-geo-heatmap",
             "type": "map",
             "attributes": {
                 "title": "NYC Subway Real-Time Geo-Point Congestion Heatmap",
                 "description": "Live station crowding status (Green=Normal, Yellow=Moderate, Red=Critical Z>3.0)",
-                "layerListJSON": json.dumps([{"id": "mta-geo-layer", "type": "elasticsearch_documents", "sourceDescriptor": {"indexPatternId": "mta-realtime-flow-pattern", "geoField": "location"}}]),
+                "mapStateJSON": json.dumps({"zoom": 11, "center": {"lon": -73.96, "lat": 40.73}, "timeFilters": {"from": "now-24h", "to": "now"}, "refreshConfig": {"isPaused": False, "interval": 10000}, "query": {"query": "", "language": "kuery"}, "filters": [], "settings": {"autoFitToDataBounds": False, "maxZoom": 24, "minZoom": 0, "showSpatialFilters": True, "spatialFiltersAlpa": 0.3, "spatialFiltersFillColor": "#DA8B45", "spatialFiltersLineColor": "#DA8B45"}}),
+                "uiStateJSON": json.dumps({"isLayerTOCOpen": True, "openTOCDetails": []}),
+                "layerListJSON": json.dumps([
+                    {
+                        "id": "mta-geo-layer",
+                        "label": "NYC Subway Real-Time Flow",
+                        "type": "VECTOR",
+                        "visible": True,
+                        "minZoom": 0,
+                        "maxZoom": 24,
+                        "alpha": 0.85,
+                        "sourceDescriptor": {
+                            "type": "ES_SEARCH",
+                            "indexPatternRefName": "layer_0_source_index_pattern",
+                            "geoField": "location",
+                            "scalingType": "LIMIT",
+                            "documentLimit": 10000,
+                            "tooltipProperties": ["stop_name", "z_score", "flow_rate_15m", "alert_status"],
+                            "applyGlobalQuery": True,
+                        },
+                        "style": {
+                            "type": "VECTOR",
+                            "properties": {
+                                "icon": {"type": "STATIC", "options": {"value": "circle"}},
+                                "fillColor": {"type": "STATIC", "options": {"color": "#ef4444"}},
+                                "lineColor": {"type": "STATIC", "options": {"color": "#ffffff"}},
+                                "lineWidth": {"type": "STATIC", "options": {"size": 1}},
+                                "iconSize": {"type": "STATIC", "options": {"size": 7}},
+                                "symbolizeAs": {"options": {"value": "circle"}},
+                            },
+                        },
+                    }
+                ]),
             },
+            "references": [
+                {"name": "layer_0_source_index_pattern", "type": "index-pattern", "id": "mta-realtime-flow-pattern"}
+            ],
+            "migrationVersion": {"map": "7.17.0"},
         },
-        {"id": "mta-top5-emergency-table", "type": "visualization", "attributes": {"title": "Top 5 Emergency Overcrowded Stations (Z-Score > 3.0)", "visState": json.dumps({"title": "Top 5 Emergency Stations", "type": "table"})}},
-        {"id": "mta-kmeans-archetype-pie", "type": "visualization", "attributes": {"title": "Pure Behavioral K-Means Station Archetype Distribution", "visState": json.dumps({"title": "K-Means Archetypes (K=3)", "type": "pie"})}},
-        {"id": "mta-flow-timeline", "type": "visualization", "attributes": {"title": "15-Minute Sliding Window Passenger Flow vs Baseline Threshold", "visState": json.dumps({"title": "15m Sliding Window Flow", "type": "line"})}},
+        {
+            "id": "mta-top5-emergency-table",
+            "type": "visualization",
+            "attributes": {
+                "title": "Top 5 Emergency Overcrowded Stations (Z-Score > 3.0)",
+                "visState": json.dumps(table_vis_state),
+                "uiStateJSON": "{}",
+                "description": "Highest Z-Score stations from mta-congestion-alerts",
+                "kibanaSavedObjectMeta": {"searchSourceJSON": _search_source("kibanaSavedObjectMeta.searchSourceJSON.index")},
+            },
+            "references": [
+                {"name": "kibanaSavedObjectMeta.searchSourceJSON.index", "type": "index-pattern", "id": "mta-congestion-alerts-pattern"}
+            ],
+            "migrationVersion": {"visualization": "7.14.0"},
+        },
+        {
+            "id": "mta-kmeans-archetype-pie",
+            "type": "visualization",
+            "attributes": {
+                "title": "Pure Behavioral K-Means Station Archetype Distribution",
+                "visState": json.dumps(pie_vis_state),
+                "uiStateJSON": "{}",
+                "description": "Station count by Pure Behavioral K-Means archetype (K=3)",
+                "kibanaSavedObjectMeta": {"searchSourceJSON": _search_source("kibanaSavedObjectMeta.searchSourceJSON.index")},
+            },
+            "references": [
+                {"name": "kibanaSavedObjectMeta.searchSourceJSON.index", "type": "index-pattern", "id": "mta-station-clusters-pattern"}
+            ],
+            "migrationVersion": {"visualization": "7.14.0"},
+        },
+        {
+            "id": "mta-flow-timeline",
+            "type": "visualization",
+            "attributes": {
+                "title": "15-Minute Sliding Window Passenger Flow vs Baseline Threshold",
+                "visState": json.dumps(line_vis_state),
+                "uiStateJSON": "{}",
+                "description": "Real-time 15m passenger flow rate vs historical baseline mean",
+                "kibanaSavedObjectMeta": {"searchSourceJSON": _search_source("kibanaSavedObjectMeta.searchSourceJSON.index")},
+            },
+            "references": [
+                {"name": "kibanaSavedObjectMeta.searchSourceJSON.index", "type": "index-pattern", "id": "mta-realtime-flow-pattern"}
+            ],
+            "migrationVersion": {"visualization": "7.14.0"},
+        },
         {
             "id": "mta-nyc-subway-live-dashboard",
             "type": "dashboard",
@@ -771,10 +1352,12 @@ def generate_kibana_saved_objects(output_ndjson: str = "docs/kibana_dashboard.nd
                 "title": "NYC Transit Real-Time Passenger Flow & Overcrowding Heatmap",
                 "description": "Lambda Architecture Live Geo Heatmap, K-Means Station Archetypes & Z-Score Emergency Alerts",
                 "panelsJSON": json.dumps(panels),
-                "optionsJSON": '{"useMargins":true,"hidePanelTitles":false}',
+                "optionsJSON": '{"useMargins":true,"syncColors":false,"hidePanelTitles":false}',
+                "version": 1,
                 "timeRestore": True,
                 "timeTo": "now",
                 "timeFrom": "now-24h",
+                "kibanaSavedObjectMeta": {"searchSourceJSON": json.dumps({"query": {"query": "", "language": "kuery"}, "filter": []})},
             },
             "references": [
                 {"name": "panel_1", "type": "map", "id": "mta-live-geo-heatmap"},
@@ -782,6 +1365,7 @@ def generate_kibana_saved_objects(output_ndjson: str = "docs/kibana_dashboard.nd
                 {"name": "panel_3", "type": "visualization", "id": "mta-kmeans-archetype-pie"},
                 {"name": "panel_4", "type": "visualization", "id": "mta-flow-timeline"},
             ],
+            "migrationVersion": {"dashboard": "7.17.0"},
         },
     ]
     os.makedirs(os.path.dirname(os.path.abspath(output_ndjson)), exist_ok=True)
@@ -841,14 +1425,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="NYC Transit Interactive Live Web Dashboard")
     parser.add_argument("--processed-dir", default="data/processed")
     parser.add_argument("--output-html", default="docs/live_dashboard.html")
+    parser.add_argument("--output-html-vi", default="docs/live_dashboard_vi.html")
     parser.add_argument("--serve", action="store_true")
     parser.add_argument("--port", type=int, default=8050)
     args = parser.parse_args()
 
-    generate_html_dashboard(args.processed_dir, args.output_html)
+    generate_html_dashboard(args.processed_dir, args.output_html, default_lang="en")
+    generate_html_dashboard(args.processed_dir, args.output_html_vi, default_lang="vi")
     generate_kibana_saved_objects()
     if args.serve:
-        run_fastapi_server(args.processed_dir, args.output_html, port=args.port)
+        run_fastapi_server(args.processed_dir, args.output_html_vi, port=args.port)
 
 
 if __name__ == "__main__":
