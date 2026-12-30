@@ -1,0 +1,4 @@
+tables ready after 7.4s
+10 rows, query time 5.8s
+Total time: 17 s
+Free host RAM after demo: 0.9 GB

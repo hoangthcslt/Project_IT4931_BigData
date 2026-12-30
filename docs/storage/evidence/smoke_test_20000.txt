@@ -1,0 +1,208 @@
+﻿Free RAM: 1.27 GB
+1. Topic, checkpoint and Elasticsearch indices
+Deleted /user/spark/data/processed/spark_checkpoint
+[Serving Layer - Index Init] {
+  "mta-station-clusters": "already_exists",
+  "mta-turnstile-baseline": "already_exists",
+  "mta-realtime-flow": "created (HTTP 200)",
+  "mta-congestion-alerts": "created (HTTP 200)"
+}
+   before: kafka end offset=15000, mta-realtime-flow=0, alerts=0
+2. Start the existing stream_processor.py (--engine spark)
+  [OK]   stream query registered its starting offsets (10s)
+3. Produce 20000 events with the existing producer at 500 msg/s
+[Event Simulator] Starting in mode='interpolate', target_rate=500 msg/s, topic='mta-turnstile-stream', broker='kafka:29092', dry_run=False
+[Event Simulator] Published 1,000 events | Throughput: 499.0 events/sec | Latest station: 59 St (2015-12-30 09:45:00)
+[Event Simulator] Published 2,000 events | Throughput: 499.0 events/sec | Latest station: 59 St (2015-12-27 19:05:00)
+[Event Simulator] Published 3,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2016-01-01 01:55:00)
+[Event Simulator] Published 4,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-29 09:00:00)
+[Event Simulator] Published 5,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-26 12:00:00)
+[Event Simulator] Published 6,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-30 07:25:00)
+[Event Simulator] Published 7,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-27 07:10:00)
+[Event Simulator] Published 8,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-30 23:55:00)
+[Event Simulator] Published 9,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-27 23:50:00)
+[Event Simulator] Published 10,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-31 19:50:00)
+[Event Simulator] Published 11,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-28 23:40:00)
+[Event Simulator] Published 12,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2016-01-01 20:50:00)
+[Event Simulator] Published 13,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-29 23:10:00)
+[Event Simulator] Published 14,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-27 01:50:00)
+[Event Simulator] Published 15,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-31 08:30:00)
+[Event Simulator] Published 16,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2015-12-28 18:35:00)
+[Event Simulator] Published 17,000 events | Throughput: 498.9 events/sec | Latest station: 59 St (2016-01-01 20:15:00)
+[Event Simulator] Published 18,000 events | Throughput: 498.9 events/sec | Latest station: 5 Av/59 St (2015-12-29 19:00:00)
+[Event Simulator] Published 19,000 events | Throughput: 498.9 events/sec | Latest station: 5 Av/59 St (2015-12-26 20:50:00)
+[Event Simulator] Published 20,000 events | Throughput: 498.9 events/sec | Latest station: 5 Av/59 St (2015-12-31 01:35:00)
+[Event Simulator Summary] {
+  "events_published": 20000,
+  "elapsed_seconds": 40.093,
+  "avg_throughput_msg_per_sec": 498.8,
+  "mode": "interpolate",
+  "topic": "mta-turnstile-stream"
+}
+   kafka end offset: 15000 -> 35000
+4. Wait for Spark to consume everything and finish writing
+  [OK]   all offsets consumed and document count stable (38s)
+5. Elasticsearch: mta-realtime-flow 0 -> 13475, mta-congestion-alerts 0 -> 0
+6. Late/dropped event analysis
+{
+  "kafka_events_in_run": 20000,
+  "spark_input_rows": 20000,
+  "micro_batches_with_data": 22,
+  "spark_metric_numRowsDroppedByWatermark": 96110,
+  "events_fully_dropped_late": 17625,
+  "events_partly_dropped_late": 19,
+  "station_windows_if_nothing_dropped": 19485,
+  "station_windows_expected_after_drops": 9300,
+  "station_windows_in_elasticsearch": 9300,
+  "expected_windows_missing_from_es": 0,
+  "es_windows_not_expected": 0,
+  "elasticsearch_documents": 13475,
+  "duplicate_documents": 4175,
+  "batches": [
+    {
+      "batch": 1,
+      "events": 150,
+      "late_row_watermark": "1970-01-01T00:00:00",
+      "events_fully_dropped": 0
+    },
+    {
+      "batch": 2,
+      "events": 1100,
+      "late_row_watermark": "1970-01-01T00:00:00",
+      "events_fully_dropped": 0
+    },
+    {
+      "batch": 3,
+      "events": 850,
+      "late_row_watermark": "2015-12-26T18:35:00",
+      "events_fully_dropped": 141
+    },
+    {
+      "batch": 4,
+      "events": 1150,
+      "late_row_watermark": "2015-12-31T10:10:00",
+      "events_fully_dropped": 772
+    },
+    {
+      "batch": 5,
+      "events": 650,
+      "late_row_watermark": "2016-01-01T22:50:00",
+      "events_fully_dropped": 650
+    },
+    {
+      "batch": 6,
+      "events": 850,
+      "late_row_watermark": "2016-01-01T22:50:00",
+      "events_fully_dropped": 850
+    },
+    {
+      "batch": 7,
+      "events": 1000,
+      "late_row_watermark": "2016-01-01T22:50:00",
+      "events_fully_dropped": 995
+    },
+    {
+      "batch": 8,
+      "events": 1200,
+      "late_row_watermark": "2016-01-01T22:50:00",
+      "events_fully_dropped": 1195
+    },
+    {
+      "batch": 9,
+      "events": 850,
+      "late_row_watermark": "2016-01-01T22:50:00",
+      "events_fully_dropped": 850
+    },
+    {
+      "batch": 10,
+      "events": 1300,
+      "late_row_watermark": "2016-01-01T22:50:00",
+      "events_fully_dropped": 1295
+    },
+    {
+      "batch": 11,
+      "events": 1150,
+      "late_row_watermark": "2016-01-01T22:50:00",
+      "events_fully_dropped": 1150
+    },
+    {
+      "batch": 12,
+      "events": 1100,
+      "late_row_watermark": "2016-01-01T22:50:00",
+      "events_fully_dropped": 1095
+    },
+    {
+      "batch": 13,
+      "events": 1150,
+      "late_row_watermark": "2016-01-01T22:50:00",
+      "events_fully_dropped": 1145
+    },
+    {
+      "batch": 14,
+      "events": 650,
+      "late_row_watermark": "2016-01-01T22:50:00",
+      "events_fully_dropped": 650
+    },
+    {
+      "batch": 15,
+      "events": 700,
+      "late_row_watermark": "2016-01-01T22:50:00",
+      "events_fully_dropped": 696
+    },
+    {
+      "batch": 16,
+      "events": 1150,
+      "late_row_watermark": "2016-01-01T22:50:00",
+      "events_fully_dropped": 1150
+    },
+    {
+      "batch": 17,
+      "events": 700,
+      "late_row_watermark": "2016-01-01T22:50:00",
+      "events_fully_dropped": 696
+    },
+    {
+      "batch": 18,
+      "events": 1150,
+      "late_row_watermark": "2016-01-01T22:50:00",
+      "events_fully_dropped": 1150
+    },
+    {
+      "batch": 19,
+      "events": 900,
+      "late_row_watermark": "2016-01-01T22:50:00",
+      "events_fully_dropped": 895
+    },
+    {
+      "batch": 20,
+      "events": 1000,
+      "late_row_watermark": "2016-01-01T22:50:00",
+      "events_fully_dropped": 1000
+    },
+    {
+      "batch": 21,
+      "events": 950,
+      "late_row_watermark": "2016-01-01T22:50:00",
+      "events_fully_dropped": 950
+    },
+    {
+      "batch": 22,
+      "events": 300,
+      "late_row_watermark": "2016-01-01T22:50:00",
+      "events_fully_dropped": 300
+    }
+  ]
+}
+7. Kibana
+   Kibana 7.17.0: green
+Free RAM: 1.55 GB
+Peak memory per container (sampled every few seconds, from docker stats):
+  mta-datanode            268 MiB  (57 samples)
+  mta-elasticsearch      1626 MiB  (46 samples)
+  mta-kafka               437 MiB  (60 samples)
+  mta-kibana              998 MiB  (46 samples)
+  mta-namenode            443 MiB  (57 samples)
+  mta-spark-master       1155 MiB  (47 samples)
+  mta-spark-worker       1060 MiB  (47 samples)
+  mta-zookeeper           112 MiB  (60 samples)
+SMOKE TEST PASSED

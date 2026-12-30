@@ -1,0 +1,16 @@
+$ hdfs dfs -setrep -w 1 /
+Waiting for /user/spark/data/processed/spark_checkpoint/state/0/5/1.delta ... done
+Waiting for /user/spark/data/processed/spark_checkpoint/state/0/5/2.delta ... done
+Waiting for /user/spark/data/processed/spark_checkpoint/state/0/5/3.delta ... done
+Waiting for /user/spark/data/processed/spark_checkpoint/state/0/5/4.delta ... done
+Waiting for /user/spark/data/processed/spark_checkpoint/state/0/5/5.delta ... done
+Waiting for /user/spark/data/processed/spark_checkpoint/state/0/6/1.delta ... done
+Waiting for /user/spark/data/processed/spark_checkpoint/state/0/6/2.delta ... done
+Waiting for /user/spark/data/processed/spark_checkpoint/state/0/6/3.delta ... done
+Waiting for /user/spark/data/processed/spark_checkpoint/state/0/6/4.delta ... done
+Waiting for /user/spark/data/processed/spark_checkpoint/state/0/6/5.delta ... done
+Waiting for /user/spark/data/processed/spark_checkpoint/state/0/7/1.delta ... done
+Waiting for /user/spark/data/processed/spark_checkpoint/state/0/7/2.delta ... done
+Waiting for /user/spark/data/processed/spark_checkpoint/state/0/7/3.delta ... done
+Waiting for /user/spark/data/processed/spark_checkpoint/state/0/7/4.delta ... done
+Waiting for /user/spark/data/processed/spark_checkpoint/state/0/7/5.delta ... done

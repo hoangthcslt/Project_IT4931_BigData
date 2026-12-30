@@ -1,0 +1,39 @@
+Connecting to namenode via http://namenode:9870/fsck?ugi=root&path=%2Fmta
+FSCK started by root (auth:SIMPLE) from /172.21.0.4 for path /mta at Tue Dec 29 17:41:26 UTC 2026
+
+Status: HEALTHY
+ Number of data-nodes:	1
+ Number of racks:		1
+ Total dirs:			3510
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	1009340047 B
+ Total files:	32847
+ Total blocks (validated):	32844 (avg. block size 30731 B)
+ Minimally replicated blocks:	32844 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+FSCK ended at Tue Dec 29 17:41:26 UTC 2026 in 242 milliseconds
+
+
+The filesystem under path '/mta' is HEALTHY

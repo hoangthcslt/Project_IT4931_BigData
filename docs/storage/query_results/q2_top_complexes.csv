@@ -1,0 +1,11 @@
+rank,complex_id,station_names,routes,borough,avg_daily_entries,days
+1,611,42 St - Port Authority Bus Terminal / Times Sq - 42 St,1 2 3 7 A C E N Q R S W,Manhattan,164407,182
+2,610,Grand Central - 42 St,4 5 6 7 S,Manhattan,126822,182
+3,607,34 St - Herald Sq,B D F M N Q R W,Manhattan,103299,182
+4,602,14 St - Union Sq,4 5 6 L N Q R W,Manhattan,94886,182
+5,318,34 St - Penn Station,1 2 3,Manhattan,77178,182
+6,164,34 St - Penn Station,A C E,Manhattan,70197,182
+7,614,59 St - Columbus Circle,1 A B C D,Manhattan,63859,182
+8,628,Fulton St,2 3 4 5 A C J Z,Manhattan,62737,182
+9,613,59 St,4 5 6 N R W,Manhattan,57355,182
+10,397,86 St,4 5 6,Manhattan,55764,182

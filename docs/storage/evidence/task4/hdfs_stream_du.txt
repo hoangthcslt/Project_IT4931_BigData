@@ -1,0 +1,2 @@
+11508883  11508883  /mta/stream/raw
+19868     19868     /mta/stream/checkpoint

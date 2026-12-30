@@ -1,0 +1,15 @@
+$ docker run --rm mta-spark:3.4.0 python3 -c "import numpy, pyspark.ml"
+Python 3.8.10
+numpy 1.23.5 pyspark 3.4.0 kafka-python 2.0.2 pytest 8.3.5
+exceptiongroup==1.2.2
+iniconfig==2.0.0
+kafka-python==2.0.2
+numpy==1.23.5
+packaging==24.2
+pluggy==1.5.0
+pytest==8.3.5
+tomli==2.2.1
+commons-pool2-2.11.1.jar
+kafka-clients-3.3.2.jar
+spark-sql-kafka-0-10_2.12-3.4.0.jar
+spark-token-provider-kafka-0-10_2.12-3.4.0.jar

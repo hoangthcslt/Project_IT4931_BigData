@@ -1,0 +1,70 @@
+﻿Free RAM: 1.92 GB
+1. Topic, checkpoint and Elasticsearch indices
+Deleted /user/spark/data/processed/spark_checkpoint
+[Serving Layer - Index Init] {
+  "mta-station-clusters": "already_exists",
+  "mta-turnstile-baseline": "already_exists",
+  "mta-realtime-flow": "already_exists",
+  "mta-congestion-alerts": "already_exists"
+}
+   before: kafka end offset=5000, mta-realtime-flow=18065, alerts=0
+2. Start the existing stream_processor.py (--engine spark)
+  [OK]   stream query registered its starting offsets (11s)
+3. Produce 5000 events with the existing producer at 1000 msg/s
+[Event Simulator] Starting in mode='interpolate', target_rate=1000 msg/s, topic='mta-turnstile-stream', broker='kafka:29092', dry_run=False
+[Event Simulator] Published 1,000 events | Throughput: 998.1 events/sec | Latest station: 59 St (2015-12-30 09:45:00)
+[Event Simulator] Published 2,000 events | Throughput: 998.1 events/sec | Latest station: 59 St (2015-12-27 19:05:00)
+[Event Simulator] Published 3,000 events | Throughput: 998.1 events/sec | Latest station: 59 St (2016-01-01 01:55:00)
+[Event Simulator] Published 4,000 events | Throughput: 998.0 events/sec | Latest station: 59 St (2015-12-29 09:00:00)
+[Event Simulator] Published 5,000 events | Throughput: 998.1 events/sec | Latest station: 59 St (2015-12-26 12:00:00)
+[Event Simulator Summary] {
+  "events_published": 5000,
+  "elapsed_seconds": 5.011,
+  "avg_throughput_msg_per_sec": 997.8,
+  "mode": "interpolate",
+  "topic": "mta-turnstile-stream"
+}
+   kafka end offset: 5000 -> 10000
+4. Wait for Spark to consume everything and finish writing
+  [OK]   all offsets consumed and document count stable (48s)
+5. Elasticsearch: mta-realtime-flow 18065 -> 36850, mta-congestion-alerts 0 -> 0
+6. Late/dropped event analysis
+{
+  "kafka_events_in_run": 5000,
+  "spark_input_rows": 5000,
+  "micro_batches_with_data": 3,
+  "spark_metric_numRowsDroppedByWatermark": 1860,
+  "events_fully_dropped_late": 2742,
+  "events_partly_dropped_late": 4,
+  "station_windows_if_nothing_dropped": 9680,
+  "station_windows_expected_after_drops": 9210,
+  "station_windows_in_elasticsearch": 9680,
+  "expected_windows_missing_from_es": 0,
+  "elasticsearch_documents": 36850,
+  "duplicate_documents": 27170,
+  "batches": [
+    {
+      "batch": 1,
+      "events": 1000,
+      "watermark": "1970-01-01T00:00:00",
+      "events_fully_dropped": 0
+    },
+    {
+      "batch": 2,
+      "events": 3000,
+      "watermark": "2015-12-30T09:35:00",
+      "events_fully_dropped": 1747
+    },
+    {
+      "batch": 3,
+      "events": 1000,
+      "watermark": "2016-01-01T22:50:00",
+      "events_fully_dropped": 995
+    }
+  ]
+}
+7. Kibana
+   Kibana 7.17.0: green
+Free RAM: 1.42 GB
+Peak memory per container (sampled every few seconds, from docker stats):
+SMOKE TEST PASSED

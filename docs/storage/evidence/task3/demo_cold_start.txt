@@ -1,0 +1,54 @@
+Starting HDFS and Spark (not running: namenode, datanode, spark-master, spark-worker)
+Free RAM before start: 2.39 GB
+Starting group 'hdfs': namenode, datanode
+  [OK]   namenode (41s)
+  [OK]   datanode (1s)
+  Free RAM now: 1.84 GB
+Starting group 'spark': spark-master, spark-worker
+  [OK]   spark-master (3s)
+  [OK]   spark-worker (0s)
+  Free RAM now: 1.63 GB
+Network checks from the Spark container:
+  [OK]   spark-master -> namenode:9000
+
+Service status:
+SERVICE         IMAGE                                                  STATUS
+datanode        bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8        Up 48 seconds (healthy)
+elasticsearch   docker.elastic.co/elasticsearch/elasticsearch:7.17.0   Exited (143) 2 hours ago
+kafka           confluentinc/cp-kafka:7.3.0                            Up 2 hours
+kibana          docker.elastic.co/kibana/kibana:7.17.0                 Exited (0) 2 hours ago
+namenode        bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8        Up 49 seconds (healthy)
+spark-master    mta-spark:3.4.0                                        Up 4 seconds
+spark-worker    mta-spark:3.4.0                                        Up 4 seconds
+zookeeper       confluentinc/cp-zookeeper:7.3.0                        Up 2 hours
+All requested services are ready (hdfs, spark).
+tables ready after 7.2s
+
+===== q2_top_complexes.sql =====
+-- Q2. Top 10 station complexes by average daily entries, January to June 2016.
+SELECT row_number() OVER (ORDER BY a.avg_daily_entries DESC, a.complex_id) AS rank,
+       a.complex_id, d.station_names, d.routes, d.borough,
+       CAST(round(a.avg_daily_entries) AS BIGINT) AS avg_daily_entries,
+       a.days
+FROM complex_average a
+JOIN complex_dim d ON d.complex_id = a.complex_id
+ORDER BY rank
+LIMIT 10
+
++----+----------+------------------------------------------------------+-----------------------+---------+-----------------+----+
+|rank|complex_id|station_names                                         |routes                 |borough  |avg_daily_entries|days|
++----+----------+------------------------------------------------------+-----------------------+---------+-----------------+----+
+|1   |611       |42 St - Port Authority Bus Terminal / Times Sq - 42 St|1 2 3 7 A C E N Q R S W|Manhattan|164407           |182 |
+|2   |610       |Grand Central - 42 St                                 |4 5 6 7 S              |Manhattan|126822           |182 |
+|3   |607       |34 St - Herald Sq                                     |B D F M N Q R W        |Manhattan|103299           |182 |
+|4   |602       |14 St - Union Sq                                      |4 5 6 L N Q R W        |Manhattan|94886            |182 |
+|5   |318       |34 St - Penn Station                                  |1 2 3                  |Manhattan|77178            |182 |
+|6   |164       |34 St - Penn Station                                  |A C E                  |Manhattan|70197            |182 |
+|7   |614       |59 St - Columbus Circle                               |1 A B C D              |Manhattan|63859            |182 |
+|8   |628       |Fulton St                                             |2 3 4 5 A C J Z        |Manhattan|62737            |182 |
+|9   |613       |59 St                                                 |4 5 6 N R W            |Manhattan|57355            |182 |
+|10  |397       |86 St                                                 |4 5 6                  |Manhattan|55764            |182 |
++----+----------+------------------------------------------------------+-----------------------+---------+-----------------+----+
+
+10 rows, query time 5.9s
+Total time: 67 s

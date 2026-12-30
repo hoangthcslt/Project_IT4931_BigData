@@ -1,0 +1,250 @@
+FSCK started by root (auth:SIMPLE) from /172.21.0.4 for path /mta/stream at Tue Dec 29 16:22:05 UTC 2026
+/mta/stream <dir>
+/mta/stream/_control <dir>
+/mta/stream/_control/stop 0 bytes, replicated: replication=3, 0 block(s):  OK
+
+/mta/stream/checkpoint <dir>
+/mta/stream/checkpoint/commits <dir>
+/mta/stream/checkpoint/commits/0 29 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835763_94939 len=29 Live_repl=1
+
+/mta/stream/checkpoint/commits/1 29 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835767_94943 len=29 Live_repl=1
+
+/mta/stream/checkpoint/commits/10 29 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835803_94979 len=29 Live_repl=1
+
+/mta/stream/checkpoint/commits/11 29 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835808_94984 len=29 Live_repl=1
+
+/mta/stream/checkpoint/commits/12 29 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835812_94988 len=29 Live_repl=1
+
+/mta/stream/checkpoint/commits/13 29 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835816_94992 len=29 Live_repl=1
+
+/mta/stream/checkpoint/commits/14 29 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835820_94996 len=29 Live_repl=1
+
+/mta/stream/checkpoint/commits/15 29 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835824_95000 len=29 Live_repl=1
+
+/mta/stream/checkpoint/commits/2 29 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835771_94947 len=29 Live_repl=1
+
+/mta/stream/checkpoint/commits/3 29 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835775_94951 len=29 Live_repl=1
+
+/mta/stream/checkpoint/commits/4 29 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835779_94955 len=29 Live_repl=1
+
+/mta/stream/checkpoint/commits/5 29 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835783_94959 len=29 Live_repl=1
+
+/mta/stream/checkpoint/commits/6 29 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835787_94963 len=29 Live_repl=1
+
+/mta/stream/checkpoint/commits/7 29 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835791_94967 len=29 Live_repl=1
+
+/mta/stream/checkpoint/commits/8 29 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835795_94971 len=29 Live_repl=1
+
+/mta/stream/checkpoint/commits/9 29 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835799_94975 len=29 Live_repl=1
+
+/mta/stream/checkpoint/metadata 45 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835758_94934 len=45 Live_repl=1
+
+/mta/stream/checkpoint/offsets <dir>
+/mta/stream/checkpoint/offsets/0 677 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835760_94936 len=677 Live_repl=1
+
+/mta/stream/checkpoint/offsets/1 677 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835764_94940 len=677 Live_repl=1
+
+/mta/stream/checkpoint/offsets/10 678 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835800_94976 len=678 Live_repl=1
+
+/mta/stream/checkpoint/offsets/11 678 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835804_94980 len=678 Live_repl=1
+
+/mta/stream/checkpoint/offsets/12 678 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835809_94985 len=678 Live_repl=1
+
+/mta/stream/checkpoint/offsets/13 678 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835813_94989 len=678 Live_repl=1
+
+/mta/stream/checkpoint/offsets/14 678 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835817_94993 len=678 Live_repl=1
+
+/mta/stream/checkpoint/offsets/15 678 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835821_94997 len=678 Live_repl=1
+
+/mta/stream/checkpoint/offsets/2 677 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835768_94944 len=677 Live_repl=1
+
+/mta/stream/checkpoint/offsets/3 677 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835772_94948 len=677 Live_repl=1
+
+/mta/stream/checkpoint/offsets/4 677 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835776_94952 len=677 Live_repl=1
+
+/mta/stream/checkpoint/offsets/5 677 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835780_94956 len=677 Live_repl=1
+
+/mta/stream/checkpoint/offsets/6 677 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835784_94960 len=677 Live_repl=1
+
+/mta/stream/checkpoint/offsets/7 677 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835788_94964 len=677 Live_repl=1
+
+/mta/stream/checkpoint/offsets/8 677 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835792_94968 len=677 Live_repl=1
+
+/mta/stream/checkpoint/offsets/9 678 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835796_94972 len=678 Live_repl=1
+
+/mta/stream/checkpoint/sources <dir>
+/mta/stream/checkpoint/sources/0 <dir>
+/mta/stream/checkpoint/sources/0/0 36 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835759_94935 len=36 Live_repl=1
+
+/mta/stream/raw <dir>
+/mta/stream/raw/_spark_metadata <dir>
+/mta/stream/raw/_spark_metadata/0 236 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835762_94938 len=236 Live_repl=1
+
+/mta/stream/raw/_spark_metadata/1 236 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835766_94942 len=236 Live_repl=1
+
+/mta/stream/raw/_spark_metadata/10 236 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835802_94978 len=236 Live_repl=1
+
+/mta/stream/raw/_spark_metadata/11 236 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835807_94983 len=236 Live_repl=1
+
+/mta/stream/raw/_spark_metadata/12 236 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835811_94987 len=236 Live_repl=1
+
+/mta/stream/raw/_spark_metadata/13 236 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835815_94991 len=236 Live_repl=1
+
+/mta/stream/raw/_spark_metadata/14 236 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835819_94995 len=236 Live_repl=1
+
+/mta/stream/raw/_spark_metadata/15 236 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835823_94999 len=236 Live_repl=1
+
+/mta/stream/raw/_spark_metadata/2 236 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835770_94946 len=236 Live_repl=1
+
+/mta/stream/raw/_spark_metadata/3 236 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835774_94950 len=236 Live_repl=1
+
+/mta/stream/raw/_spark_metadata/4 236 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835778_94954 len=236 Live_repl=1
+
+/mta/stream/raw/_spark_metadata/5 236 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835782_94958 len=236 Live_repl=1
+
+/mta/stream/raw/_spark_metadata/6 236 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835786_94962 len=236 Live_repl=1
+
+/mta/stream/raw/_spark_metadata/7 236 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835790_94966 len=236 Live_repl=1
+
+/mta/stream/raw/_spark_metadata/8 236 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835794_94970 len=236 Live_repl=1
+
+/mta/stream/raw/_spark_metadata/9.compact 2342 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835798_94974 len=2342 Live_repl=1
+
+/mta/stream/raw/part-00000-09f85b29-97fa-440e-a365-f30f8f8a161b-c000.snappy.parquet 407411 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835773_94949 len=407411 Live_repl=1
+
+/mta/stream/raw/part-00000-0a8ff818-707e-4bb1-b95e-f0a0817ee589-c000.snappy.parquet 408829 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835793_94969 len=408829 Live_repl=1
+
+/mta/stream/raw/part-00000-25117535-045e-432b-a3e4-8eca16233966-c000.snappy.parquet 402998 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835781_94957 len=402998 Live_repl=1
+
+/mta/stream/raw/part-00000-3608291c-0f81-45a8-b1e4-070d0ee3556b-c000.snappy.parquet 402997 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835806_94982 len=402997 Live_repl=1
+
+/mta/stream/raw/part-00000-5e236013-be0b-4783-a553-4de763031210-c000.snappy.parquet 415952 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835797_94973 len=415952 Live_repl=1
+
+/mta/stream/raw/part-00000-5e6277b9-bb93-4558-9e3e-aeafde30a2b8-c000.snappy.parquet 410305 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835785_94961 len=410305 Live_repl=1
+
+/mta/stream/raw/part-00000-6abd8265-0423-4975-a99a-db14dd56c6e2-c000.snappy.parquet 410357 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835810_94986 len=410357 Live_repl=1
+
+/mta/stream/raw/part-00000-78f7d1d2-35ba-4fa8-8489-1d0c71ad261a-c000.snappy.parquet 415303 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835814_94990 len=415303 Live_repl=1
+
+/mta/stream/raw/part-00000-95127aa1-a108-4b98-b624-62915339baac-c000.snappy.parquet 415610 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835822_94998 len=415610 Live_repl=1
+
+/mta/stream/raw/part-00000-a6c55a0c-cd39-4be1-b18e-839ae604da14-c000.snappy.parquet 410576 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835769_94945 len=410576 Live_repl=1
+
+/mta/stream/raw/part-00000-c423c1df-1bd4-441d-882b-5530a532f64e-c000.snappy.parquet 413158 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835801_94977 len=413158 Live_repl=1
+
+/mta/stream/raw/part-00000-d95b3921-dcd3-4abe-b8ea-f80d2fab2c8c-c000.snappy.parquet 415449 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835789_94965 len=415449 Live_repl=1
+
+/mta/stream/raw/part-00000-df562b49-4aa1-4da9-8622-88648c9a0dde-c000.snappy.parquet 412850 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835777_94953 len=412850 Live_repl=1
+
+/mta/stream/raw/part-00000-e5086c8c-833a-4fae-8817-cc05d7df42fe-c000.snappy.parquet 407567 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835761_94937 len=407567 Live_repl=1
+
+/mta/stream/raw/part-00000-e829c7f8-b257-4cac-be55-041ae4d62d99-c000.snappy.parquet 408261 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835765_94941 len=408261 Live_repl=1
+
+/mta/stream/raw/part-00000-f51c703d-be23-43af-85c5-4b50f8cae919-c000.snappy.parquet 408944 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835818_94994 len=408944 Live_repl=1
+
+/mta/stream/raw/part-00000-fb18b0cf-8f88-48a8-bcb1-52a5fcbd637f-c000.snappy.parquet 4 bytes, replicated: replication=1, 1 block(s):  OK
+0. BP-856883420-172.21.0.4-1798552494178:blk_1073835805_94981 len=4 Live_repl=1
+
+
+Status: HEALTHY
+ Number of data-nodes:	1
+ Number of racks:		1
+ Total dirs:			9
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	6583837 B
+ Total files:	68
+ Total blocks (validated):	67 (avg. block size 98266 B)
+ Minimally replicated blocks:	67 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+FSCK ended at Tue Dec 29 16:22:05 UTC 2026 in 1 milliseconds
+
+
+The filesystem under path '/mta/stream' is HEALTHY

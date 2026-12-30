@@ -1,0 +1,81 @@
+$ powershell -NoProfile -Command Get-ChildItem data\archive\TurnstileData\turnstile_*.txt | Measure-Object Length -Sum | Format-List Count,Sum
+
+
+Count : 27
+Sum   : 693601920
+
+
+
+
+$ docker compose exec -T namenode hdfs dfs -count /mta/raw /mta/curated/turnstile /mta/stream/raw /mta/stream/checkpoint /mta/reference
+           1           27          693601920 /mta/raw
+           9            9           23044683 /mta/curated/turnstile
+           2           58           11508883 /mta/stream/raw
+           5           58              19868 /mta/stream/checkpoint
+           3            2           34974505 /mta/reference
+
+$ docker compose exec -T namenode hdfs dfs -du -s /mta/raw /mta/curated/turnstile /mta/stream/raw
+693601920  693601920  /mta/raw
+23044683   23044683   /mta/curated/turnstile
+11508883   11508883   /mta/stream/raw
+
+$ docker compose exec -T namenode hdfs dfs -du /mta/stream/raw
+13160   13160   /mta/stream/raw/_spark_metadata
+410308  410308  /mta/stream/raw/part-00000-086b313a-fcf6-4f05-8979-021caf3e0fa8-c000.snappy.parquet
+407411  407411  /mta/stream/raw/part-00000-09f85b29-97fa-440e-a365-f30f8f8a161b-c000.snappy.parquet
+408829  408829  /mta/stream/raw/part-00000-0a8ff818-707e-4bb1-b95e-f0a0817ee589-c000.snappy.parquet
+403050  403050  /mta/stream/raw/part-00000-0f2f6d73-0315-45bc-9b69-c11fcc5aa3a9-c000.snappy.parquet
+407842  407842  /mta/stream/raw/part-00000-11e9cafb-65d4-4074-8075-2fe937a44660-c000.snappy.parquet
+402998  402998  /mta/stream/raw/part-00000-25117535-045e-432b-a3e4-8eca16233966-c000.snappy.parquet
+412774  412774  /mta/stream/raw/part-00000-35f0c02d-6346-42d1-8ec7-c7d273faeabb-c000.snappy.parquet
+402997  402997  /mta/stream/raw/part-00000-3608291c-0f81-45a8-b1e4-070d0ee3556b-c000.snappy.parquet
+415279  415279  /mta/stream/raw/part-00000-39e7112e-4c9f-4104-af0b-84c36658c8b3-c000.snappy.parquet
+415952  415952  /mta/stream/raw/part-00000-5e236013-be0b-4783-a553-4de763031210-c000.snappy.parquet
+410305  410305  /mta/stream/raw/part-00000-5e6277b9-bb93-4558-9e3e-aeafde30a2b8-c000.snappy.parquet
+415242  415242  /mta/stream/raw/part-00000-61eb8f76-afb9-4d4d-b84a-fb54d9f8d981-c000.snappy.parquet
+410357  410357  /mta/stream/raw/part-00000-6abd8265-0423-4975-a99a-db14dd56c6e2-c000.snappy.parquet
+415303  415303  /mta/stream/raw/part-00000-78f7d1d2-35ba-4fa8-8489-1d0c71ad261a-c000.snappy.parquet
+408043  408043  /mta/stream/raw/part-00000-7b7c9b65-fd5f-4b2b-ad42-2618c5985655-c000.snappy.parquet
+415610  415610  /mta/stream/raw/part-00000-95127aa1-a108-4b98-b624-62915339baac-c000.snappy.parquet
+403227  403227  /mta/stream/raw/part-00000-9f4e79d2-7207-4450-b482-65ac8ce3c548-c000.snappy.parquet
+4       4       /mta/stream/raw/part-00000-a6b2c49f-300b-45c0-99c7-a581c39c6734-c000.snappy.parquet
+410576  410576  /mta/stream/raw/part-00000-a6c55a0c-cd39-4be1-b18e-839ae604da14-c000.snappy.parquet
+410450  410450  /mta/stream/raw/part-00000-c32cb442-c6d4-4396-9be4-4bd2b6dc6138-c000.snappy.parquet
+413158  413158  /mta/stream/raw/part-00000-c423c1df-1bd4-441d-882b-5530a532f64e-c000.snappy.parquet
+412843  412843  /mta/stream/raw/part-00000-cbbdd2aa-edc4-41b8-868c-3de6c23e8ec9-c000.snappy.parquet
+415449  415449  /mta/stream/raw/part-00000-d95b3921-dcd3-4abe-b8ea-f80d2fab2c8c-c000.snappy.parquet
+412850  412850  /mta/stream/raw/part-00000-df562b49-4aa1-4da9-8622-88648c9a0dde-c000.snappy.parquet
+407567  407567  /mta/stream/raw/part-00000-e5086c8c-833a-4fae-8817-cc05d7df42fe-c000.snappy.parquet
+414861  414861  /mta/stream/raw/part-00000-e718a2ff-124e-44a9-81b7-f9641be972f7-c000.snappy.parquet
+408261  408261  /mta/stream/raw/part-00000-e829c7f8-b257-4cac-be55-041ae4d62d99-c000.snappy.parquet
+415229  415229  /mta/stream/raw/part-00000-ee58f084-3c03-4ab6-be0e-d8bb8da967ea-c000.snappy.parquet
+408944  408944  /mta/stream/raw/part-00000-f51c703d-be23-43af-85c5-4b50f8cae919-c000.snappy.parquet
+4       4       /mta/stream/raw/part-00000-fb18b0cf-8f88-48a8-bcb1-52a5fcbd637f-c000.snappy.parquet
+
+$ docker compose exec -T kafka kafka-get-offsets --bootstrap-server kafka:29092 --topic mta-turnstile-stream
+mta-turnstile-stream:0:280000
+
+$ docker compose exec -T kafka kafka-log-dirs --bootstrap-server kafka:29092 --describe --topic-list mta-turnstile-stream
+Querying brokers for log directories information
+Received log directory information from brokers 1
+{"version":1,"brokers":[{"broker":1,"logDirs":[{"logDir":"/var/lib/kafka/data","error":null,"partitions":[{"partition":"mta-turnstile-stream-0","size":120219751,"offsetLag":0,"isFuture":false}]}]}]}
+
+$ docker compose exec -T kafka bash -c kafka-configs --bootstrap-server kafka:29092 --describe --all --topic mta-turnstile-stream | grep -E 'retention.ms|retention.bytes|compression.type'
+  compression.type=producer sensitive=false synonyms={DEFAULT_CONFIG:compression.type=producer}
+  retention.ms=604800000 sensitive=false synonyms={}
+  retention.bytes=-1 sensitive=false synonyms={DEFAULT_CONFIG:log.retention.bytes=-1}
+  delete.retention.ms=86400000 sensitive=false synonyms={DEFAULT_CONFIG:log.cleaner.delete.retention.ms=86400000}
+
+$ curl -s localhost:9200/_cat/indices?v&bytes=b&h=index,health,docs.count,pri.store.size,store.size
+index                           health docs.count pri.store.size store.size
+.geoip_databases                green          33       33526370   33526370
+.kibana_7.17.0_001              green          26        2495083    2495083
+mta-congestion-alerts           green           0            226        226
+.apm-custom-link                green           0            226        226
+mta-turnstile-baseline          green           0            226        226
+.apm-agent-configuration        green           0            226        226
+mta-realtime-flow               green       18585        1989254    1989254
+mta-station-clusters            green           0            226        226
+.kibana_task_manager_7.17.0_001 green          17         161676     161676
+.tasks                          green           4          21981      21981
+

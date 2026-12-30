@@ -1,0 +1,10 @@
+{
+  "last_planned_batch": 23,
+  "last_committed_batch": 22,
+  "planned_end_offset": 240000,
+  "committed_end_offset": 230000,
+  "killed_pids": 3,
+  "batch_running_when_killed": 23,
+  "survivors": 0,
+  "killed_mid_batch": true
+}

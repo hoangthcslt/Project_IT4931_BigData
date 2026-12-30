@@ -1,0 +1,32 @@
+﻿Free RAM before start: 2.65 GB
+Starting group 'kafka': zookeeper, kafka
+  [OK]   zookeeper (3s)
+  [OK]   kafka (5s)
+  Free RAM now: 2.96 GB
+Starting group 'hdfs': namenode, datanode
+  [OK]   namenode (40s)
+  [OK]   datanode (1s)
+  Free RAM now: 3.45 GB
+Starting group 'spark': spark-master, spark-worker
+  [OK]   spark-master (3s)
+  [OK]   spark-worker (0s)
+  Free RAM now: 3.39 GB
+Starting group 'search': elasticsearch, kibana
+  [OK]   elasticsearch (9s)
+  [OK]   kibana (7s)
+  Free RAM now: 1.8 GB
+Network checks from the Spark container:
+  [OK]   spark-master -> kafka:29092
+  [OK]   spark-master -> namenode:9000
+  [OK]   spark-master -> elasticsearch:9200
+
+Service status:
+datanode        bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8                           Up About a minute (healthy)
+elasticsearch   docker.elastic.co/elasticsearch/elasticsearch:7.17.0                      Up 18 seconds
+kafka           confluentinc/cp-kafka:7.3.0                                               Up About a minute
+kibana          docker.elastic.co/kibana/kibana:7.17.0                                    Up 18 seconds
+namenode        bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8                           Up About a minute (healthy)
+spark-master    sha256:cc6743abdf484086cf704942ce63889c874483a1b041433857ecd525f564a381   Up 22 seconds
+spark-worker    sha256:cc6743abdf484086cf704942ce63889c874483a1b041433857ecd525f564a381   Up 22 seconds
+zookeeper       confluentinc/cp-zookeeper:7.3.0                                           Up About a minute
+All requested services are ready (kafka, hdfs, spark, search).

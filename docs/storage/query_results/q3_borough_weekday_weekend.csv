@@ -1,0 +1,6 @@
+borough,weekday_avg_entries,weekend_avg_entries,weekend_pct_of_weekday,weekdays,weekend_days
+Manhattan,3051101,1499144,49.1,130,52
+Brooklyn,1225333,648592,52.9,130,52
+Queens,823818,426834,51.8,130,52
+Bronx,489927,251882,51.4,130,52
+Staten Island,14674,3894,26.5,130,52
