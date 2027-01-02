@@ -339,3 +339,27 @@ def test_10_blocker_fixes_b1_to_b9_regression():
     assert '.partitionBy("year_month")' in ct_src
     assert '.partitionBy("year_month", "station_id")' not in ct_src
     assert '(F.col("desc_type") != "REGULAR")' in ct_src
+
+
+def test_11_temporal_split_20w_7w_no_leakage():
+    """Verify 20-week Batch Baseline vs. 7-week Speed Holdout split (prevents future data leakage)."""
+    split_path = os.path.join(PROJECT_ROOT, "data/processed/temporal_split_20_7.json")
+    assert os.path.exists(split_path), "Run src/streaming/temporal_split_eval.py first"
+    with open(split_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    assert data["split_config"]["batch_weeks"] == 20
+    assert data["split_config"]["speed_weeks"] == 7
+    assert data["batch_20w_summary"]["raw_rows"] == 3_895_361
+    assert data["batch_20w_summary"]["valid_intervals"] == 3_620_601
+    assert data["speed_7w_summary"]["raw_rows"] == 1_359_172
+    assert (
+        data["batch_20w_summary"]["valid_intervals"] + data["speed_7w_summary"]["valid_intervals"]
+        == 4_883_240
+    )
+
+    comp = data["leakage_comparison_on_last_7_weeks"]
+    assert comp["exceed_z_with_20w_baseline_pct"] == 0.92
+    assert comp["exceed_z_with_27w_baseline_pct"] == 0.37
+    assert comp["exceed_z_with_20w_baseline_count"] > comp["exceed_z_with_27w_baseline_count"]
+    assert len(data["top_15_authentic_7w_anomalies"]) == 15
